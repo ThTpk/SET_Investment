@@ -11,12 +11,19 @@
     budget: 100000,
     sortBy: 'weight_pct',
     priceChartMode: 'pct',
+    explorerSymbol: 'ADVANC',
+    explorerTimeframe: '6M',
+    showPlanLines: true,
+    showConsensusLine: true,
+    showEmaLines: false,
     activeDrawerSymbol: null,
     charts: {
       equity: null,
       allocation: null,
       sector: null,
       priceLevels: null,
+      explorer: null,
+      miniCharts: {},
       drawerStock: null
     }
   };
@@ -336,6 +343,8 @@
     renderAllocationChart();
     renderSectorChart();
     renderPriceLevelsChart();
+    renderStockPriceExplorer();
+    renderCoreMiniCharts();
   }
 
   function renderEquityCurveChart() {
@@ -1435,11 +1444,618 @@
     }
   }
 
+  // ---------- Interactive Stock Price Explorer & Core 6 Mini Charts ----------
+  function getTimeframeBars(tf) {
+    if (tf === '1M') return 21;
+    if (tf === '3M') return 63;
+    return 126;
+  }
+
+  function sliceByTimeframe(arr, tf) {
+    const n = getTimeframeBars(tf);
+    if (!Array.isArray(arr) || arr.length <= n) return arr || [];
+    return arr.slice(arr.length - n);
+  }
+
+  function renderExplorerSelector() {
+    const wrap = document.getElementById('explorerStockSelector');
+    if (!wrap || !STATE.data) return;
+
+    const core = STATE.data.core_portfolio || [];
+    const watch = STATE.data.watchlist || [];
+    const excl = STATE.data.excluded || [];
+
+    const mkBtn = (s) => {
+      const active = STATE.explorerSymbol === s.symbol ? 'active' : '';
+      const wt = s.weight_pct > 0 ? `<span class="stock-pill-wt">${s.weight_pct}%</span>` : '';
+      return `<button type="button" class="stock-pill-btn ${active}" data-explorer-symbol="${escapeHtml(s.symbol)}">${escapeHtml(s.symbol)}${wt}</button>`;
+    };
+
+    const compareActive = STATE.explorerSymbol === 'COMPARE_CORE6' ? 'active' : '';
+
+    wrap.innerHTML = `
+      <div class="selector-group-row">
+        <span class="selector-group-label">โหมดเปรียบเทียบ</span>
+        <button type="button" class="stock-pill-btn compare-pill ${compareActive}" data-explorer-symbol="COMPARE_CORE6">
+          📊 เปรียบเทียบพอร์ตหลัก 6 ตัว vs SET (Base=100)
+        </button>
+      </div>
+      <div class="selector-group-row">
+        <span class="selector-group-label">พอร์ตหลัก 6 ตัว</span>
+        ${core.map(mkBtn).join('')}
+      </div>
+      <div class="selector-group-row">
+        <span class="selector-group-label">Watchlist</span>
+        ${watch.map(mkBtn).join('')}
+        <span class="selector-group-label" style="margin-left:10px;min-width:auto">คัดออก</span>
+        ${excl.map(mkBtn).join('')}
+      </div>
+    `;
+
+    wrap.querySelectorAll('[data-explorer-symbol]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectExplorerSymbol(btn.dataset.explorerSymbol, false);
+      });
+    });
+  }
+
+  function selectExplorerSymbol(sym, scrollIntoView = false) {
+    STATE.explorerSymbol = sym;
+    document.querySelectorAll('[data-explorer-symbol]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.explorerSymbol === sym);
+    });
+    document.querySelectorAll('.mini-chart-card').forEach((card) => {
+      card.classList.toggle('is-active', card.dataset.miniSymbol === sym);
+    });
+    renderStockPriceExplorer();
+    if (scrollIntoView) {
+      const card = document.getElementById('priceExplorerCard');
+      if (card) {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < 60 || rect.top > window.innerHeight * 0.6) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+  }
+
+  function initStockPriceExplorerEvents() {
+    document.querySelectorAll('.timeframe-control .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        STATE.explorerTimeframe = btn.dataset.timeframe;
+        document.querySelectorAll('.timeframe-control .seg-btn').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        renderStockPriceExplorer();
+      });
+    });
+
+    const planCb = document.getElementById('togglePlanLines');
+    const consCb = document.getElementById('toggleConsensusLine');
+    const emaCb = document.getElementById('toggleEmaLines');
+
+    if (planCb) {
+      planCb.addEventListener('change', (e) => {
+        STATE.showPlanLines = e.target.checked;
+        renderStockPriceExplorer();
+      });
+    }
+    if (consCb) {
+      consCb.addEventListener('change', (e) => {
+        STATE.showConsensusLine = e.target.checked;
+        renderStockPriceExplorer();
+      });
+    }
+    if (emaCb) {
+      emaCb.addEventListener('change', (e) => {
+        STATE.showEmaLines = e.target.checked;
+        renderStockPriceExplorer();
+      });
+    }
+  }
+
+  function renderStockPriceExplorer() {
+    const ctx = document.getElementById('stockExplorerChart');
+    const summaryBar = document.getElementById('explorerSummaryBar');
+    const toggleRow = document.getElementById('explorerToggleRow');
+    const refLegend = document.getElementById('explorerRefLegend');
+    if (!ctx || !STATE.data || typeof Chart === 'undefined') return;
+
+    destroyChart('explorer');
+    const colors = getChartColors();
+    const tf = STATE.explorerTimeframe;
+
+    if (STATE.explorerSymbol === 'COMPARE_CORE6') {
+      // Compare Mode: Core 6 Stocks vs SET Index (Re-indexed Base = 100 at start of timeframe)
+      if (toggleRow) toggleRow.classList.add('hidden');
+
+      const ec = STATE.data.equity_curve_6m;
+      const dates = sliceByTimeframe(ec.dates, tf);
+      const setRaw = sliceByTimeframe(ec.set_base100, tf);
+      const setBase = setRaw[0] || 100;
+      const setNorm = setRaw.map((v) => Number(((v / setBase) * 100).toFixed(2)));
+      const setRet = setNorm[setNorm.length - 1] - 100;
+
+      const core = STATE.data.core_portfolio || [];
+      const stockStats = [];
+      const datasets = core.map((s, idx) => {
+        const sliced = sliceByTimeframe(s.daily_close_6m, tf);
+        const base = sliced[0]?.close || 1;
+        const norm = sliced.map((p) => Number(((p.close / base) * 100).toFixed(2)));
+        const retPct = norm[norm.length - 1] - 100;
+        stockStats.push({ symbol: s.symbol, retPct });
+        return {
+          label: `${s.symbol} (${s.weight_pct}%)`,
+          data: norm,
+          borderColor: PALETTE[idx % PALETTE.length],
+          backgroundColor: 'transparent',
+          borderWidth: 2.2,
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          tension: 0.16
+        };
+      });
+
+      datasets.push({
+        label: 'SET Index',
+        data: setNorm,
+        borderColor: '#dc2626',
+        backgroundColor: 'transparent',
+        borderWidth: 2.4,
+        borderDash: [6, 4],
+        pointRadius: 0,
+        pointHoverRadius: 4,
+        tension: 0.16
+      });
+
+      stockStats.sort((a, b) => b.retPct - a.retPct);
+      const best = stockStats[0];
+      const worst = stockStats[stockStats.length - 1];
+      const beatCount = stockStats.filter((x) => x.retPct > setRet).length;
+
+      if (summaryBar) {
+        summaryBar.innerHTML = `
+          <div class="explorer-summary-metrics">
+            <div class="exp-metric">
+              <span class="exp-metric-label">โหมดแสดงผล (${escapeHtml(tf)})</span>
+              <strong class="exp-metric-val">พอร์ตหลัก 6 หุ้น vs SET (Base = 100)</strong>
+            </div>
+            <div class="exp-metric">
+              <span class="exp-metric-label">นำตลาดช่วง ${escapeHtml(tf)}</span>
+              <strong class="exp-metric-val num text-emerald">${escapeHtml(best.symbol)} ${fmtPct(best.retPct, true)}</strong>
+            </div>
+            <div class="exp-metric">
+              <span class="exp-metric-label">อ่อนสุดช่วง ${escapeHtml(tf)}</span>
+              <strong class="exp-metric-val num ${worst.retPct >= 0 ? 'text-emerald' : 'text-rose'}">${escapeHtml(worst.symbol)} ${fmtPct(worst.retPct, true)}</strong>
+            </div>
+            <div class="exp-metric">
+              <span class="exp-metric-label">SET Index (${escapeHtml(tf)})</span>
+              <strong class="exp-metric-val num ${setRet >= 0 ? 'text-emerald' : 'text-rose'}">${fmtPct(setRet, true)}</strong>
+            </div>
+            <div class="exp-metric">
+              <span class="exp-metric-label">ชนะ SET</span>
+              <strong class="exp-metric-val num text-blue">${beatCount} / ${core.length} หุ้น</strong>
+            </div>
+          </div>
+          <button type="button" class="btn-detail" id="explorerInspectBestBtn">เจาะลึก ${escapeHtml(best.symbol)} →</button>
+        `;
+        const bestBtn = document.getElementById('explorerInspectBestBtn');
+        if (bestBtn) {
+          bestBtn.addEventListener('click', () => selectExplorerSymbol(best.symbol, false));
+        }
+      }
+
+      STATE.charts.explorer = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: dates.map(fmtShortDate),
+          datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: { color: colors.text, usePointStyle: true, boxWidth: 10, font: { family: 'Noto Sans Thai', size: 11.5 } }
+            },
+            tooltip: {
+              backgroundColor: colors.tooltipBg,
+              borderColor: colors.tooltipBorder,
+              borderWidth: 1,
+              padding: 11,
+              itemSort: (a, b) => b.parsed.y - a.parsed.y,
+              bodyFont: { family: 'JetBrains Mono', size: 11.5 },
+              callbacks: {
+                title: (items) => fmtThaiDate(dates[items[0].dataIndex]),
+                label: (item) => {
+                  const diff = item.parsed.y - 100;
+                  const sign = diff >= 0 ? '+' : '';
+                  return ` ${item.dataset.label}: ${item.parsed.y.toFixed(2)} (${sign}${diff.toFixed(2)}%)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: colors.muted, maxTicksLimit: 10, font: { family: 'Noto Sans Thai', size: 11 } }
+            },
+            y: {
+              grid: { color: colors.grid },
+              ticks: { color: colors.muted, font: { family: 'JetBrains Mono', size: 11 } }
+            }
+          }
+        }
+      });
+      return;
+    }
+
+    // Single-Stock Explorer Mode
+    const stock = getAllStocks().find((s) => s.symbol === STATE.explorerSymbol) || STATE.data.core_portfolio[0];
+    if (!stock) return;
+    if (toggleRow) toggleRow.classList.remove('hidden');
+
+    const series = sliceByTimeframe(stock.daily_close_6m || [], tf);
+    const closes = series.map((p) => p.close);
+    const firstClose = closes[0] || stock.latest_price;
+    const lastClose = closes[closes.length - 1] || stock.latest_price;
+    const periodRetPct = ((lastClose - firstClose) / firstClose) * 100;
+    const periodHigh = Math.max(...closes);
+    const periodLow = Math.min(...closes);
+
+    const tp = stock.trade_plan;
+    const val = stock.valuation;
+    const ind = stock.indicators;
+
+    const guideLines = [];
+    if (STATE.showPlanLines) {
+      guideLines.push(
+        { value: tp.take_profit_2, label: `TP2 ${fmtPrice(tp.take_profit_2)}`, short: 'TP2', color: '#059669', dash: [5, 4] },
+        { value: tp.take_profit_1, label: `TP1 ${fmtPrice(tp.take_profit_1)}`, short: 'TP1', color: '#0d9488', dash: [5, 4] },
+        { value: tp.planned_avg_entry, label: `Avg ${fmtPrice(tp.planned_avg_entry)}`, short: 'ทุนเฉลี่ย', color: '#d97706', dash: [4, 4] },
+        { value: tp.stop_loss, label: `SL ${fmtPrice(tp.stop_loss)}`, short: 'Stop Loss', color: '#dc2626', dash: [5, 3] }
+      );
+    }
+    if (STATE.showConsensusLine && val.consensus_target_mean) {
+      guideLines.push({
+        value: val.consensus_target_mean,
+        label: `Consensus ${fmtPrice(val.consensus_target_mean)}`,
+        short: 'Consensus',
+        color: '#2563eb',
+        dash: [2, 3]
+      });
+    }
+    if (STATE.showEmaLines && ind) {
+      guideLines.push(
+        { value: ind.ema20, label: `EMA20 ${fmtPrice(ind.ema20)}`, short: 'EMA20', color: '#06b6d4', dash: [] },
+        { value: ind.ema50, label: `EMA50 ${fmtPrice(ind.ema50)}`, short: 'EMA50', color: '#8b5cf6', dash: [] },
+        { value: ind.ema200, label: `EMA200 ${fmtPrice(ind.ema200)}`, short: 'EMA200', color: '#ec4899', dash: [6, 3] }
+      );
+    }
+
+    if (refLegend) {
+      refLegend.innerHTML = guideLines.length
+        ? guideLines.map((g) => `
+            <span class="ref-tag">
+              <span class="ref-dot" style="background:${g.color}"></span>
+              ${escapeHtml(g.short)}: ฿${fmtPrice(g.value)}
+            </span>
+          `).join('')
+        : '<span class="text-muted" style="font-size:0.76rem">ไม่ได้เปิดเส้นอ้างอิงเพิ่มเติม</span>';
+    }
+
+    const roleText = stock.role === 'core'
+      ? `Core ${stock.weight_pct}%`
+      : stock.role === 'watchlist'
+        ? 'Watchlist'
+        : 'คัดออก';
+
+    if (summaryBar) {
+      summaryBar.innerHTML = `
+        <div class="explorer-summary-metrics">
+          <div class="exp-metric">
+            <span class="exp-metric-label">${escapeHtml(roleText)} · ${escapeHtml(stock.name_th)}</span>
+            <strong class="exp-metric-val num" style="color:var(--primary)">${escapeHtml(stock.symbol)} · ฿${fmtPrice(stock.latest_price)}</strong>
+          </div>
+          <div class="exp-metric">
+            <span class="exp-metric-label">เปลี่ยนแปลง (${escapeHtml(tf)})</span>
+            <strong class="exp-metric-val num ${periodRetPct >= 0 ? 'text-emerald' : 'text-rose'}">${fmtPct(periodRetPct, true)}</strong>
+          </div>
+          <div class="exp-metric">
+            <span class="exp-metric-label">ช่วง High – Low (${escapeHtml(tf)})</span>
+            <strong class="exp-metric-val num">฿${fmtPrice(periodLow)} – ฿${fmtPrice(periodHigh)}</strong>
+          </div>
+          <div class="exp-metric">
+            <span class="exp-metric-label">RSI(14)</span>
+            <strong class="exp-metric-val num">${ind.rsi14.toFixed(2)}</strong>
+          </div>
+          <div class="exp-metric">
+            <span class="exp-metric-label">แนวโน้ม</span>
+            <span class="trend-badge ${getTrendClass(stock.trend_status)}" style="margin-top:0">${escapeHtml(stock.trend_status)}</span>
+          </div>
+        </div>
+        <button type="button" class="btn-detail" id="explorerOpenDrawerBtn">เปิด Detail Drawer (${escapeHtml(stock.symbol)}) →</button>
+      `;
+      const drawerBtn = document.getElementById('explorerOpenDrawerBtn');
+      if (drawerBtn) {
+        drawerBtn.addEventListener('click', () => openDrawer(stock.symbol));
+      }
+    }
+
+    const allVals = [...closes, ...guideLines.map((g) => g.value)];
+    const minVal = Math.min(...allVals);
+    const maxVal = Math.max(...allVals);
+    const pad = Math.max((maxVal - minVal) * 0.08, lastClose * 0.015);
+
+    const explorerGuideLinesPlugin = {
+      id: 'explorerGuideLinesPlugin',
+      afterDatasetsDraw(chart) {
+        const { ctx: c, chartArea, scales: { y } } = chart;
+        if (!chartArea || !y || !guideLines.length) return;
+        c.save();
+
+        // Compute Y positions and nudge overlapping right-edge labels
+        const items = guideLines
+          .map((g) => ({ ...g, yRaw: y.getPixelForValue(g.value) }))
+          .filter((g) => g.yRaw >= chartArea.top - 4 && g.yRaw <= chartArea.bottom + 4)
+          .sort((a, b) => a.yRaw - b.yRaw);
+
+        let lastLabelY = chartArea.top + 10;
+        items.forEach((g) => {
+          c.beginPath();
+          c.setLineDash(g.dash);
+          c.strokeStyle = g.color;
+          c.lineWidth = g.dash.length ? 1.4 : 1.3;
+          c.moveTo(chartArea.left, g.yRaw);
+          c.lineTo(chartArea.right, g.yRaw);
+          c.stroke();
+
+          let labelY = Math.max(g.yRaw - 3, lastLabelY);
+          if (labelY > chartArea.bottom - 4) labelY = chartArea.bottom - 4;
+          lastLabelY = labelY + 13;
+
+          c.setLineDash([]);
+          c.font = '600 10.5px "JetBrains Mono", monospace';
+          const tw = c.measureText(g.label).width;
+          const bx = chartArea.right - tw - 10;
+          const by = labelY - 10;
+          c.fillStyle = colors.surface;
+          c.globalAlpha = 0.88;
+          c.fillRect(bx, by, tw + 8, 13);
+          c.globalAlpha = 1;
+          c.fillStyle = g.color;
+          c.textAlign = 'right';
+          c.fillText(g.label, chartArea.right - 5, labelY);
+        });
+        c.restore();
+      }
+    };
+
+    const lineColor = periodRetPct >= 0 ? '#0d9488' : '#2563eb';
+    const fillColor = periodRetPct >= 0 ? 'rgba(13, 148, 136, 0.13)' : 'rgba(37, 99, 235, 0.12)';
+
+    STATE.charts.explorer = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: series.map((p) => fmtShortDate(p.date)),
+        datasets: [{
+          label: `${stock.symbol} ราคาปิด (บาท)`,
+          data: closes,
+          borderColor: lineColor,
+          backgroundColor: fillColor,
+          borderWidth: 2.4,
+          pointRadius: tf === '1M' ? 2.5 : 0,
+          pointHoverRadius: 5,
+          fill: true,
+          tension: 0.14
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: colors.tooltipBg,
+            borderColor: colors.tooltipBorder,
+            borderWidth: 1,
+            padding: 10,
+            bodyFont: { family: 'JetBrains Mono', size: 12 },
+            callbacks: {
+              title: (items) => fmtThaiDate(series[items[0].dataIndex].date),
+              label: (item) => {
+                const v = item.parsed.y;
+                const diffPct = ((v - firstClose) / firstClose) * 100;
+                const sign = diffPct >= 0 ? '+' : '';
+                return ` ราคาปิด: ฿${fmtPrice(v)} (${sign}${diffPct.toFixed(2)}% จากต้นช่วง ${tf})`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: colors.muted, maxTicksLimit: tf === '1M' ? 7 : 10, font: { family: 'Noto Sans Thai', size: 11 } }
+          },
+          y: {
+            min: Math.max(0, minVal - pad),
+            max: maxVal + pad,
+            grid: { color: colors.grid },
+            ticks: {
+              color: colors.muted,
+              callback: (v) => `฿${Number(v).toFixed(v < 10 ? 2 : 0)}`,
+              font: { family: 'JetBrains Mono', size: 11 }
+            }
+          }
+        }
+      },
+      plugins: [explorerGuideLinesPlugin]
+    });
+  }
+
+  function renderCoreMiniCharts() {
+    const grid = document.getElementById('coreMiniChartsGrid');
+    if (!grid || !STATE.data || typeof Chart === 'undefined') return;
+
+    // Destroy existing mini Chart instances before rebuilding
+    Object.values(STATE.charts.miniCharts).forEach((ch) => {
+      if (ch) ch.destroy();
+    });
+    STATE.charts.miniCharts = {};
+
+    const core = STATE.data.core_portfolio || [];
+    const colors = getChartColors();
+
+    grid.innerHTML = core.map((s) => {
+      const series = s.daily_close_6m || [];
+      const ret6m = series.length >= 2
+        ? ((series[series.length - 1].close - series[0].close) / series[0].close) * 100
+        : s.returns_pct['6m'];
+      const isUp = ret6m >= 0;
+      const isActive = STATE.explorerSymbol === s.symbol;
+      const tp = s.trade_plan;
+
+      return `
+        <article class="mini-chart-card ${isActive ? 'is-active' : ''}" data-mini-symbol="${escapeHtml(s.symbol)}" tabindex="0" role="button" aria-label="เลือกดูกราฟราคา ${escapeHtml(s.symbol)}">
+          <div class="mini-card-head">
+            <div class="mini-card-left">
+              <div class="mini-card-sym">
+                <span>${escapeHtml(s.symbol)}</span>
+                <span class="score-pill" style="font-size:0.72rem;padding:2px 6px">${s.weight_pct}%</span>
+              </div>
+              <span class="text-muted" style="font-size:0.73rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(s.pillar)}</span>
+            </div>
+            <div class="mini-card-right num">
+              <div class="mini-card-price">฿${fmtPrice(s.latest_price)}</div>
+              <div class="mini-card-ret ${isUp ? 'text-emerald' : 'text-rose'}">6M: ${fmtPct(ret6m, true)}</div>
+            </div>
+          </div>
+
+          <div class="chart-box chart-box-mini">
+            <canvas id="miniChart_${escapeHtml(s.symbol)}" aria-label="กราฟราคา 6 เดือน ${escapeHtml(s.symbol)}"></canvas>
+          </div>
+
+          <div class="mini-card-foot num">
+            <span class="text-rose">SL ฿${fmtPrice(tp.stop_loss)}</span>
+            <span class="text-amber">Avg ฿${fmtPrice(tp.planned_avg_entry)}</span>
+            <span class="text-emerald">TP2 ฿${fmtPrice(tp.take_profit_2)}</span>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    core.forEach((s) => {
+      const card = grid.querySelector(`[data-mini-symbol="${s.symbol}"]`);
+      if (card) {
+        const activate = () => selectExplorerSymbol(s.symbol, true);
+        card.addEventListener('click', activate);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate();
+          }
+        });
+      }
+
+      const canvas = document.getElementById(`miniChart_${s.symbol}`);
+      if (!canvas) return;
+
+      const series = s.daily_close_6m || [];
+      const closes = series.map((p) => p.close);
+      const ret6m = closes.length >= 2 ? closes[closes.length - 1] - closes[0] : 0;
+      const isUp = ret6m >= 0;
+      const tp = s.trade_plan;
+
+      const allVals = [...closes, tp.stop_loss, tp.planned_avg_entry];
+      const minVal = Math.min(...allVals) * 0.985;
+      const maxVal = Math.max(...allVals) * 1.015;
+
+      const miniLinesPlugin = {
+        id: `miniLines_${s.symbol}`,
+        afterDatasetsDraw(chart) {
+          const { ctx: c, chartArea, scales: { y } } = chart;
+          if (!chartArea || !y) return;
+          c.save();
+          [
+            { val: tp.stop_loss, color: '#dc2626' },
+            { val: tp.planned_avg_entry, color: '#d97706' }
+          ].forEach((ln) => {
+            const yPos = y.getPixelForValue(ln.val);
+            if (yPos < chartArea.top || yPos > chartArea.bottom) return;
+            c.beginPath();
+            c.setLineDash([3, 3]);
+            c.strokeStyle = ln.color;
+            c.lineWidth = 1.2;
+            c.moveTo(chartArea.left, yPos);
+            c.lineTo(chartArea.right, yPos);
+            c.stroke();
+          });
+          c.restore();
+        }
+      };
+
+      STATE.charts.miniCharts[s.symbol] = new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels: series.map((p) => fmtShortDate(p.date)),
+          datasets: [{
+            data: closes,
+            borderColor: isUp ? '#059669' : '#2563eb',
+            backgroundColor: isUp ? 'rgba(5, 150, 105, 0.12)' : 'rgba(37, 99, 235, 0.11)',
+            borderWidth: 1.8,
+            pointRadius: 0,
+            pointHoverRadius: 3,
+            fill: true,
+            tension: 0.18
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: colors.tooltipBg,
+              padding: 7,
+              bodyFont: { family: 'JetBrains Mono', size: 11 },
+              callbacks: {
+                title: (items) => fmtThaiDate(series[items[0].dataIndex].date),
+                label: (item) => ` ฿${fmtPrice(item.parsed.y)}`
+              }
+            }
+          },
+          scales: {
+            x: { display: false },
+            y: {
+              min: minVal,
+              max: maxVal,
+              grid: { color: colors.grid },
+              ticks: {
+                color: colors.muted,
+                maxTicksLimit: 4,
+                font: { family: 'JetBrains Mono', size: 9.5 }
+              }
+            }
+          }
+        },
+        plugins: [miniLinesPlugin]
+      });
+    });
+  }
+
   // ---------- Bootstrap ----------
   async function init() {
     initTheme();
     initUIEvents();
     initPriceChartToggle();
+    initStockPriceExplorerEvents();
 
     try {
       const resp = await fetch('./data/pm_final_plan.json', { cache: 'no-store' });
@@ -1453,6 +2069,7 @@
 
       renderHero();
       renderKpiCards();
+      renderExplorerSelector();
       renderWatchlistAndExcluded();
       renderRiskRulesAndRoadmap();
       renderMacroAndReferences();

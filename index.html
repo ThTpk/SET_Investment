@@ -26,6 +26,7 @@
       <nav class="nav-links" id="navLinks" aria-label="เมนูหลัก">
         <a href="#overview">ภาพรวม KPI</a>
         <a href="#charts">กราฟวิเคราะห์</a>
+        <a href="#stock-prices">กราฟราคาหุ้น</a>
         <a href="#core-portfolio">พอร์ตหลัก 6 หุ้น</a>
         <a href="#watchlist">Watchlist &amp; คัดออก</a>
         <a href="#risk-roadmap">เงินสด &amp; แผน 6 เดือน</a>
@@ -232,8 +233,80 @@
       </div>
     </section>
 
+    <!-- 3.5 Interactive Stock Price Charts -->
+    <section class="section" id="stock-prices">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Interactive Stock Price Charts · 126 Trading Days</span>
+            <h2 class="section-title">กราฟราคาหุ้นรายตัวและเปรียบเทียบพอร์ตหลัก (Interactive Price Explorer)</h2>
+          </div>
+          <p class="section-note">ข้อมูลราคาปิดจริง 126 วันทำการ (4 มิ.ย. – 4 ธ.ค. 2569) ครบทั้ง 10 หุ้น พร้อมเส้นแผนลงทุนและเส้นเทคนิค EMA</p>
+        </div>
+
+        <!-- (ก) Interactive Stock Price Explorer -->
+        <div class="card price-explorer-card mb-24" id="priceExplorerCard">
+          <div class="explorer-top-bar">
+            <div>
+              <h3 class="card-title">กราฟราคาหุ้นขนาดใหญ่แบบโต้ตอบได้</h3>
+              <p class="card-sub">เลือกดูหุ้นรายตัว (Core 6 / Watchlist / คัดออก) หรือเปรียบเทียบพอร์ตหลัก 6 ตัวเทียบ SET Index</p>
+            </div>
+            <div class="segmented-control timeframe-control" role="tablist" aria-label="เลือกช่วงเวลาของกราฟราคา">
+              <button type="button" class="seg-btn" data-timeframe="1M" role="tab" aria-selected="false">1M (~21 วัน)</button>
+              <button type="button" class="seg-btn" data-timeframe="3M" role="tab" aria-selected="false">3M (~63 วัน)</button>
+              <button type="button" class="seg-btn active" data-timeframe="6M" role="tab" aria-selected="true">6M (126 วัน)</button>
+            </div>
+          </div>
+
+          <!-- Stock Selector Pills -->
+          <div class="explorer-selector-wrap" id="explorerStockSelector" role="group" aria-label="เลือกหุ้นหรือโหมดเปรียบเทียบ">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Reference Line Toggles (Single-stock mode) -->
+          <div class="explorer-controls-row" id="explorerToggleRow">
+            <div class="toggle-group">
+              <span class="toggle-group-label">เส้นอ้างอิงบนกราฟ:</span>
+              <label class="toggle-chip">
+                <input type="checkbox" id="togglePlanLines" checked />
+                <span>แผนลงทุน (TP2 · TP1 · Avg · SL)</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="toggleConsensusLine" checked />
+                <span>เป้า Consensus</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="toggleEmaLines" />
+                <span>เส้นเทคนิค EMA (20 · 50 · 200)</span>
+              </label>
+            </div>
+            <div class="explorer-ref-legend" id="explorerRefLegend"></div>
+          </div>
+
+          <!-- Summary Strip Above Chart -->
+          <div class="explorer-summary-bar" id="explorerSummaryBar">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Main Explorer Chart Canvas -->
+          <div class="chart-box chart-box-xl">
+            <canvas id="stockExplorerChart" aria-label="กราฟราคาหุ้นขนาดใหญ่แบบโต้ตอบได้"></canvas>
+          </div>
+        </div>
+
+        <!-- (ข) Core 6 Mini Price Charts Grid -->
+        <div class="tranche-section-head">
+          <h3 class="sub-heading">ภาพรวมกราฟราคา 6 เดือน — พอร์ตหลัก 6 หุ้น (Core 6 Mini Charts)</h3>
+          <p class="sub-hint">แสดงเส้นราคาปิด 126 วัน พร้อมเส้นประ Stop Loss (แดง) และทุนเฉลี่ยแผน (ส้ม) · คลิกการ์ดเพื่อเปิดดูบนกราฟใหญ่ด้านบน</p>
+        </div>
+        <div class="mini-charts-grid" id="coreMiniChartsGrid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
     <!-- 4. Core Portfolio 6 Stocks Table + Tranche Breakdown -->
-    <section class="section" id="core-portfolio">
+    <section class="section section-alt" id="core-portfolio">
       <div class="container">
         <div class="section-head">
           <div>
@@ -268,7 +341,7 @@
                   <th class="num-col">น้ำหนัก &amp; งบ (บาท)</th>
                   <th class="num-col">คะแนนพื้นฐาน</th>
                   <th class="num-col">ราคาล่าสุด / เทรนด์</th>
-                  <th class="num-col" title="แสดง — หากข้อมูลต้นทางเป็น null">P/E · Fwd · P/BV</th>
+                  <th class="num-col" title="P/E (SET), Forward P/E (Yahoo Finance) และ P/BV (SET)">P/E · Fwd · P/BV</th>
                   <th class="num-col">ปันผลปกติ &amp; รอบ XD</th>
                   <th>แผนเข้าซื้อ 3 ไม้ (บาท/ไม้)</th>
                   <th class="num-col">SL / TP1 / TP2</th>
@@ -295,7 +368,7 @@
     </section>
 
     <!-- 5. Watchlist & Excluded Stocks -->
-    <section class="section section-alt" id="watchlist">
+    <section class="section" id="watchlist">
       <div class="container">
         <div class="section-head">
           <div>
@@ -324,7 +397,7 @@
     </section>
 
     <!-- 6. Dynamic Cash Policy, Risk Rules & 6-Month Roadmap -->
-    <section class="section" id="risk-roadmap">
+    <section class="section section-alt" id="risk-roadmap">
       <div class="container">
         <div class="section-head">
           <div>
@@ -382,7 +455,7 @@
     </section>
 
     <!-- 7. Macro Backdrop, Glossary & Sources -->
-    <section class="section section-alt" id="macro-sources">
+    <section class="section" id="macro-sources">
       <div class="container">
         <div class="section-head">
           <div>
