@@ -1,0 +1,1477 @@
+/* ==========================================================================
+   SET Medium-Term Investment Plan Dashboard — Main Application
+   Loads ./data/pm_final_plan.json (Single Source of Truth)
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const STATE = {
+    data: null,
+    budget: 100000,
+    sortBy: 'weight_pct',
+    priceChartMode: 'pct',
+    activeDrawerSymbol: null,
+    charts: {
+      equity: null,
+      allocation: null,
+      sector: null,
+      priceLevels: null,
+      drawerStock: null
+    }
+  };
+
+  const PALETTE = [
+    '#0f4c81', // ADVANC
+    '#0d9488', // BDMS
+    '#2563eb', // CPN
+    '#6366f1', // BBL
+    '#0284c7', // KTB
+    '#d97706', // WHA
+    '#64748b'  // CASH
+  ];
+
+  // ---------- Formatters & Helpers ----------
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function fmtThb(val, decimals = 0) {
+    if (val === null || val === undefined || Number.isNaN(val)) return '—';
+    const sign = val < 0 ? '-' : '';
+    const abs = Math.abs(val);
+    return `${sign}฿${abs.toLocaleString('th-TH', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    })}`;
+  }
+
+  function fmtPrice(val) {
+    if (val === null || val === undefined || Number.isNaN(val)) return '—';
+    return Number(val).toLocaleString('th-TH', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function fmtPct(val, showPlus = false, decimals = 2) {
+    if (val === null || val === undefined || Number.isNaN(val)) return '—';
+    const num = Number(val);
+    const prefix = showPlus && num > 0 ? '+' : '';
+    return `${prefix}${num.toFixed(decimals)}%`;
+  }
+
+  function fmtRatio(val, suffix = 'x') {
+    if (val === null || val === undefined || Number.isNaN(val)) return '—';
+    return `${Number(val).toFixed(2)}${suffix}`;
+  }
+
+  function fmtThaiDate(isoStr) {
+    if (!isoStr) return '—';
+    const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const parts = isoStr.split('-');
+    if (parts.length !== 3) return isoStr;
+    const y = Number(parts[0]) + 543;
+    const m = months[Number(parts[1]) - 1] || parts[1];
+    const d = Number(parts[2]);
+    return `${d} ${m} ${y}`;
+  }
+
+  function fmtShortDate(isoStr) {
+    if (!isoStr) return '';
+    const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const parts = isoStr.split('-');
+    if (parts.length !== 3) return isoStr;
+    return `${Number(parts[2])} ${months[Number(parts[1]) - 1]}`;
+  }
+
+  function getTrendClass(status) {
+    const s = (status || '').toLowerCase();
+    if (s.includes('up')) return 'trend-uptrend';
+    if (s.includes('side')) return 'trend-sideways';
+    if (s.includes('pull')) return 'trend-pullback';
+    return 'trend-downtrend';
+  }
+
+  function getSpecialDivNote(stock) {
+    if (stock?.valuation?.dividend_note) return stock.valuation.dividend_note;
+    const specialRule = (STATE.data?.risk_management_rules || []).find((r) => r.includes('ปันผลพิเศษ'));
+    if (stock.symbol === 'ADVANC') {
+      return specialRule || 'ไม่นำ SET Trailing Yield ที่รวมปันผลพิเศษของ ADVANC (10.30%) มาคำนวณ — ใช้ปันผลปกติ 5.22% เท่านั้น';
+    }
+    if (stock.symbol === 'GULF') {
+      return specialRule || 'ไม่นำ SET Trailing Yield ที่รวมปันผลพิเศษของ GULF (5.42%) มาคำนวณ — ใช้ปันผลปกติ 1.75% เท่านั้น';
+    }
+    return null;
+  }
+
+  function getAllStocks() {
+    if (!STATE.data) return [];
+    return [
+      ...(STATE.data.core_portfolio || []),
+      ...(STATE.data.watchlist || []),
+      ...(STATE.data.excluded || [])
+    ];
+  }
+
+  function getChartColors() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    return {
+      text: dark ? '#cbd5e1' : '#334155',
+      muted: dark ? '#94a3b8' : '#64748b',
+      grid: dark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.08)',
+      tooltipBg: dark ? '#0f172a' : '#0f172a',
+      tooltipBorder: dark ? '#334155' : '#1e293b',
+      surface: dark ? '#131d31' : '#ffffff'
+    };
+  }
+
+  // ---------- Theme Handling ----------
+  function initTheme() {
+    const saved = localStorage.getItem('set_plan_theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme = saved || (prefersDark ? 'dark' : 'light');
+    applyTheme(theme, false);
+
+    const toggleBtn = document.getElementById('themeToggle');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next, true);
+      });
+    }
+  }
+
+  function applyTheme(theme, rerenderCharts = true) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('set_plan_theme', theme);
+    const label = document.querySelector('#themeToggle .theme-label');
+    if (label) {
+      label.textContent = theme === 'dark' ? 'โหมดสว่าง' : 'โหมดมืด';
+    }
+    if (rerenderCharts && STATE.data) {
+      renderAllCharts();
+      if (STATE.activeDrawerSymbol) {
+        const st = getAllStocks().find((s) => s.symbol === STATE.activeDrawerSymbol);
+        if (st) renderDrawerStockChart(st);
+      }
+    }
+  }
+
+  // ---------- Render Hero & Calculator ----------
+  function renderHero() {
+    const { metadata, set_index } = STATE.data;
+    document.getElementById('planTitle').textContent = metadata.plan_title;
+    document.getElementById('planSubtitle').textContent = metadata.subtitle;
+    document.getElementById('heroDateBadge').textContent = `ข้อมูล ณ ${fmtThaiDate(metadata.as_of_date)}`;
+    document.getElementById('heroHorizonBadge').textContent = `กรอบลงทุน ${metadata.horizon_months} เดือน (${metadata.horizon_window_th})`;
+    document.getElementById('heroStrategyBadge').textContent = `หุ้นหลัก ${STATE.data.portfolio_summary.equity_weight_pct}% + เงินสด ${STATE.data.portfolio_summary.cash_weight_pct}%`;
+
+    // SET Index Strip
+    document.getElementById('setClose').textContent = fmtPrice(set_index.latest_close);
+    document.getElementById('set6mRet').textContent = `6M: ${fmtPct(set_index.returns_pct['6m'], true)} | 1Y: ${fmtPct(set_index.returns_pct['1y'], true)}`;
+    document.getElementById('setValuation').textContent = `P/E ${fmtRatio(set_index.valuation.pe_trailing)} · P/BV ${fmtRatio(set_index.valuation.pbv)}`;
+    document.getElementById('setDivYield').textContent = `SET Div Yield ${fmtPct(set_index.valuation.dividend_yield_pct)} (ณ ${fmtThaiDate(set_index.valuation.as_of_date)})`;
+    document.getElementById('setRsi').textContent = `RSI14: ${set_index.indicators.rsi14.toFixed(2)} | EMA200: ${fmtPrice(set_index.indicators.ema200)}`;
+    document.getElementById('setLevels').textContent = `แนวรับ ${fmtPrice(set_index.key_levels.support_1)} / ${fmtPrice(set_index.key_levels.support_2)} · แนวต้าน ${fmtPrice(set_index.key_levels.resistance_major[1])}`;
+
+    // Disclaimer & Repo Link
+    document.getElementById('disclaimerText').textContent = metadata.disclaimer_th;
+    const repoLink = document.getElementById('repoFooterLink');
+    if (repoLink && metadata.repository_url) {
+      repoLink.href = metadata.repository_url;
+    }
+  }
+
+  function updateBudgetDependentUI() {
+    const ps = STATE.data.portfolio_summary;
+    const budget = STATE.budget;
+
+    const equityThb = budget * (ps.equity_weight_pct / 100);
+    const cashThb = budget * (ps.cash_weight_pct / 100);
+    const estDivThb = budget * (ps.expected_regular_div_yield_total_pct / 100);
+    const maxSlThb = budget * (ps.worst_case_simultaneous_sl_pct / 100);
+
+    document.getElementById('calcEquityThb').textContent = fmtThb(equityThb);
+    document.getElementById('calcCashThb').textContent = fmtThb(cashThb);
+    document.getElementById('calcDivThb').textContent = fmtThb(estDivThb);
+    document.getElementById('calcRiskThb').textContent = fmtThb(maxSlThb);
+    document.getElementById('trancheBudgetEcho').textContent = fmtThb(budget);
+
+    renderCoreTableAndCards();
+    renderCashPolicy();
+    renderAllocationChart();
+
+    if (STATE.activeDrawerSymbol) {
+      openDrawer(STATE.activeDrawerSymbol, true);
+    }
+  }
+
+  function initCalculatorEvents() {
+    const input = document.getElementById('budgetInput');
+    const presets = document.querySelectorAll('.preset-btn');
+
+    const setBudget = (val) => {
+      const clean = Math.max(1000, Math.min(1000000000, Number(val) || 0));
+      if (clean <= 0) return;
+      STATE.budget = clean;
+      presets.forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.budget) === clean);
+      });
+      updateBudgetDependentUI();
+    };
+
+    input.addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      if (val >= 1000) {
+        setBudget(val);
+      }
+    });
+
+    presets.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = Number(btn.dataset.budget);
+        input.value = val;
+        setBudget(val);
+      });
+    });
+  }
+
+  // ---------- Render KPI Cards ----------
+  function renderKpiCards() {
+    const ps = STATE.data.portfolio_summary;
+    const setRisk = STATE.data.set_index.risk_6m;
+
+    document.getElementById('weightedScoreNote').textContent =
+      `คะแนนพื้นฐานถ่วงน้ำหนักพอร์ต: ${ps.weighted_fundamental_score_100.toFixed(2)} / 100`;
+
+    const cards = [
+      {
+        label: 'ผลตอบแทนย้อนหลัง 6 เดือน (Backtest)',
+        tag: `Alpha ${fmtPct(ps.backtest_6m_alpha_pct, true)}`,
+        tagClass: 'kpi-tag-emerald',
+        accent: 'var(--emerald)',
+        value: fmtPct(ps.backtest_6m_return_pct, true),
+        valueClass: 'text-emerald',
+        detail: `เทียบดัชนี SET ${fmtPct(ps.set_6m_return_pct, true)} (ข้อมูลจริง 126 วันทำการ)`
+      },
+      {
+        label: 'Max Drawdown ย้อนหลัง 6 เดือน',
+        tag: `เพดาน ${fmtPct(ps.max_drawdown_ceiling_pct)}`,
+        tagClass: 'kpi-tag-blue',
+        accent: 'var(--blue)',
+        value: fmtPct(ps.backtest_6m_max_drawdown_pct),
+        valueClass: '',
+        detail: `ต่ำกว่าเกณฑ์ควบคุม -10.00% และดีกว่า SET (${fmtPct(setRisk.max_drawdown_6m_pct)})`
+      },
+      {
+        label: 'Portfolio Beta (6 เดือน)',
+        tag: `Vol ${ps.backtest_6m_volatility_ann_pct.toFixed(2)}%`,
+        tagClass: 'kpi-tag-blue',
+        accent: 'var(--accent)',
+        value: ps.portfolio_beta_6m.toFixed(2),
+        valueClass: '',
+        detail: `ผันผวนต่ำกว่าตลาดชัดเจน (SET Vol ${setRisk.annualized_volatility_6m_pct.toFixed(2)}%)`
+      },
+      {
+        label: 'ปันผลปกติเฉลี่ย (Regular Yield)',
+        tag: `พอร์ตรวม ${fmtPct(ps.expected_regular_div_yield_total_pct)}`,
+        tagClass: 'kpi-tag-amber',
+        accent: 'var(--amber)',
+        value: fmtPct(ps.expected_regular_div_yield_equity_pct),
+        valueClass: 'text-emerald',
+        detail: `เฉพาะส่วนหุ้น 85% (ไม่รวมปันผลพิเศษครั้งเดียวของ ADVANC)`
+      },
+      {
+        label: 'คาดการณ์ Total Return 12 เดือน',
+        tag: `พอร์ตรวม ${fmtPct(ps.expected_1y_total_return_total_pct, true)}`,
+        tagClass: 'kpi-tag-emerald',
+        accent: 'var(--emerald)',
+        value: fmtPct(ps.expected_1y_total_return_equity_pct, true),
+        valueClass: 'text-emerald',
+        detail: `ส่วนหุ้น 85% (Consensus Upside พอร์ตรวม ${fmtPct(ps.expected_price_upside_total_pct, true)} + ปันผลปกติ)`
+      },
+      {
+        label: 'งบความเสี่ยง Stop Loss พร้อมกันทุกตัว',
+        tag: `Worst Case`,
+        tagClass: 'kpi-tag-rose',
+        accent: 'var(--rose)',
+        value: fmtPct(ps.worst_case_simultaneous_sl_pct),
+        valueClass: 'text-rose',
+        detail: `ขาดทุนรวมกรณีโดน SL ทั้ง 6 หุ้นพร้อมกัน (จำกัดไม่เกิน ~1.1% ต่อตัว)`
+      }
+    ];
+
+    const grid = document.getElementById('kpiGrid');
+    grid.innerHTML = cards.map((c) => `
+      <article class="kpi-card" style="--kpi-accent: ${c.accent}">
+        <div class="kpi-top">
+          <span class="kpi-label">${escapeHtml(c.label)}</span>
+          <span class="kpi-tag ${c.tagClass} num">${escapeHtml(c.tag)}</span>
+        </div>
+        <div class="kpi-value num ${c.valueClass}">${escapeHtml(c.value)}</div>
+        <div class="kpi-detail">${escapeHtml(c.detail)}</div>
+      </article>
+    `).join('');
+  }
+
+  // ---------- Charts (Chart.js) ----------
+  function destroyChart(key) {
+    if (STATE.charts[key]) {
+      STATE.charts[key].destroy();
+      STATE.charts[key] = null;
+    }
+  }
+
+  function renderAllCharts() {
+    if (typeof Chart === 'undefined') return;
+    renderEquityCurveChart();
+    renderAllocationChart();
+    renderSectorChart();
+    renderPriceLevelsChart();
+  }
+
+  function renderEquityCurveChart() {
+    const ctx = document.getElementById('equityCurveChart');
+    if (!ctx || typeof Chart === 'undefined') return;
+    destroyChart('equity');
+
+    const ec = STATE.data.equity_curve_6m;
+    const ps = STATE.data.portfolio_summary;
+    const colors = getChartColors();
+
+    const badgesEl = document.getElementById('equityLegendBadges');
+    if (badgesEl) {
+      badgesEl.innerHTML = `
+        <span class="kpi-tag kpi-tag-emerald num">PM Core 6 + Cash 15%: ${ec.portfolio_base100[ec.portfolio_base100.length - 1].toFixed(2)} (${fmtPct(ps.backtest_6m_return_pct, true)})</span>
+        <span class="kpi-tag kpi-tag-rose num">SET Index: ${ec.set_base100[ec.set_base100.length - 1].toFixed(2)} (${fmtPct(ps.set_6m_return_pct, true)})</span>
+        <span class="kpi-tag kpi-tag-blue num">Alpha: ${fmtPct(ps.backtest_6m_alpha_pct, true)}</span>
+      `;
+    }
+
+    STATE.charts.equity = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ec.dates.map(fmtShortDate),
+        datasets: [
+          {
+            label: 'พอร์ต PM Core 6 + เงินสด 15% (Base=100)',
+            data: ec.portfolio_base100,
+            borderColor: '#0d9488',
+            backgroundColor: 'rgba(13, 148, 136, 0.14)',
+            borderWidth: 2.5,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            fill: true,
+            tension: 0.2
+          },
+          {
+            label: 'ดัชนี SET Index (Base=100)',
+            data: ec.set_base100,
+            borderColor: '#dc2626',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            borderDash: [5, 4],
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            fill: false,
+            tension: 0.2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'start',
+            labels: { color: colors.text, usePointStyle: true, boxWidth: 10, font: { family: 'Noto Sans Thai', size: 12 } }
+          },
+          tooltip: {
+            backgroundColor: colors.tooltipBg,
+            borderColor: colors.tooltipBorder,
+            borderWidth: 1,
+            padding: 11,
+            titleFont: { family: 'Noto Sans Thai', weight: '700' },
+            bodyFont: { family: 'JetBrains Mono', size: 12 },
+            callbacks: {
+              title: (items) => {
+                const idx = items[0].dataIndex;
+                return fmtThaiDate(ec.dates[idx]);
+              },
+              afterBody: (items) => {
+                if (items.length >= 2) {
+                  const diff = items[0].parsed.y - items[1].parsed.y;
+                  const sign = diff >= 0 ? '+' : '';
+                  return `\nส่วนต่าง Alpha สะสม: ${sign}${diff.toFixed(2)} จุด`;
+                }
+                return '';
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: colors.muted, maxTicksLimit: 10, font: { family: 'Noto Sans Thai', size: 11 } }
+          },
+          y: {
+            grid: { color: colors.grid },
+            ticks: { color: colors.muted, font: { family: 'JetBrains Mono', size: 11 } }
+          }
+        }
+      }
+    });
+  }
+
+  function renderAllocationChart() {
+    const ctx = document.getElementById('allocationChart');
+    if (!ctx || typeof Chart === 'undefined') return;
+    destroyChart('allocation');
+
+    const core = STATE.data.core_portfolio;
+    const cashPct = STATE.data.portfolio_summary.cash_weight_pct;
+    const colors = getChartColors();
+
+    const labels = [...core.map((s) => `${s.symbol} (${s.weight_pct}%)`), `CASH (${cashPct}%)`];
+    const values = [...core.map((s) => s.weight_pct), cashPct];
+
+    STATE.charts.allocation = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels,
+        datasets: [{
+          data: values,
+          backgroundColor: PALETTE,
+          borderColor: colors.surface,
+          borderWidth: 3,
+          hoverOffset: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '58%',
+        plugins: {
+          legend: {
+            position: 'right',
+            labels: {
+              color: colors.text,
+              usePointStyle: true,
+              padding: 12,
+              font: { family: 'Noto Sans Thai', size: 12 }
+            }
+          },
+          tooltip: {
+            backgroundColor: colors.tooltipBg,
+            padding: 11,
+            bodyFont: { family: 'JetBrains Mono', size: 12 },
+            callbacks: {
+              label: (item) => {
+                const pct = item.parsed;
+                const thb = STATE.budget * (pct / 100);
+                return ` ${item.label}: ${fmtThb(thb)}`;
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function renderSectorChart() {
+    const ctx = document.getElementById('sectorChart');
+    if (!ctx || typeof Chart === 'undefined') return;
+    destroyChart('sector');
+
+    const sectorMap = STATE.data.portfolio_summary.sector_allocation_pct;
+    const entries = Object.entries(sectorMap).sort((a, b) => b[1] - a[1]);
+    const colors = getChartColors();
+
+    const barColors = entries.map(([label]) =>
+      label.toLowerCase().includes('cash') ? '#64748b' : '#0f4c81'
+    );
+
+    STATE.charts.sector = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: entries.map(([k]) => k),
+        datasets: [{
+          label: 'น้ำหนัก (%)',
+          data: entries.map(([, v]) => v),
+          backgroundColor: barColors,
+          borderRadius: 6,
+          barThickness: 22
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: colors.tooltipBg,
+            padding: 10,
+            bodyFont: { family: 'JetBrains Mono', size: 12 },
+            callbacks: {
+              label: (item) => ` ${item.parsed.x}% (${fmtThb(STATE.budget * (item.parsed.x / 100))})`
+            }
+          }
+        },
+        scales: {
+          x: {
+            max: 30,
+            grid: { color: colors.grid },
+            ticks: {
+              color: colors.muted,
+              callback: (v) => `${v}%`,
+              font: { family: 'JetBrains Mono', size: 11 }
+            }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { color: colors.text, font: { family: 'Noto Sans Thai', size: 11.5 } }
+          }
+        }
+      }
+    });
+  }
+
+  function renderPriceLevelsChart() {
+    const ctx = document.getElementById('priceLevelsChart');
+    if (!ctx || typeof Chart === 'undefined') return;
+    destroyChart('priceLevels');
+
+    const core = STATE.data.core_portfolio;
+    const colors = getChartColors();
+    const labels = core.map((s) => `${s.symbol} (฿${fmtPrice(s.latest_price)})`);
+    const subtitleEl = document.getElementById('priceChartSubtitle');
+
+    if (STATE.priceChartMode === 'pct') {
+      if (subtitleEl) {
+        subtitleEl.textContent = 'แสดงระยะห่าง % จากราคาล่าสุด (0%) ของ Stop Loss, ทุนเฉลี่ย 3 ไม้, TP1, TP2 และ Analyst Consensus (ชี้ที่แท่งเพื่อดูราคาบาทจริง)';
+      }
+
+      const pctDiff = (target, base) => Number((((target - base) / base) * 100).toFixed(2));
+
+      const slData = core.map((s) => pctDiff(s.trade_plan.stop_loss, s.latest_price));
+      const avgData = core.map((s) => pctDiff(s.trade_plan.planned_avg_entry, s.latest_price));
+      const tp1Data = core.map((s) => pctDiff(s.trade_plan.take_profit_1, s.latest_price));
+      const tp2Data = core.map((s) => pctDiff(s.trade_plan.take_profit_2, s.latest_price));
+      const consData = core.map((s) => pctDiff(s.valuation.consensus_target_mean, s.latest_price));
+
+      const rawPrices = [
+        core.map((s) => s.trade_plan.stop_loss),
+        core.map((s) => s.trade_plan.planned_avg_entry),
+        core.map((s) => s.trade_plan.take_profit_1),
+        core.map((s) => s.trade_plan.take_profit_2),
+        core.map((s) => s.valuation.consensus_target_mean)
+      ];
+
+      STATE.charts.priceLevels = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Stop Loss', data: slData, backgroundColor: '#dc2626', borderRadius: 4 },
+            { label: 'ทุนเฉลี่ย 3 ไม้', data: avgData, backgroundColor: '#f59e0b', borderRadius: 4 },
+            { label: 'Take Profit 1', data: tp1Data, backgroundColor: '#0d9488', borderRadius: 4 },
+            { label: 'Take Profit 2', data: tp2Data, backgroundColor: '#059669', borderRadius: 4 },
+            { label: 'Consensus Mean', data: consData, backgroundColor: '#2563eb', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { color: colors.text, usePointStyle: true, font: { family: 'Noto Sans Thai', size: 12 } }
+            },
+            tooltip: {
+              backgroundColor: colors.tooltipBg,
+              padding: 11,
+              bodyFont: { family: 'JetBrains Mono', size: 12 },
+              callbacks: {
+                label: (item) => {
+                  const thb = rawPrices[item.datasetIndex][item.dataIndex];
+                  const sign = item.parsed.y > 0 ? '+' : '';
+                  return ` ${item.dataset.label}: ฿${fmtPrice(thb)} (${sign}${item.parsed.y.toFixed(2)}%)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: colors.text, font: { family: 'JetBrains Mono', size: 11.5, weight: '600' } }
+            },
+            y: {
+              grid: { color: colors.grid },
+              ticks: {
+                color: colors.muted,
+                callback: (v) => `${v > 0 ? '+' : ''}${v}%`,
+                font: { family: 'JetBrains Mono', size: 11 }
+              }
+            }
+          }
+        }
+      });
+    } else {
+      if (subtitleEl) {
+        subtitleEl.textContent = 'เปรียบเทียบอัตราส่วนผลตอบแทนต่อความเสี่ยง (Risk : Reward) จากทุนเฉลี่ยแผน 3 ไม้ไปยัง TP1, Blended และ TP2';
+      }
+
+      STATE.charts.priceLevels = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: core.map((s) => s.symbol),
+          datasets: [
+            { label: 'R:R (TP1)', data: core.map((s) => s.trade_plan.rr_tp1), backgroundColor: '#0d9488', borderRadius: 5 },
+            { label: 'R:R (Blended)', data: core.map((s) => s.trade_plan.rr_blended), backgroundColor: '#2563eb', borderRadius: 5 },
+            { label: 'R:R (TP2)', data: core.map((s) => s.trade_plan.rr_tp2), backgroundColor: '#059669', borderRadius: 5 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { color: colors.text, usePointStyle: true, font: { family: 'Noto Sans Thai', size: 12 } }
+            },
+            tooltip: {
+              backgroundColor: colors.tooltipBg,
+              padding: 11,
+              bodyFont: { family: 'JetBrains Mono', size: 12 },
+              callbacks: {
+                label: (item) => ` ${item.dataset.label}: ${item.parsed.y.toFixed(2)} : 1`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: colors.text, font: { family: 'JetBrains Mono', size: 12, weight: '700' } }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: colors.grid },
+              ticks: {
+                color: colors.muted,
+                callback: (v) => `${v}:1`,
+                font: { family: 'JetBrains Mono', size: 11 }
+              }
+            }
+          }
+        }
+      });
+    }
+  }
+
+  function initPriceChartToggle() {
+    const btns = document.querySelectorAll('.segmented-control .seg-btn');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        STATE.priceChartMode = btn.dataset.mode;
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        renderPriceLevelsChart();
+      });
+    });
+  }
+
+  // ---------- Core Portfolio Table & Cards ----------
+  function getSortedCore() {
+    const list = [...STATE.data.core_portfolio];
+    const key = STATE.sortBy;
+    list.sort((a, b) => {
+      const getVal = (s) => {
+        if (key === 'weight_pct') return s.weight_pct;
+        if (key === 'fundamental_score_100') return s.fundamental_score_100;
+        if (key === 'regular_dividend_yield_pct') return s.valuation.regular_dividend_yield_pct;
+        if (key === 'expected_1y_total_return_pct') return s.valuation.expected_1y_total_return_pct;
+        if (key === 'rr_tp2') return s.trade_plan.rr_tp2;
+        return s.weight_pct;
+      };
+      return getVal(b) - getVal(a);
+    });
+    return list;
+  }
+
+  function renderCoreTableAndCards() {
+    const core = getSortedCore();
+    const cashPct = STATE.data.portfolio_summary.cash_weight_pct;
+    const cashThb = STATE.budget * (cashPct / 100);
+
+    // Special Dividend Notice Banner
+    const specialRule = (STATE.data.risk_management_rules || []).find((r) => r.includes('ปันผลพิเศษ'));
+    const bannerEl = document.getElementById('specialDivBannerText');
+    if (bannerEl && specialRule) {
+      bannerEl.innerHTML = `<strong>ข้อควรระวังเรื่องปันผลปกติ vs ปันผลพิเศษ:</strong> ${escapeHtml(specialRule.replace(/^หมายเหตุปันผลพิเศษ:\s*/, ''))}`;
+    }
+
+    // Table Rows
+    const tbody = document.getElementById('coreTableBody');
+    const stockRows = core.map((s) => {
+      const allocThb = STATE.budget * (s.weight_pct / 100);
+      const tp = s.trade_plan;
+      const val = s.valuation;
+      const specialNote = getSpecialDivNote(s);
+      const xdShort = (s.xd_window || '').split('(')[0].trim();
+
+      const tranchesHtml = tp.entry_tranches.map((tr) => {
+        const trThb = allocThb * (tr.allocation_pct / 100);
+        return `
+          <div class="tranche-mini-item">
+            <span class="num">ไม้ ${tr.tranche} (${tr.allocation_pct}%): <strong>${fmtPrice(tr.price_zone[0])}–${fmtPrice(tr.price_zone[1])}</strong></span>
+            <span class="num text-muted">${fmtThb(trThb)}</span>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <tr class="stock-row" data-symbol="${escapeHtml(s.symbol)}">
+          <td>
+            <div class="sym-cell">
+              <span class="sym-code">${escapeHtml(s.symbol)}</span>
+              <span class="sym-pillar">${escapeHtml(s.pillar)}</span>
+              <span class="text-muted" style="font-size:0.74rem">${escapeHtml(s.name_th)}</span>
+            </div>
+          </td>
+          <td class="num-col">
+            <div class="num" style="font-weight:700;font-size:0.95rem">${s.weight_pct}%</div>
+            <div class="num text-muted" style="font-size:0.8rem">${fmtThb(allocThb)}</div>
+          </td>
+          <td class="num-col">
+            <span class="score-pill">${s.fundamental_score_100.toFixed(1)}</span>
+            <div class="text-muted" style="font-size:0.72rem;margin-top:3px">อันดับ #${s.fundamental_rank}</div>
+          </td>
+          <td class="num-col">
+            <div class="num" style="font-weight:700">฿${fmtPrice(s.latest_price)}</div>
+            <span class="trend-badge ${getTrendClass(s.trend_status)}">${escapeHtml(s.trend_status)}</span>
+            <div class="num text-muted" style="font-size:0.72rem;margin-top:2px">RSI ${s.indicators.rsi14.toFixed(1)}</div>
+          </td>
+          <td class="num-col">
+            <div class="num" style="font-size:0.78rem">P/E: ${fmtRatio(val.pe_set)}</div>
+            <div class="num" style="font-size:0.78rem">Fwd: ${fmtRatio(val.forward_pe_yf)}</div>
+            <div class="num" style="font-size:0.78rem;font-weight:700">P/BV: ${fmtRatio(val.pbv_set)}</div>
+          </td>
+          <td class="num-col">
+            <div class="num text-emerald" style="font-weight:700">${fmtPct(val.regular_dividend_yield_pct)}</div>
+            ${specialNote ? `<div class="div-warn-badge" title="${escapeHtml(specialNote)}">⚠️ ไม่รวมปันผลพิเศษ</div>` : ''}
+            <div class="text-muted" style="font-size:0.73rem;margin-top:4px">${escapeHtml(xdShort)}</div>
+          </td>
+          <td>
+            <div class="tranche-mini-list">
+              ${tranchesHtml}
+              <div class="num text-muted" style="font-size:0.72rem;padding-left:2px">ทุนเฉลี่ยแผน: <strong>฿${fmtPrice(tp.planned_avg_entry)}</strong></div>
+            </div>
+          </td>
+          <td class="num-col">
+            <div class="num text-rose" style="font-weight:700;font-size:0.8rem">SL ${fmtPrice(tp.stop_loss)} (${fmtPct(tp.risk_from_avg_entry_pct)})</div>
+            <div class="num text-emerald" style="font-size:0.79rem;margin-top:3px">TP1 ${fmtPrice(tp.take_profit_1)}</div>
+            <div class="num text-emerald" style="font-weight:700;font-size:0.79rem">TP2 ${fmtPrice(tp.take_profit_2)}</div>
+          </td>
+          <td class="num-col">
+            <div class="num" style="font-weight:800;font-size:0.92rem;color:var(--primary)">${tp.rr_tp2.toFixed(2)}:1</div>
+            <div class="num text-muted" style="font-size:0.72rem">TP1 ${tp.rr_tp1.toFixed(2)}:1</div>
+            <div class="num text-emerald" style="font-size:0.73rem;margin-top:2px">TR ${fmtPct(val.expected_1y_total_return_pct, true)}</div>
+          </td>
+          <td class="action-col">
+            <button type="button" class="btn-detail" data-open-drawer="${escapeHtml(s.symbol)}">ดูแผน &amp; กราฟ</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    const cashRow = `
+      <tr class="cash-row">
+        <td>
+          <div class="sym-cell">
+            <span class="sym-code" style="color:var(--text-muted)">CASH</span>
+            <span class="sym-pillar">เงินสดสำรองเชิงกลยุทธ์ (Tactical Cash)</span>
+          </div>
+        </td>
+        <td class="num-col">
+          <div class="num" style="font-weight:700;font-size:0.95rem">${cashPct}%</div>
+          <div class="num text-muted" style="font-size:0.8rem">${fmtThb(cashThb)}</div>
+        </td>
+        <td class="num-col text-muted">—</td>
+        <td class="num-col text-muted">สภาพคล่อง</td>
+        <td class="num-col text-muted">—</td>
+        <td class="num-col text-muted">กันกระแทกพอร์ต</td>
+        <td colspan="3" style="font-size:0.8rem;color:var(--text-secondary)">
+          ปรับสัดส่วน 10%–40% อัตโนมัติตามระดับดัชนี SET (ปัจจุบัน SET 1,467.22 → คงเงินสด 15% รอจังหวะย่อซื้อหรือดึง Watchlist)
+        </td>
+        <td class="action-col"><a href="#risk-roadmap" class="btn-detail" style="text-decoration:none">ดูนโยบาย</a></td>
+      </tr>
+    `;
+
+    tbody.innerHTML = stockRows + cashRow;
+
+    // Bind row click & button click
+    tbody.querySelectorAll('tr.stock-row').forEach((tr) => {
+      tr.addEventListener('click', () => openDrawer(tr.dataset.symbol));
+    });
+    tbody.querySelectorAll('[data-open-drawer]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openDrawer(btn.dataset.openDrawer);
+      });
+    });
+
+    // Core Quick Cards Grid
+    const cardsGrid = document.getElementById('coreCardsGrid');
+    cardsGrid.innerHTML = core.map((s) => {
+      const allocThb = STATE.budget * (s.weight_pct / 100);
+      const tp = s.trade_plan;
+      const val = s.valuation;
+      const specialNote = getSpecialDivNote(s);
+
+      return `
+        <article class="stock-card">
+          <div class="stock-card-head">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <strong class="sym-code" style="font-size:1.1rem">${escapeHtml(s.symbol)}</strong>
+                <span class="score-pill">${s.weight_pct}% · ${fmtThb(allocThb)}</span>
+                <span class="trend-badge ${getTrendClass(s.trend_status)}">${escapeHtml(s.trend_status)}</span>
+              </div>
+              <div class="text-muted" style="font-size:0.78rem;margin-top:2px">${escapeHtml(s.name_th)}</div>
+            </div>
+            <div class="num" style="text-align:right">
+              <div style="font-weight:800;font-size:1.02rem">฿${fmtPrice(s.latest_price)}</div>
+              <div style="font-size:0.72rem;color:var(--emerald)">เป้า ${fmtPrice(val.consensus_target_mean)} (${fmtPct(val.consensus_upside_pct, true)})</div>
+            </div>
+          </div>
+
+          <div class="stock-card-metrics">
+            <div class="metric-mini">
+              <span>ปันผลปกติ</span>
+              <strong class="num text-emerald">${fmtPct(val.regular_dividend_yield_pct)}</strong>
+            </div>
+            <div class="metric-mini">
+              <span>ทุนเฉลี่ยแผน</span>
+              <strong class="num">฿${fmtPrice(tp.planned_avg_entry)}</strong>
+            </div>
+            <div class="metric-mini">
+              <span>Stop Loss / R:R</span>
+              <strong class="num text-rose">฿${fmtPrice(tp.stop_loss)} · ${tp.rr_tp2.toFixed(1)}x</strong>
+            </div>
+          </div>
+
+          ${specialNote ? `<div class="div-warn-badge" style="white-space:normal">⚠️ ไม่รวมปันผลพิเศษ — ใช้ Regular Yield ${fmtPct(val.regular_dividend_yield_pct)} เท่านั้น</div>` : ''}
+
+          <div class="tranche-bars">
+            ${tp.entry_tranches.map((tr) => {
+              const trThb = allocThb * (tr.allocation_pct / 100);
+              return `
+                <div class="tranche-bar-row">
+                  <span class="num">ไม้ ${tr.tranche} (${tr.allocation_pct}%): <strong>฿${fmtPrice(tr.price_zone[0])}–${fmtPrice(tr.price_zone[1])}</strong></span>
+                  <strong class="num" style="color:var(--primary)">${fmtThb(trThb)}</strong>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <p class="stock-card-rationale">${escapeHtml(s.pm_rationale)}</p>
+
+          <button type="button" class="btn-detail" style="width:100%;padding:9px" data-card-drawer="${escapeHtml(s.symbol)}">
+            ดูแผนละเอียด · Catalysts · กราฟ 6 เดือน →
+          </button>
+        </article>
+      `;
+    }).join('');
+
+    cardsGrid.querySelectorAll('[data-card-drawer]').forEach((btn) => {
+      btn.addEventListener('click', () => openDrawer(btn.dataset.cardDrawer));
+    });
+  }
+
+  // ---------- Watchlist & Excluded ----------
+  function renderWatchlistAndExcluded() {
+    const renderCompareCard = (s, isExcluded) => {
+      const val = s.valuation;
+      const risk = s.risk_profile;
+      const specialNote = getSpecialDivNote(s);
+      return `
+        <article class="compare-card">
+          <div class="stock-card-head">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <strong class="sym-code" style="font-size:1.1rem">${escapeHtml(s.symbol)}</strong>
+                <span class="score-pill">คะแนน ${s.fundamental_score_100.toFixed(1)} (#${s.fundamental_rank})</span>
+                <span class="trend-badge ${getTrendClass(s.trend_status)}">${escapeHtml(s.trend_status)}</span>
+              </div>
+              <div class="text-muted" style="font-size:0.79rem;margin-top:2px">${escapeHtml(s.name_th)} · ${escapeHtml(s.pillar)}</div>
+            </div>
+            <div class="num" style="text-align:right">
+              <div style="font-weight:800;font-size:1.02rem">฿${fmtPrice(s.latest_price)}</div>
+              <div style="font-size:0.73rem;color:var(--text-muted)">RSI ${s.indicators.rsi14.toFixed(1)}</div>
+            </div>
+          </div>
+
+          <div class="compare-stats-row">
+            <div class="metric-mini">
+              <span>ปันผลปกติ</span>
+              <strong class="num text-emerald">${fmtPct(val.regular_dividend_yield_pct)}</strong>
+            </div>
+            <div class="metric-mini">
+              <span>Upside เป้า</span>
+              <strong class="num text-blue">${fmtPct(val.consensus_upside_pct, true)}</strong>
+            </div>
+            <div class="metric-mini">
+              <span>Vol / MDD 6M</span>
+              <strong class="num text-rose">${risk.volatility_6m_ann_pct.toFixed(1)}% / ${risk.max_drawdown_6m_pct.toFixed(1)}%</strong>
+            </div>
+            <div class="metric-mini">
+              <span>Beta (Downside)</span>
+              <strong class="num">${risk.beta_set_official.toFixed(2)} (${risk.downside_beta_6m_vs_set.toFixed(2)})</strong>
+            </div>
+          </div>
+
+          ${specialNote ? `<div class="div-warn-badge" style="white-space:normal">⚠️ หมายเหตุปันผลพิเศษ: ${escapeHtml(specialNote)}</div>` : ''}
+
+          <div class="trigger-box ${isExcluded ? 'trigger-box-rose' : ''}">
+            <strong>${isExcluded ? 'เหตุผลที่คัดออก:' : 'เหตุผล PM & เงื่อนไขดึงเข้าพอร์ต:'}</strong>
+            ${escapeHtml(s.pm_rationale)}
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <span class="text-muted" style="font-size:0.78rem">จังหวะเทคนิค: ${escapeHtml(s.entry_timing)}</span>
+            <button type="button" class="btn-detail" data-compare-drawer="${escapeHtml(s.symbol)}">ดูกราฟ 6M &amp; ข้อมูลเต็ม →</button>
+          </div>
+        </article>
+      `;
+    };
+
+    const watchEl = document.getElementById('watchlistGrid');
+    watchEl.innerHTML = STATE.data.watchlist.map((s) => renderCompareCard(s, false)).join('');
+
+    const exclEl = document.getElementById('excludedGrid');
+    exclEl.innerHTML = STATE.data.excluded.map((s) => renderCompareCard(s, true)).join('');
+
+    document.querySelectorAll('[data-compare-drawer]').forEach((btn) => {
+      btn.addEventListener('click', () => openDrawer(btn.dataset.compareDrawer));
+    });
+  }
+
+  // ---------- Cash Policy, Risk Rules, Roadmap, XD Calendar ----------
+  function renderCashPolicy() {
+    const container = document.getElementById('cashPolicyList');
+    const policies = STATE.data.dynamic_cash_policy || [];
+
+    const calcRangeThb = (pctStr) => {
+      const nums = (pctStr.match(/\d+/g) || []).map(Number);
+      if (nums.length === 1) return fmtThb(STATE.budget * (nums[0] / 100));
+      if (nums.length >= 2) return `${fmtThb(STATE.budget * (nums[0] / 100))} – ${fmtThb(STATE.budget * (nums[1] / 100))}`;
+      return '';
+    };
+
+    container.innerHTML = policies.map((p) => {
+      const isCurrent = p.regime.includes('ปัจจุบัน');
+      return `
+        <div class="cash-regime-card ${isCurrent ? 'is-current' : ''}">
+          <div class="cash-regime-top">
+            <span class="cash-regime-title">
+              ${isCurrent ? '📍 ' : ''}${escapeHtml(p.regime)}
+            </span>
+            <span class="cash-target-pill">
+              เงินสด ${escapeHtml(p.target_cash_pct)} · ${calcRangeThb(p.target_cash_pct)}
+            </span>
+          </div>
+          <p class="cash-regime-action">${escapeHtml(p.action)}</p>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderRiskRulesAndRoadmap() {
+    const rulesEl = document.getElementById('riskRulesList');
+    rulesEl.innerHTML = (STATE.data.risk_management_rules || []).map((rule, idx) => {
+      const isSpecial = rule.includes('ปันผลพิเศษ');
+      return `
+        <li class="risk-rule-item ${isSpecial ? 'is-special' : ''}">
+          <span class="rule-num">${idx + 1}</span>
+          <span>${escapeHtml(rule)}</span>
+        </li>
+      `;
+    }).join('');
+
+    const roadmapEl = document.getElementById('roadmapGrid');
+    roadmapEl.innerHTML = (STATE.data.execution_roadmap_6m || []).map((step) => `
+      <div class="timeline-step">
+        <span class="timeline-period">${escapeHtml(step.period)}</span>
+        <p class="timeline-focus">${escapeHtml(step.focus)}</p>
+      </div>
+    `).join('');
+
+    // XD Calendar grouped by expected month (Feb / Mar / Apr / May)
+    const buckets = [
+      { key: 'ก.พ.', title: 'กุมภาพันธ์ 2570', stocks: [] },
+      { key: 'มี.ค.', title: 'มีนาคม 2570', stocks: [] },
+      { key: 'เม.ย.', title: 'เมษายน 2570', stocks: [] },
+      { key: 'พ.ค.', title: 'พฤษภาคม 2570', stocks: [] }
+    ];
+
+    STATE.data.core_portfolio.forEach((s) => {
+      const xd = s.xd_window || '';
+      const found = buckets.find((b) => xd.includes(b.key));
+      if (found) found.stocks.push(s);
+    });
+
+    const xdEl = document.getElementById('xdCalendarGrid');
+    xdEl.innerHTML = buckets.map((b) => `
+      <div class="xd-month-card">
+        <div class="xd-month-title">📅 ${escapeHtml(b.title)}</div>
+        ${b.stocks.map((s) => `
+          <div class="xd-stock-entry">
+            <div class="xd-stock-head">
+              <strong class="num" style="color:var(--primary)">${escapeHtml(s.symbol)} (${s.weight_pct}%)</strong>
+              <span class="num text-emerald" style="font-weight:700">${fmtPct(s.valuation.regular_dividend_yield_pct)}</span>
+            </div>
+            <span class="text-muted" style="font-size:0.75rem">${escapeHtml(s.xd_window)}</span>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+  }
+
+  // ---------- Macro, Glossary, Sources, Team ----------
+  function renderMacroAndReferences() {
+    const m = STATE.data.macro_backdrop;
+    const macroCards = [
+      {
+        kicker: 'อัตราดอกเบี้ยนโยบาย (กนง.)',
+        big: `${m.policy_rate.current_rate_pct.toFixed(2)}%`,
+        desc: `${m.policy_rate.last_decision} ประชุมรอบถัดไป: ${m.policy_rate.next_meeting_date}`,
+        source: m.policy_rate.stance
+      },
+      {
+        kicker: 'คาดการณ์ GDP & เงินเฟ้อไทย',
+        big: `GDP ${m.gdp_forecast.year_2026_pct}% / ${m.gdp_forecast.year_2027_pct}%`,
+        desc: `ปี 2569 โต ${m.gdp_forecast.year_2026_pct}% · ปี 2570 โต ${m.gdp_forecast.year_2027_pct}% | เงินเฟ้อทั่วไป ${m.inflation.headline_2026_pct}% → ${m.inflation.headline_2027_pct}% (กรอบเป้า ${m.inflation.target_range_pct}%)`,
+        source: m.gdp_forecast.source
+      },
+      {
+        kicker: 'คำขอ BOI FDI & Data Center (9M/69)',
+        big: `+${m.fdi_and_data_center.boi_9m2026_fdi_yoy_pct}% YoY`,
+        desc: `FDI ${m.fdi_and_data_center.boi_9m2026_fdi_thb_trillion} ล้านล้านบาท (รวม ${m.fdi_and_data_center.boi_9m2026_total_applications_thb_trillion} ล้านล้านบาท, ${m.fdi_and_data_center.boi_9m2026_projects.toLocaleString('th-TH')} โครงการ) · ดิจิทัล/Data Center ${m.fdi_and_data_center.boi_9m2026_digital_sector_thb_trillion} ล้านล้านบาท`,
+        source: m.fdi_and_data_center.source
+      },
+      {
+        kicker: 'นักท่องเที่ยวต่างชาติ (YTD 28 พ.ย. 69)',
+        big: `${m.tourism.ytd_arrivals_million} ล้านคน`,
+        desc: `${fmtPct(m.tourism.ytd_yoy_pct, true)} YoY (เป้าปี 2569 ปรับเป็น ${m.tourism.full_year_2026_adjusted_target_million} ล้านคน) เน้นกลุ่มใช้จ่ายสูง Medical/Wellness หนุน BDMS & CPN`,
+        source: m.tourism.source
+      }
+    ];
+
+    document.getElementById('macroGrid').innerHTML = macroCards.map((c) => `
+      <article class="macro-card">
+        <span class="macro-kicker">${escapeHtml(c.kicker)}</span>
+        <div class="macro-big num">${escapeHtml(c.big)}</div>
+        <p class="macro-desc">${escapeHtml(c.desc)}</p>
+        <span class="macro-source">${escapeHtml(c.source)}</span>
+      </article>
+    `).join('');
+
+    document.getElementById('macroRisksList').innerHTML = (m.key_risks || [])
+      .map((r) => `<li>${escapeHtml(r)}</li>`)
+      .join('');
+
+    document.getElementById('glossaryGrid').innerHTML = (STATE.data.glossary_th || [])
+      .map((g) => `
+        <div class="glossary-item">
+          <div class="glossary-term">${escapeHtml(g.term)}</div>
+          <p class="glossary-meaning">${escapeHtml(g.meaning)}</p>
+        </div>
+      `).join('');
+
+    document.getElementById('sourcesList').innerHTML = (STATE.data.sources || [])
+      .map((src) => `
+        <li class="source-item">
+          <a class="source-link" href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(src.name)} ↗</a>
+          <p class="source-scope">${escapeHtml(src.scope)}</p>
+        </li>
+      `).join('');
+
+    document.getElementById('teamList').innerHTML = (STATE.data.metadata.team || [])
+      .map((t) => `
+        <li class="team-item">
+          <div class="team-role">${escapeHtml(t.role)}</div>
+          <p class="team-resp">${escapeHtml(t.responsibility)}</p>
+        </li>
+      `).join('');
+  }
+
+  // ---------- Stock Detail Drawer + 6M Individual Chart ----------
+  function openDrawer(symbol, isRefresh = false) {
+    const stock = getAllStocks().find((s) => s.symbol === symbol);
+    if (!stock) return;
+
+    STATE.activeDrawerSymbol = symbol;
+
+    const drawer = document.getElementById('stockDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const tp = stock.trade_plan;
+    const val = stock.valuation;
+    const ind = stock.indicators;
+    const risk = stock.risk_profile;
+    const allocThb = stock.weight_pct > 0 ? STATE.budget * (stock.weight_pct / 100) : 0;
+    const specialNote = getSpecialDivNote(stock);
+
+    const roleLabel = stock.role === 'core'
+      ? `Core ${stock.weight_pct}% (${fmtThb(allocThb)})`
+      : stock.role === 'watchlist'
+        ? 'Watchlist (0%)'
+        : 'Excluded (0%)';
+
+    document.getElementById('drawerBadges').innerHTML = `
+      <span class="score-pill">${escapeHtml(roleLabel)}</span>
+      <span class="score-pill">คะแนนพื้นฐาน ${stock.fundamental_score_100.toFixed(1)} (#${stock.fundamental_rank})</span>
+      <span class="trend-badge ${getTrendClass(stock.trend_status)}">${escapeHtml(stock.trend_status)}</span>
+    `;
+    document.getElementById('drawerTitle').textContent = `${stock.symbol} — ${stock.name_th}`;
+    document.getElementById('drawerSubtitle').textContent = `${stock.name_en} · ${stock.sector_set} · ${stock.pillar}`;
+
+    const trancheRows = tp.entry_tranches.map((tr) => {
+      const trThb = allocThb > 0 ? allocThb * (tr.allocation_pct / 100) : null;
+      const estShares = trThb && tr.midpoint ? Math.floor(trThb / tr.midpoint) : null;
+      return `
+        <tr>
+          <td class="num"><strong>ไม้ ${tr.tranche}</strong> (${tr.allocation_pct}%)</td>
+          <td class="num">฿${fmtPrice(tr.price_zone[0])} – ฿${fmtPrice(tr.price_zone[1])}</td>
+          <td class="num">${trThb !== null ? `<strong>${fmtThb(trThb)}</strong>${estShares !== null ? `<div class="text-muted" style="font-size:0.7rem">~${estShares.toLocaleString('th-TH')} หุ้น</div>` : ''}` : '—'}</td>
+          <td>${escapeHtml(tr.note)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    document.getElementById('drawerBody').innerHTML = `
+      <!-- 6M Price Chart -->
+      <div class="drawer-section">
+        <h3 class="drawer-section-title">กราฟราคาปิดย้อนหลัง 6 เดือน (126 วันทำการ) + แนวแผนเทรด</h3>
+        <div class="chart-box chart-box-sm">
+          <canvas id="drawerStockChart" aria-label="กราฟราคา 6 เดือนของ ${escapeHtml(stock.symbol)}"></canvas>
+        </div>
+      </div>
+
+      <!-- Price Ladder -->
+      <div class="drawer-section">
+        <h3 class="drawer-section-title">กรอบราคาสำคัญ (บาท/หุ้น)</h3>
+        <div class="price-ladder">
+          <div class="ladder-stop">
+            <span>Stop Loss</span>
+            <strong class="num text-rose">฿${fmtPrice(tp.stop_loss)}</strong>
+            <span class="num">${fmtPct(tp.risk_from_avg_entry_pct)}</span>
+          </div>
+          <div class="ladder-stop">
+            <span>ทุนเฉลี่ยแผน</span>
+            <strong class="num text-amber">฿${fmtPrice(tp.planned_avg_entry)}</strong>
+            <span>3 ไม้</span>
+          </div>
+          <div class="ladder-stop" style="border-color:var(--primary)">
+            <span>ราคาล่าสุด</span>
+            <strong class="num">฿${fmtPrice(stock.latest_price)}</strong>
+            <span>${fmtShortDate(stock.price_date)}</span>
+          </div>
+          <div class="ladder-stop">
+            <span>TP1</span>
+            <strong class="num text-emerald">฿${fmtPrice(tp.take_profit_1)}</strong>
+            <span class="num">R:R ${tp.rr_tp1.toFixed(2)}</span>
+          </div>
+          <div class="ladder-stop">
+            <span>TP2</span>
+            <strong class="num text-emerald">฿${fmtPrice(tp.take_profit_2)}</strong>
+            <span class="num">R:R ${tp.rr_tp2.toFixed(2)}</span>
+          </div>
+          <div class="ladder-stop">
+            <span>Consensus</span>
+            <strong class="num text-blue">฿${fmtPrice(val.consensus_target_mean)}</strong>
+            <span class="num">${fmtPct(val.consensus_upside_pct, true)}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special Dividend Warning if applicable -->
+      ${specialNote ? `
+        <div class="notice-banner notice-amber">
+          <span class="notice-icon">⚠️</span>
+          <div><strong>หมายเหตุปันผลพิเศษ (${escapeHtml(stock.symbol)}):</strong> ${escapeHtml(specialNote)}</div>
+        </div>
+      ` : ''}
+
+      <!-- 3-Tranche Plan -->
+      <div class="drawer-section">
+        <h3 class="drawer-section-title">แผนเข้าซื้อ 3 ไม้ ${allocThb > 0 ? `(วงเงิน ${fmtThb(allocThb)} จากงบ ${fmtThb(STATE.budget)})` : '(ยังไม่ได้จัดสรรน้ำหนัก)'}</h3>
+        <p style="margin:0 0 10px;font-size:0.8rem;color:var(--text-muted)">
+          <strong>จังหวะเข้าซื้อ:</strong> ${escapeHtml(stock.entry_timing)} · <strong>สถานะเทรนด์:</strong> ${escapeHtml(stock.trend_label_th)}
+        </p>
+        <div class="table-wrap">
+          <table class="drawer-tranche-table">
+            <thead>
+              <tr>
+                <th>ไม้ / สัดส่วน</th>
+                <th>โซนราคา</th>
+                <th>วงเงิน / หุ้นโดยประมาณ</th>
+                <th>เงื่อนไข / แนวรับ</th>
+              </tr>
+            </thead>
+            <tbody>${trancheRows}</tbody>
+          </table>
+        </div>
+        <div style="margin-top:10px;font-size:0.79rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px">
+          <div><strong class="text-rose">เกณฑ์ Stop Loss (฿${fmtPrice(tp.stop_loss)}):</strong> ${escapeHtml(tp.stop_loss_basis)}</div>
+          <div><strong class="text-emerald">TP1 (฿${fmtPrice(tp.take_profit_1)}):</strong> ${escapeHtml(tp.take_profit_1_basis)}</div>
+          <div><strong class="text-emerald">TP2 (฿${fmtPrice(tp.take_profit_2)}):</strong> ${escapeHtml(tp.take_profit_2_basis)}</div>
+        </div>
+      </div>
+
+      <!-- Valuation, Technical & Risk Grid -->
+      <div class="drawer-section">
+        <h3 class="drawer-section-title">ข้อมูล Valuation · ปันผล · เทคนิคและความเสี่ยง</h3>
+        <div class="drawer-kv-grid">
+          <div class="drawer-kv"><span>P/E (SET) / Fwd P/E</span><strong class="num">${fmtRatio(val.pe_set)} / ${fmtRatio(val.forward_pe_yf)}</strong></div>
+          <div class="drawer-kv"><span>P/BV (SET)</span><strong class="num">${fmtRatio(val.pbv_set)}</strong></div>
+          <div class="drawer-kv"><span>ปันผลปกติ (Regular)</span><strong class="num text-emerald">${fmtPct(val.regular_dividend_yield_pct)}</strong></div>
+          <div class="drawer-kv"><span>Total Return 12M</span><strong class="num text-emerald">${fmtPct(val.expected_1y_total_return_pct, true)}</strong></div>
+          <div class="drawer-kv"><span>EMA 20 / 50 / 200</span><strong class="num" style="font-size:0.8rem">${fmtPrice(ind.ema20)} / ${fmtPrice(ind.ema50)} / ${fmtPrice(ind.ema200)}</strong></div>
+          <div class="drawer-kv"><span>RSI14 / ATR14%</span><strong class="num">${ind.rsi14.toFixed(2)} / ${ind.c2c_atr14_pct.toFixed(2)}%</strong></div>
+          <div class="drawer-kv"><span>ผลตอบแทน 6M / 1Y</span><strong class="num">${fmtPct(stock.returns_pct['6m'], true)} / ${fmtPct(stock.returns_pct['1y'], true)}</strong></div>
+          <div class="drawer-kv"><span>Vol 6M / MDD 6M</span><strong class="num text-rose">${risk.volatility_6m_ann_pct.toFixed(1)}% / ${risk.max_drawdown_6m_pct.toFixed(1)}%</strong></div>
+          <div class="drawer-kv"><span>Beta / Downside Beta</span><strong class="num">${risk.beta_set_official.toFixed(2)} / ${risk.downside_beta_6m_vs_set.toFixed(2)}</strong></div>
+        </div>
+        <p style="margin:10px 0 0;font-size:0.79rem;color:var(--text-secondary)">
+          <strong>ช่วงคาดการณ์ XD:</strong> ${escapeHtml(stock.xd_window)}
+        </p>
+      </div>
+
+      <!-- PM Rationale -->
+      <div class="drawer-section">
+        <h3 class="drawer-section-title">เหตุผลตัดสินใจของ Investment PM</h3>
+        <p style="margin:0;font-size:0.84rem;color:var(--text-secondary)">${escapeHtml(stock.pm_rationale)}</p>
+      </div>
+
+      <!-- Catalysts & Risks -->
+      <div class="drawer-section">
+        <h3 class="drawer-section-title text-emerald">ปัจจัยบวก 6 เดือนข้างหน้า (Catalysts)</h3>
+        <ul class="drawer-list">
+          ${(stock.catalysts_6m || []).map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
+        </ul>
+      </div>
+
+      <div class="drawer-section">
+        <h3 class="drawer-section-title text-rose">ความเสี่ยงสำคัญ (Key Risks)</h3>
+        <ul class="drawer-list">
+          ${(stock.key_risks || []).map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+
+    if (!isRefresh) {
+      backdrop.classList.remove('hidden');
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    renderDrawerStockChart(stock);
+  }
+
+  function closeDrawer() {
+    STATE.activeDrawerSymbol = null;
+    const drawer = document.getElementById('stockDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    backdrop.classList.add('hidden');
+    document.body.style.overflow = '';
+    destroyChart('drawerStock');
+  }
+
+  function renderDrawerStockChart(stock) {
+    const ctx = document.getElementById('drawerStockChart');
+    if (!ctx || typeof Chart === 'undefined') return;
+    destroyChart('drawerStock');
+
+    const series = stock.daily_close_6m || [];
+    const tp = stock.trade_plan;
+    const colors = getChartColors();
+
+    const guideLines = [
+      { value: tp.stop_loss, label: `SL ${fmtPrice(tp.stop_loss)}`, color: '#dc2626' },
+      { value: tp.planned_avg_entry, label: `Avg ${fmtPrice(tp.planned_avg_entry)}`, color: '#d97706' },
+      { value: tp.take_profit_1, label: `TP1 ${fmtPrice(tp.take_profit_1)}`, color: '#0d9488' },
+      { value: tp.take_profit_2, label: `TP2 ${fmtPrice(tp.take_profit_2)}`, color: '#059669' }
+    ];
+
+    const allVals = [...series.map((p) => p.close), ...guideLines.map((g) => g.value)];
+    const minVal = Math.min(...allVals) * 0.97;
+    const maxVal = Math.max(...allVals) * 1.03;
+
+    const priceLinesPlugin = {
+      id: 'priceLinesPlugin',
+      afterDatasetsDraw(chart) {
+        const { ctx: c, chartArea, scales: { y } } = chart;
+        if (!chartArea || !y) return;
+        c.save();
+        guideLines.forEach((g) => {
+          const yPos = y.getPixelForValue(g.value);
+          if (yPos < chartArea.top || yPos > chartArea.bottom) return;
+          c.beginPath();
+          c.setLineDash([4, 4]);
+          c.strokeStyle = g.color;
+          c.lineWidth = 1.4;
+          c.moveTo(chartArea.left, yPos);
+          c.lineTo(chartArea.right, yPos);
+          c.stroke();
+
+          c.setLineDash([]);
+          c.fillStyle = g.color;
+          c.font = '600 10px "JetBrains Mono", monospace';
+          c.textAlign = 'right';
+          c.fillText(g.label, chartArea.right - 4, yPos - 4);
+        });
+        c.restore();
+      }
+    };
+
+    STATE.charts.drawerStock = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: series.map((p) => fmtShortDate(p.date)),
+        datasets: [{
+          label: `${stock.symbol} ราคาปิด (บาท)`,
+          data: series.map((p) => p.close),
+          borderColor: '#2563eb',
+          backgroundColor: 'rgba(37, 99, 235, 0.12)',
+          borderWidth: 2,
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          fill: true,
+          tension: 0.15
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: colors.tooltipBg,
+            padding: 9,
+            callbacks: {
+              title: (items) => fmtThaiDate(series[items[0].dataIndex].date),
+              label: (item) => ` ราคาปิด: ฿${fmtPrice(item.parsed.y)}`
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: colors.muted, maxTicksLimit: 7, font: { family: 'Noto Sans Thai', size: 10.5 } }
+          },
+          y: {
+            min: minVal,
+            max: maxVal,
+            grid: { color: colors.grid },
+            ticks: { color: colors.muted, font: { family: 'JetBrains Mono', size: 10.5 } }
+          }
+        }
+      },
+      plugins: [priceLinesPlugin]
+    });
+  }
+
+  function initUIEvents() {
+    // Sort dropdown
+    const sortSelect = document.getElementById('sortSelect');
+    if (sortSelect) {
+      sortSelect.addEventListener('change', (e) => {
+        STATE.sortBy = e.target.value;
+        renderCoreTableAndCards();
+      });
+    }
+
+    // Drawer close events
+    document.getElementById('drawerCloseBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && STATE.activeDrawerSymbol) closeDrawer();
+    });
+
+    // Mobile nav toggle
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (menuBtn && navLinks) {
+      menuBtn.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      navLinks.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  }
+
+  // ---------- Bootstrap ----------
+  async function init() {
+    initTheme();
+    initUIEvents();
+    initPriceChartToggle();
+
+    try {
+      const resp = await fetch('./data/pm_final_plan.json', { cache: 'no-store' });
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status} while loading ./data/pm_final_plan.json`);
+      }
+      STATE.data = await resp.json();
+      STATE.budget = STATE.data.metadata?.sample_capital_thb || 100000;
+      const budgetInput = document.getElementById('budgetInput');
+      if (budgetInput) budgetInput.value = STATE.budget;
+
+      renderHero();
+      renderKpiCards();
+      renderWatchlistAndExcluded();
+      renderRiskRulesAndRoadmap();
+      renderMacroAndReferences();
+      initCalculatorEvents();
+      updateBudgetDependentUI();
+      renderAllCharts();
+    } catch (err) {
+      console.error('Failed to load investment plan data:', err);
+      const errEl = document.getElementById('loadError');
+      if (errEl) {
+        errEl.textContent = `ไม่สามารถโหลดไฟล์ข้อมูลแผนการลงทุน (./data/pm_final_plan.json): ${err.message} — โปรดเปิดผ่าน HTTP Server หรือ GitHub Pages`;
+        errEl.classList.remove('hidden');
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

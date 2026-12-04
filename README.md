@@ -1,0 +1,60 @@
+# แผนการลงทุนหุ้นไทยระยะกลาง 6 เดือน (ธ.ค. 2569 – พ.ค. 2570)
+
+หน้าเว็บสรุปแผนการลงทุนหุ้นไทยระยะกลาง 6 เดือน (Static Financial Dashboard สำหรับ GitHub Pages) พัฒนาจากข้อมูลแผนสุดท้ายที่ **Investment PM** อนุมัติแล้ว
+
+- **GitHub Repository:** https://github.com/ThTpk/SET_Investment
+- **GitHub Pages URL:** https://thtpk.github.io/SET_Investment/
+- **วันที่ข้อมูลอ้างอิง:** 4 ธันวาคม 2569 (`2026-12-04`)
+- **กลยุทธ์หลัก:** Balanced (หุ้นหลัก 6 ตัว **85%** + เงินสดสำรองเชิงกลยุทธ์ **15%**)
+
+## โครงสร้างพอร์ตหลัก (Core Portfolio)
+
+| หุ้น | ธีมการลงทุน | น้ำหนัก | ปันผลปกติ | รอบ XD คาดการณ์ |
+| :--- | :--- | :---: | :---: | :--- |
+| **ADVANC** | Growth / Digital Infra & Core Yield | 18% | 5.22%* | ปลาย ก.พ. 2570 |
+| **BDMS** | Defensive Healthcare Quality | 16% | 3.65% | ต้น–กลาง มี.ค. 2570 |
+| **CPN** | Domestic Retail & Mixed-Use Quality | 16% | 3.71% | ต้น–กลาง มี.ค. 2570 |
+| **BBL** | Deep Value & Dividend Bank | 13% | 5.51% | ปลาย เม.ย. 2570 |
+| **KTB** | Quality Momentum & Dividend Bank | 12% | 4.88% | กลาง เม.ย. 2570 |
+| **WHA** | FDI & Data Center Satellite Growth | 10% | 4.79% | ต้น–กลาง พ.ค. 2570 |
+| **CASH** | เงินสดสำรองเชิงกลยุทธ์ | 15% | — | ปรับ 10–40% ตามดัชนี SET |
+
+*\*หมายเหตุ: ใช้เฉพาะ Regular Dividend Yield (ไม่นำปันผลพิเศษครั้งเดียวของ ADVANC 10.30% หรือ GULF 5.42% มารวมคำนวณ)*
+
+- **Watchlist:** `CPALL`, `GULF`
+- **คัดออก (Excluded):** `AMATA`, `SCB`
+
+## ฟีเจอร์หลักบนหน้าเว็บ
+
+1. **Interactive Budget Calculator:** ปรับงบลงทุนจำลอง (ค่าเริ่มต้น 100,000 บาท + ปุ่มลัด 50k / 100k / 300k / 500k / 1M) คำนวณเงินบาทต่อหุ้น, เงินต่อไม้เข้าซื้อ (3 ไม้), ปันผลปกติคาดการณ์ และงบความเสี่ยง Stop Loss แบบ Real-time
+2. **KPI Summary Cards:** สรุปผล Backtest 6 เดือน (+2.88% vs SET -8.00%, Alpha +10.88%), Max Drawdown (-7.52%), Portfolio Beta (0.55), Regular Dividend Yield (4.59% / 3.90%), Total Return 12M (+22.99% / +19.54%) และงบความเสี่ยง SL (-4.82%)
+3. **Interactive Charts (Chart.js):** กราฟเส้น Equity Curve 6 เดือน, โดนัทสัดส่วนพอร์ต, กราฟกลุ่มอุตสาหกรรม และกราฟเปรียบเทียบกรอบราคา (SL / ทุนเฉลี่ย / TP1 / TP2 / Consensus) พร้อมโหมด R:R
+4. **Detail Drawer + กราฟ 6 เดือนรายตัว:** คลิกที่หุ้นใดก็ได้ (ทั้ง Core 6, Watchlist และ Excluded) เพื่อดูกราฟราคาปิด 126 วัน พร้อมเส้นแนวแผนเทรด (SL / Avg / TP1 / TP2), Catalysts, Key Risks และเหตุผล PM
+5. **นโยบายเงินสดไดนามิก, กฎบริหารความเสี่ยง 5 ข้อ, แผนปฏิบัติการ 6 เดือน, ปฏิทิน XD, ภาพรวมมหภาค, อภิธานคำศัพท์ และแหล่งอ้างอิงจริง** พร้อมสลับธีม Light / Dark และรองรับทั้งเดสก์ท็อปและมือถือ
+
+## โครงสร้างไฟล์
+
+```text
+.
+├── index.html               # โครงสร้างหน้า Dashboard หลัก
+├── styles.css               # ระบบสไตล์ Light/Dark และ Responsive Layout
+├── app.js                   # โหลด JSON, คำนวณงบ Real-time, เรนเดอร์ Chart.js & Detail Drawer
+├── data/
+│   └── pm_final_plan.json   # ข้อมูลต้นทาง (Single Source of Truth)
+├── .nojekyll                # ปิด Jekyll บน GitHub Pages เพื่อเสิร์ฟไฟล์ Static โดยตรง
+└── README.md
+```
+
+## การเปิดทดสอบบนเครื่อง (Local Preview)
+
+เนื่องจากหน้าเว็บโหลดข้อมูลผ่าน `fetch('./data/pm_final_plan.json')` กรุณาเปิดผ่าน local HTTP server:
+
+```bash
+python -m http.server 8000
+```
+
+จากนั้นเปิดเบราว์เซอร์ไปที่ `http://localhost:8000`
+
+## ข้อจำกัดความรับผิดชอบ (Disclaimer)
+
+ข้อมูลและแผนการลงทุนฉบับนี้จัดทำขึ้นเพื่อการศึกษาและประกอบการตัดสินใจเท่านั้น ไม่ใช่คำแนะนำการลงทุนส่วนบุคคลตาม พ.ร.บ. หลักทรัพย์ฯ ผลตอบแทนในอดีตมิได้ยืนยันผลตอบแทนในอนาคต ผู้ลงทุนควรพิจารณาระดับความเสี่ยงและศึกษาข้อมูลก่อนตัดสินใจลงทุน

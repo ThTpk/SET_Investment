@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แผนการลงทุนหุ้นไทยระยะกลาง 6 เดือน (ธ.ค. 2569 – พ.ค. 2570) | SET Investment Plan</title>
+  <meta name="description" content="สรุปแผนการลงทุนหุ้นไทยระยะกลาง 6 เดือน กลยุทธ์สมดุล หุ้นหลัก 6 ตัว 85% + เงินสดสำรอง 15% พร้อมเครื่องคำนวณงบลงทุน กราฟ Backtest 6 เดือน แผนเข้าซื้อ 3 ไม้ และกฎบริหารความเสี่ยง" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">SET</span>
+        <div class="brand-text">
+          <span class="brand-title">SET Investment Plan</span>
+          <span class="brand-sub">6M Medium-Term Dashboard</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="เมนูหลัก">
+        <a href="#overview">ภาพรวม KPI</a>
+        <a href="#charts">กราฟวิเคราะห์</a>
+        <a href="#core-portfolio">พอร์ตหลัก 6 หุ้น</a>
+        <a href="#watchlist">Watchlist &amp; คัดออก</a>
+        <a href="#risk-roadmap">เงินสด &amp; แผน 6 เดือน</a>
+        <a href="#macro-sources">มหภาค &amp; แหล่งอ้างอิง</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-icon" id="themeToggle" aria-label="สลับธีมสีสว่าง/มืด" title="สลับธีม Light / Dark">
+          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+          <span class="theme-label">โหมดมืด</span>
+        </button>
+        <button type="button" class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Loading / Error Banner -->
+  <div id="loadError" class="container load-error hidden" role="alert"></div>
+
+  <main id="top">
+    <!-- 1. Hero & Interactive Budget Calculator -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="badge-row">
+              <span class="pill pill-accent" id="heroDateBadge">ข้อมูล ณ 4 ธ.ค. 2569</span>
+              <span class="pill pill-outline" id="heroHorizonBadge">กรอบลงทุน 6 เดือน</span>
+              <span class="pill pill-emerald" id="heroStrategyBadge">หุ้นหลัก 85% + เงินสด 15%</span>
+            </div>
+
+            <h1 class="hero-title" id="planTitle">แผนการลงทุนหุ้นไทยระยะกลาง 6 เดือน (ธ.ค. 2569 – พ.ค. 2570)</h1>
+            <p class="hero-subtitle" id="planSubtitle">กำลังโหลดข้อมูลแผนการลงทุน...</p>
+
+            <!-- SET Index Live Snapshot Strip -->
+            <div class="set-strip" id="setStrip" aria-label="สถานะดัชนี SET Index">
+              <div class="set-strip-item">
+                <span class="strip-label">SET Index</span>
+                <strong class="strip-value num" id="setClose">—</strong>
+                <span class="strip-sub num" id="set6mRet">—</span>
+              </div>
+              <div class="set-strip-divider"></div>
+              <div class="set-strip-item">
+                <span class="strip-label">SET Valuation</span>
+                <strong class="strip-value num" id="setValuation">—</strong>
+                <span class="strip-sub num" id="setDivYield">—</span>
+              </div>
+              <div class="set-strip-divider"></div>
+              <div class="set-strip-item">
+                <span class="strip-label">เทคนิค SET</span>
+                <strong class="strip-value num" id="setRsi">—</strong>
+                <span class="strip-sub num" id="setLevels">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Budget Calculator -->
+          <div class="calc-card" aria-label="เครื่องคำนวณงบลงทุนจำลอง">
+            <div class="calc-header">
+              <div>
+                <h2 class="calc-title">เครื่องคำนวณงบลงทุนจำลอง</h2>
+                <p class="calc-desc">ปรับวงเงินเพื่อคำนวณเงินบาทต่อหุ้น แผนซื้อ 3 ไม้ และงบความเสี่ยงแบบ Real-time</p>
+              </div>
+              <span class="calc-badge">Live Calculator</span>
+            </div>
+
+            <div class="calc-input-wrap">
+              <label for="budgetInput" class="calc-label">งบลงทุนรวม (บาท)</label>
+              <div class="input-group">
+                <span class="input-prefix">฿</span>
+                <input
+                  type="number"
+                  id="budgetInput"
+                  class="calc-input num"
+                  value="100000"
+                  min="10000"
+                  max="100000000"
+                  step="5000"
+                  inputmode="numeric"
+                />
+                <span class="input-suffix">THB</span>
+              </div>
+            </div>
+
+            <div class="preset-row" role="group" aria-label="ปุ่มลัดเลือกงบลงทุน">
+              <button type="button" class="preset-btn" data-budget="50000">50k</button>
+              <button type="button" class="preset-btn active" data-budget="100000">100k</button>
+              <button type="button" class="preset-btn" data-budget="300000">300k</button>
+              <button type="button" class="preset-btn" data-budget="500000">500k</button>
+              <button type="button" class="preset-btn" data-budget="1000000">1M</button>
+            </div>
+
+            <div class="calc-summary-grid">
+              <div class="calc-stat">
+                <span class="calc-stat-label">ส่วนหุ้นหลัก 6 ตัว (85%)</span>
+                <strong class="calc-stat-val num" id="calcEquityThb">฿85,000</strong>
+              </div>
+              <div class="calc-stat">
+                <span class="calc-stat-label">เงินสดสำรอง (15%)</span>
+                <strong class="calc-stat-val num" id="calcCashThb">฿15,000</strong>
+              </div>
+              <div class="calc-stat">
+                <span class="calc-stat-label">ปันผลปกติคาดการณ์/ปี (พอร์ตรวม)</span>
+                <strong class="calc-stat-val num text-emerald" id="calcDivThb">฿3,900</strong>
+              </div>
+              <div class="calc-stat">
+                <span class="calc-stat-label">งบเสี่ยง SL พร้อมกันทุกตัว</span>
+                <strong class="calc-stat-val num text-rose" id="calcRiskThb">-฿4,820</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KPI Summary Cards -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Executive Summary</span>
+            <h2 class="section-title">ตัวชี้วัดหลักของพอร์ต (KPI Summary)</h2>
+          </div>
+          <p class="section-note" id="weightedScoreNote">คะแนนพื้นฐานถ่วงน้ำหนักพอร์ต: —</p>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid">
+          <!-- Populated dynamically from portfolio_summary -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Charts Section -->
+    <section class="section section-alt" id="charts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Visual Analytics</span>
+            <h2 class="section-title">กราฟวิเคราะห์ผลตอบแทน สัดส่วนพอร์ต และกรอบราคา</h2>
+          </div>
+          <p class="section-note">ข้อมูลราคาปิดจริง 126 วันทำการ (4 มิ.ย. – 4 ธ.ค. 2569) จาก SET Official API &amp; Yahoo Finance</p>
+        </div>
+
+        <!-- Equity Curve Full Width -->
+        <div class="card chart-card mb-20">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Equity Curve ย้อนหลัง 6 เดือน (Base = 100)</h3>
+              <p class="card-sub">เปรียบเทียบพอร์ต PM Core 6 หุ้น (85%) + เงินสดสำรอง (15%) เทียบกับดัชนี SET Index</p>
+            </div>
+            <div class="chart-badges" id="equityLegendBadges"></div>
+          </div>
+          <div class="chart-box chart-box-lg">
+            <canvas id="equityCurveChart" aria-label="กราฟเส้น Equity Curve ย้อนหลัง 6 เดือน"></canvas>
+          </div>
+        </div>
+
+        <!-- Allocation + Sector Side by Side -->
+        <div class="charts-two-col mb-20">
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">สัดส่วนพอร์ตลงทุน (6 หุ้นหลัก + เงินสด 15%)</h3>
+                <p class="card-sub">จำกัดน้ำหนักรายตัวไม่เกิน 18% พร้อมแสดงวงเงินบาทตามงบที่เลือก</p>
+              </div>
+            </div>
+            <div class="chart-box chart-box-md">
+              <canvas id="allocationChart" aria-label="กราฟโดนัทสัดส่วนพอร์ต"></canvas>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">สัดส่วนรายกลุ่มอุตสาหกรรม (Sector Exposure)</h3>
+                <p class="card-sub">กระจายความเสี่ยง 5 ธีมหลัก คุมเพดานรายกลุ่มไม่เกิน 25%</p>
+              </div>
+            </div>
+            <div class="chart-box chart-box-md">
+              <canvas id="sectorChart" aria-label="กราฟสัดส่วนกลุ่มอุตสาหกรรม"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Price Range & Risk:Reward Comparison -->
+        <div class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">เปรียบเทียบกรอบราคาและเป้าหมายของหุ้นหลัก 6 ตัว</h3>
+              <p class="card-sub" id="priceChartSubtitle">แสดงระยะห่าง % จากราคาล่าสุด (0%) ของ Stop Loss, ทุนเฉลี่ย 3 ไม้, TP1, TP2 และ Analyst Consensus (ชี้ที่แท่งเพื่อดูราคาบาทจริง)</p>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="สลับมุมมองกราฟกรอบราคา">
+              <button type="button" class="seg-btn active" data-mode="pct" role="tab" aria-selected="true">% เทียบราคาล่าสุด</button>
+              <button type="button" class="seg-btn" data-mode="rr" role="tab" aria-selected="false">อัตราส่วน R:R</button>
+            </div>
+          </div>
+          <div class="chart-box chart-box-lg">
+            <canvas id="priceLevelsChart" aria-label="กราฟเปรียบเทียบกรอบราคาหุ้นหลัก 6 ตัว"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Core Portfolio 6 Stocks Table + Tranche Breakdown -->
+    <section class="section" id="core-portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Core Allocation · 85% Equity + 15% Cash</span>
+            <h2 class="section-title">พอร์ตหลัก 6 หุ้น + แผนเข้าซื้อ 3 ไม้และจุดตัดขาดทุน</h2>
+          </div>
+          <div class="sort-controls">
+            <label for="sortSelect" class="sort-label">เรียงตาม:</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="weight_pct">น้ำหนักพอร์ต (มาก → น้อย)</option>
+              <option value="fundamental_score_100">คะแนนพื้นฐาน (มาก → น้อย)</option>
+              <option value="regular_dividend_yield_pct">ปันผลปกติ (มาก → น้อย)</option>
+              <option value="expected_1y_total_return_pct">Total Return 12M (มาก → น้อย)</option>
+              <option value="rr_tp2">Risk:Reward TP2 (มาก → น้อย)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Special Dividend Callout -->
+        <div class="notice-banner notice-amber mb-20" id="specialDivBanner">
+          <span class="notice-icon" aria-hidden="true">⚠️</span>
+          <div id="specialDivBannerText">กำลังโหลดหมายเหตุปันผลพิเศษ...</div>
+        </div>
+
+        <!-- Main Responsive Table -->
+        <div class="card table-card mb-20">
+          <div class="table-wrap">
+            <table class="data-table" id="coreTable">
+              <thead>
+                <tr>
+                  <th>หุ้น / ธีมลงทุน</th>
+                  <th class="num-col">น้ำหนัก &amp; งบ (บาท)</th>
+                  <th class="num-col">คะแนนพื้นฐาน</th>
+                  <th class="num-col">ราคาล่าสุด / เทรนด์</th>
+                  <th class="num-col" title="แสดง — หากข้อมูลต้นทางเป็น null">P/E · Fwd · P/BV</th>
+                  <th class="num-col">ปันผลปกติ &amp; รอบ XD</th>
+                  <th>แผนเข้าซื้อ 3 ไม้ (บาท/ไม้)</th>
+                  <th class="num-col">SL / TP1 / TP2</th>
+                  <th class="num-col">R:R (TP2)</th>
+                  <th class="action-col">รายละเอียด</th>
+                </tr>
+              </thead>
+              <tbody id="coreTableBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Quick Expandable Mobile-Friendly Cards (Also lets desktop users scan tranche THB & catalysts fast) -->
+        <div class="tranche-section-head">
+          <h3 class="sub-heading">สรุปแผนทยอยซื้อ 3 ไม้รายตัว (อัปเดตตามงบลงทุน <span id="trancheBudgetEcho" class="num">฿100,000</span>)</h3>
+          <p class="sub-hint">คลิก "ดูแผนละเอียด &amp; กราฟ 6 เดือน" บนหุ้นใดก็ได้เพื่อเปิด Drawer วิเคราะห์เชิงลึก</p>
+        </div>
+        <div class="stock-cards-grid" id="coreCardsGrid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Watchlist & Excluded Stocks -->
+    <section class="section section-alt" id="watchlist">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Screening Decisions</span>
+            <h2 class="section-title">หุ้นจับตา (Watchlist) และหุ้นที่คัดออกจากพอร์ต</h2>
+          </div>
+          <p class="section-note">คัดกรองจาก 10 หุ้นเป้าหมายเหลือ 6 หุ้นหลัก เพื่อคุม Beta, Max Drawdown และหลีกเลี่ยงการถือหุ้นซ้ำซ้อน</p>
+        </div>
+
+        <div class="watch-excl-grid">
+          <div>
+            <div class="group-label group-label-blue">
+              <span>👀 Watchlist — จับตารอจังหวะดึงเข้าพอร์ต (2 หุ้น)</span>
+            </div>
+            <div class="compare-stack" id="watchlistGrid"></div>
+          </div>
+
+          <div>
+            <div class="group-label group-label-rose">
+              <span>🚫 คัดออกจากพอร์ตหลัก — Excluded (2 หุ้น)</span>
+            </div>
+            <div class="compare-stack" id="excludedGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Dynamic Cash Policy, Risk Rules & 6-Month Roadmap -->
+    <section class="section" id="risk-roadmap">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Risk &amp; Execution Discipline</span>
+            <h2 class="section-title">นโยบายเงินสดไดนามิก กฎบริหารความเสี่ยง และแผนปฏิบัติการ 6 เดือน</h2>
+          </div>
+        </div>
+
+        <div class="two-col-asymmetric mb-24">
+          <!-- Dynamic Cash Policy -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">นโยบายเงินสดแบบไดนามิกตามระดับดัชนี SET</h3>
+                <p class="card-sub">ปรับสัดส่วนเงินสด 10% – 40% อัตโนมัติตามสภาวะตลาด (คำนวณวงเงินตามงบลงทุนปัจจุบัน)</p>
+              </div>
+            </div>
+            <div class="cash-policy-list" id="cashPolicyList"></div>
+          </div>
+
+          <!-- 5 Risk Management Rules -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">กฎเหล็กบริหารความเสี่ยง 5 ข้อ</h3>
+                <p class="card-sub">กรอบวินัยควบคุม Max Drawdown พอร์ตไม่เกิน -10%</p>
+              </div>
+            </div>
+            <ol class="risk-rules-list" id="riskRulesList"></ol>
+          </div>
+        </div>
+
+        <!-- 6-Month Action Timeline -->
+        <div class="card mb-24">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">แผนปฏิบัติการ 6 เดือน (ธ.ค. 2569 – พ.ค. 2570)</h3>
+              <p class="card-sub">ไทม์ไลน์ทยอยสะสม รับปันผล และทบทวนพอร์ตรายเดือน</p>
+            </div>
+          </div>
+          <div class="timeline-grid" id="roadmapGrid"></div>
+        </div>
+
+        <!-- XD Dividend Calendar Strip -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">ปฏิทินคาดการณ์รอบขึ้นเครื่องหมาย XD (ก.พ. – พ.ค. 2570)</h3>
+              <p class="card-sub">อ้างอิงสถิติประวัติการขึ้น XD 2 ปีย้อนหลัง (ยังไม่ประกาศทางการ — โปรดยืนยันจากประกาศ ตลท. อีกครั้ง)</p>
+            </div>
+          </div>
+          <div class="xd-calendar-grid" id="xdCalendarGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Macro Backdrop, Glossary & Sources -->
+    <section class="section section-alt" id="macro-sources">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Macro &amp; Research Foundation</span>
+            <h2 class="section-title">ภาพรวมเศรษฐกิจมหภาค อภิธานคำศัพท์ และแหล่งอ้างอิง</h2>
+          </div>
+        </div>
+
+        <!-- Macro Metric Cards -->
+        <div class="macro-grid mb-20" id="macroGrid"></div>
+
+        <!-- Macro Risks -->
+        <div class="card mb-24">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">ความเสี่ยงมหภาคสำคัญที่ต้องติดตาม (4 ประเด็นหลัก)</h3>
+            </div>
+          </div>
+          <ul class="macro-risks-list" id="macroRisksList"></ul>
+        </div>
+
+        <!-- Glossary -->
+        <div class="card mb-24">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">อภิธานคำศัพท์การลงทุน (Glossary)</h3>
+              <p class="card-sub">อธิบายคำศัพท์เทคนิคและการประเมินมูลค่าที่ใช้ในแผนฉบับนี้</p>
+            </div>
+          </div>
+          <div class="glossary-grid" id="glossaryGrid"></div>
+        </div>
+
+        <!-- Sources & Team -->
+        <div class="two-col-asymmetric">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">แหล่งอ้างอิงข้อมูลจริง (Primary Sources)</h3>
+                <p class="card-sub">ลิงก์ตรงไปยังแหล่งข้อมูลที่ใช้จัดทำแผน</p>
+              </div>
+            </div>
+            <ul class="sources-list" id="sourcesList"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">ทีมจัดทำแผนลงทุน</h3>
+                <p class="card-sub">โครงสร้างการทำงานแบบ Multi-Agent Investment Team</p>
+              </div>
+            </div>
+            <ul class="team-list" id="teamList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Disclaimer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="disclaimer-box">
+        <strong class="disclaimer-title">ข้อจำกัดความรับผิดชอบ (Disclaimer)</strong>
+        <p id="disclaimerText">กำลังโหลดข้อจำกัดความรับผิดชอบ...</p>
+      </div>
+      <div class="footer-meta">
+        <span>SET Medium-Term Investment Plan · Single Source of Truth: <code>./data/pm_final_plan.json</code></span>
+        <a id="repoFooterLink" href="https://github.com/ThTpk/SET_Investment" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Detail Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="stockDrawer" aria-hidden="true" aria-labelledby="drawerTitle" role="dialog" aria-modal="true">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-badges" id="drawerBadges"></div>
+        <h2 class="drawer-title" id="drawerTitle">—</h2>
+        <p class="drawer-subtitle" id="drawerSubtitle">—</p>
+      </div>
+      <button type="button" class="btn-icon drawer-close" id="drawerCloseBtn" aria-label="ปิดหน้าต่างรายละเอียด">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody">
+      <!-- Populated dynamically when a stock is clicked -->
+    </div>
+  </aside>
+
+  <script src="./app.js"></script>
+</body>
+</html>
