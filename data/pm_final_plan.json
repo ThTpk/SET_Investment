@@ -1188,7 +1188,81 @@
           "date": "2026-12-04",
           "close": 331.0
         }
-      ]
+      ],
+      "wacc_roi_indicators": {
+        "symbol": "ADVANC",
+        "name_th": "บมจ. แอดวานซ์ อินโฟร์ เซอร์วิส",
+        "name_en": "Advanced Info Service Public Company Limited",
+        "sector_set": "Information & Communication Technology",
+        "portfolio_group": "core_portfolio",
+        "portfolio_weight_pct": 18,
+        "is_bank": false,
+        "wacc_and_roic": {
+          "applicable": true,
+          "methodology_note": "WACC = We×Ke + Wd×Kd×(1−T) โดยใช้ Market Cap และ Total Debt เป็นน้ำหนักโครงสร้างทุน; ROIC = NOPAT / Invested Capital โดย NOPAT = TTM EBIT×(1−T) และ Invested Capital = Total Debt + Total Equity (รวมส่วนได้เสียที่ไม่มีอำนาจควบคุม) − Cash & ST Investments",
+          "beta_set": 0.55,
+          "ke_pct": 5.37,
+          "kd_pre_tax_pct": 2.85,
+          "effective_tax_rate_pct": 17.08,
+          "kd_after_tax_pct": 2.36,
+          "weight_equity_pct": 78.48,
+          "weight_debt_pct": 21.52,
+          "wacc_pct": 4.72,
+          "roic_pct": 20.62,
+          "roe_pct": 83.05,
+          "economic_spread_pct": 15.9,
+          "economic_spread_basis": "ROIC − WACC",
+          "value_creation_status": "Positive (ROIC > WACC)",
+          "inputs_thb_billion": {
+            "market_cap": 984.463,
+            "total_debt": 269.916,
+            "total_cash": 11.368,
+            "total_equity_incl_mi": 39.138,
+            "ebit_ttm": 74.035,
+            "nopat_ttm": 61.39,
+            "interest_expense_ttm": 7.7,
+            "invested_capital": 297.686,
+            "statement_as_of": "2026-09-30"
+          }
+        },
+        "roi_plan_6m_and_1y": {
+          "planned_avg_entry_3tranche_thb": 321.52,
+          "latest_price_thb": 331.0,
+          "stop_loss_thb": 302.0,
+          "take_profit_1_thb": 360.0,
+          "take_profit_2_thb": 384.0,
+          "consensus_target_mean_thb": 409.09,
+          "expected_6m_xd_dps_thb": 8.69,
+          "expected_6m_xd_yield_on_avg_cost_pct": 2.7,
+          "regular_annual_dps_yf_thb": 17.38,
+          "regular_annual_yield_on_avg_cost_pct": 5.41,
+          "tp1_price_return_pct": 11.97,
+          "tp2_price_return_pct": 19.43,
+          "expected_roi_tp1_with_6m_xd_pct": 14.67,
+          "expected_roi_tp2_with_6m_xd_pct": 22.14,
+          "expected_roi_blended_50_50_with_6m_xd_pct": 18.41,
+          "expected_1y_roi_from_avg_cost_pct": 32.64,
+          "expected_1y_roi_from_avg_cost_set_actual_div_alt_pct": null,
+          "expected_1y_roi_from_spot_price_pct": 28.81,
+          "xd_window": "ปลาย ก.พ. 2570 (อิงประวัติขึ้น XD 27 ก.พ. 2569 และ 20 ก.พ. 2568; ยังไม่ประกาศทางการ)"
+        },
+        "key_indicators": {
+          "roe_pct": 83.05,
+          "roa_pct": 10.77,
+          "gross_margin_pct": 42.91,
+          "operating_margin_pct": 31.26,
+          "net_profit_margin_pct": 23.67,
+          "debt_to_equity_x": 6.9,
+          "net_debt_to_ebitda_x": 2.35,
+          "ev_to_ebitda_x": 11.35,
+          "fcf_yield_pct": 7.68,
+          "payout_ratio_pct": 92.48,
+          "null_fields_reason": null
+        },
+        "analyst_notes": [
+          "ADVANC มี ROIC (20.62%) และ Economic Spread (+15.90%) สูงที่สุดใน 10 หุ้น พร้อม FCF Yield สูงถึง 7.68% (FCF 75.57 พันล้านบาท); ทั้งนี้ค่า ROE (83.05%) และ D/E (6.90x) ทางบัญชีสูงผิดปกติหลังจ่ายปันผลพิเศษ ก.พ. 2569 ซึ่งลดส่วนของผู้ถือหุ้นลง ควรประเมินควบคู่กับ Net Debt/EBITDA ที่อยู่ในระดับปลอดภัยเพียง 2.35x"
+        ]
+      }
     },
     {
       "symbol": "BDMS",
@@ -1826,7 +1900,82 @@
           "date": "2026-12-04",
           "close": 20.75
         }
-      ]
+      ],
+      "wacc_roi_indicators": {
+        "symbol": "BDMS",
+        "name_th": "บมจ. กรุงเทพดุสิตเวชการ",
+        "name_en": "Bangkok Dusit Medical Services Public Company Limited",
+        "sector_set": "Health Care Services",
+        "portfolio_group": "core_portfolio",
+        "portfolio_weight_pct": 16,
+        "is_bank": false,
+        "wacc_and_roic": {
+          "applicable": true,
+          "methodology_note": "WACC = We×Ke + Wd×Kd×(1−T) โดยใช้ Market Cap และ Total Debt เป็นน้ำหนักโครงสร้างทุน; ROIC = NOPAT / Invested Capital โดย NOPAT = TTM EBIT×(1−T) และ Invested Capital = Total Debt + Total Equity (รวมส่วนได้เสียที่ไม่มีอำนาจควบคุม) − Cash & ST Investments",
+          "beta_set": 0.51,
+          "ke_pct": 5.11,
+          "kd_pre_tax_pct": 1.41,
+          "effective_tax_rate_pct": 19.14,
+          "kd_after_tax_pct": 1.14,
+          "weight_equity_pct": 93.72,
+          "weight_debt_pct": 6.28,
+          "wacc_pct": 4.86,
+          "roic_pct": 13.49,
+          "roe_pct": 15.25,
+          "economic_spread_pct": 8.63,
+          "economic_spread_basis": "ROIC − WACC",
+          "value_creation_status": "Positive (ROIC > WACC)",
+          "inputs_thb_billion": {
+            "market_cap": 329.759,
+            "total_debt": 22.079,
+            "total_cash": 7.589,
+            "total_equity_incl_mi": 106.396,
+            "ebit_ttm": 20.162,
+            "nopat_ttm": 16.304,
+            "interest_expense_ttm": 0.312,
+            "invested_capital": 120.886,
+            "statement_as_of": "2026-09-30"
+          }
+        },
+        "roi_plan_6m_and_1y": {
+          "planned_avg_entry_3tranche_thb": 20.19,
+          "latest_price_thb": 20.75,
+          "stop_loss_thb": 19.2,
+          "take_profit_1_thb": 22.4,
+          "take_profit_2_thb": 24.0,
+          "consensus_target_mean_thb": 24.8,
+          "expected_6m_xd_dps_thb": 0.65,
+          "expected_6m_xd_yield_on_avg_cost_pct": 3.22,
+          "regular_annual_dps_yf_thb": 0.75,
+          "regular_annual_yield_on_avg_cost_pct": 3.71,
+          "tp1_price_return_pct": 10.95,
+          "tp2_price_return_pct": 18.87,
+          "expected_roi_tp1_with_6m_xd_pct": 14.17,
+          "expected_roi_tp2_with_6m_xd_pct": 22.09,
+          "expected_roi_blended_50_50_with_6m_xd_pct": 18.13,
+          "expected_1y_roi_from_avg_cost_pct": 26.55,
+          "expected_1y_roi_from_avg_cost_set_actual_div_alt_pct": 27.79,
+          "expected_1y_roi_from_spot_price_pct": 23.16,
+          "xd_window": "ต้น–กลาง มี.ค. 2570 (อิงประวัติขึ้น XD 10 มี.ค. 2569 และ 12 มี.ค. 2568; ยังไม่ประกาศทางการ)"
+        },
+        "key_indicators": {
+          "roe_pct": 15.25,
+          "roa_pct": 7.94,
+          "gross_margin_pct": 36.76,
+          "operating_margin_pct": 17.22,
+          "net_profit_margin_pct": 13.43,
+          "debt_to_equity_x": 0.21,
+          "net_debt_to_ebitda_x": 0.55,
+          "ev_to_ebitda_x": 13.04,
+          "fcf_yield_pct": 2.83,
+          "payout_ratio_pct": 76.34,
+          "null_fields_reason": null
+        },
+        "analyst_notes": [
+          "BDMS สร้าง ROIC 13.49% เหนือ WACC 4.86% (Spread +8.62%) บนงบดุลปลอดภาระที่สุดในกลุ่ม (D/E 0.21x, Net Debt/EBITDA เพียง 0.55x) โดย Kd ก่อนภาษี 1.41% ต่ำมากจากสัดส่วนหนี้สินที่มีดอกเบี้ยต่ำและหนี้เช่า",
+          "สำหรับ BDMS หากใช้ปันผลจ่ายจริง 12 เดือน (SET 1.00 บาท/หุ้น แทนฐานอนุรักษนิยม YF 0.75 บาท) Expected 1Y ROI จากต้นทุนเฉลี่ย 3 ไม้จะเพิ่มจาก +26.55% เป็น +27.79%"
+        ]
+      }
     },
     {
       "symbol": "CPN",
@@ -2464,7 +2613,81 @@
           "date": "2026-12-04",
           "close": 64.25
         }
-      ]
+      ],
+      "wacc_roi_indicators": {
+        "symbol": "CPN",
+        "name_th": "บมจ. เซ็นทรัลพัฒนา",
+        "name_en": "Central Pattana Public Company Limited",
+        "sector_set": "Property Development",
+        "portfolio_group": "core_portfolio",
+        "portfolio_weight_pct": 16,
+        "is_bank": false,
+        "wacc_and_roic": {
+          "applicable": true,
+          "methodology_note": "WACC = We×Ke + Wd×Kd×(1−T) โดยใช้ Market Cap และ Total Debt เป็นน้ำหนักโครงสร้างทุน; ROIC = NOPAT / Invested Capital โดย NOPAT = TTM EBIT×(1−T) และ Invested Capital = Total Debt + Total Equity (รวมส่วนได้เสียที่ไม่มีอำนาจควบคุม) − Cash & ST Investments",
+          "beta_set": 0.73,
+          "ke_pct": 6.5,
+          "kd_pre_tax_pct": 3.48,
+          "effective_tax_rate_pct": 17.54,
+          "kd_after_tax_pct": 2.87,
+          "weight_equity_pct": 70.86,
+          "weight_debt_pct": 29.14,
+          "wacc_pct": 5.44,
+          "roic_pct": 9.86,
+          "roe_pct": 16.63,
+          "economic_spread_pct": 4.42,
+          "economic_spread_basis": "ROIC − WACC",
+          "value_creation_status": "Positive (ROIC > WACC)",
+          "inputs_thb_billion": {
+            "market_cap": 288.354,
+            "total_debt": 118.608,
+            "total_cash": 6.769,
+            "total_equity_incl_mi": 124.648,
+            "ebit_ttm": 28.273,
+            "nopat_ttm": 23.315,
+            "interest_expense_ttm": 4.122,
+            "invested_capital": 236.487,
+            "statement_as_of": "2026-09-30"
+          }
+        },
+        "roi_plan_6m_and_1y": {
+          "planned_avg_entry_3tranche_thb": 62.83,
+          "latest_price_thb": 64.25,
+          "stop_loss_thb": 59.75,
+          "take_profit_1_thb": 69.25,
+          "take_profit_2_thb": 74.0,
+          "consensus_target_mean_thb": 77.55,
+          "expected_6m_xd_dps_thb": 2.4,
+          "expected_6m_xd_yield_on_avg_cost_pct": 3.82,
+          "regular_annual_dps_yf_thb": 2.4,
+          "regular_annual_yield_on_avg_cost_pct": 3.82,
+          "tp1_price_return_pct": 10.22,
+          "tp2_price_return_pct": 17.78,
+          "expected_roi_tp1_with_6m_xd_pct": 14.04,
+          "expected_roi_tp2_with_6m_xd_pct": 21.6,
+          "expected_roi_blended_50_50_with_6m_xd_pct": 17.82,
+          "expected_1y_roi_from_avg_cost_pct": 27.25,
+          "expected_1y_roi_from_avg_cost_set_actual_div_alt_pct": null,
+          "expected_1y_roi_from_spot_price_pct": 24.4,
+          "xd_window": "ต้น–กลาง มี.ค. 2570 (อิงประวัติขึ้น XD 9 มี.ค. 2569 ที่ 2.40 บาท/หุ้น และ 17 มี.ค. 2568 ที่ 2.10 บาท/หุ้น; ยังไม่ประกาศทางการ)"
+        },
+        "key_indicators": {
+          "roe_pct": 16.63,
+          "roa_pct": 5.63,
+          "gross_margin_pct": 61.93,
+          "operating_margin_pct": 48.14,
+          "net_profit_margin_pct": 34.26,
+          "debt_to_equity_x": 0.95,
+          "net_debt_to_ebitda_x": 3.61,
+          "ev_to_ebitda_x": 13.33,
+          "fcf_yield_pct": 7.15,
+          "payout_ratio_pct": 55.22,
+          "null_fields_reason": null
+        },
+        "analyst_notes": [
+          "CPN สร้าง ROIC 9.86% เหนือ WACC 5.44% (Spread +4.42%) พร้อม Gross Margin (61.93%), Operating Margin (48.14%) และ FCF Yield (7.15%) แข็งแกร่งที่สุดในกลุ่มอสังหาฯ/ค้าปลีก"
+        ]
+      }
     },
     {
       "symbol": "BBL",
@@ -3102,7 +3325,81 @@
           "date": "2026-12-04",
           "close": 180.5
         }
-      ]
+      ],
+      "wacc_roi_indicators": {
+        "symbol": "BBL",
+        "name_th": "บมจ. ธนาคารกรุงเทพ",
+        "name_en": "Bangkok Bank Public Company Limited",
+        "sector_set": "Banking",
+        "portfolio_group": "core_portfolio",
+        "portfolio_weight_pct": 13,
+        "is_bank": true,
+        "wacc_and_roic": {
+          "applicable": false,
+          "methodology_note": "กลุ่มธนาคารพาณิชย์ใช้เงินฝากและหนี้สินเป็นวัตถุดิบทางการเงิน จึงไม่ใช้โครงสร้าง WACC และ ROIC แบบธุรกิจทั่วไป แต่ประเมินด้วย Cost of Equity (Ke), ROE และ Economic Spread (ROE − Ke) แทน",
+          "beta_set": 0.42,
+          "ke_pct": 4.55,
+          "kd_pre_tax_pct": null,
+          "effective_tax_rate_pct": 18.82,
+          "kd_after_tax_pct": null,
+          "weight_equity_pct": null,
+          "weight_debt_pct": null,
+          "wacc_pct": null,
+          "roic_pct": null,
+          "roe_pct": 6.48,
+          "economic_spread_pct": 1.93,
+          "economic_spread_basis": "ROE − Ke",
+          "value_creation_status": "Positive (ROE > Ke)",
+          "inputs_thb_billion": {
+            "market_cap": 344.546,
+            "total_debt_qs": 376.38,
+            "total_cash_qs": 149.887,
+            "stockholders_equity_q3_2026": 588.664,
+            "ebit_ttm": null,
+            "nopat_ttm": null,
+            "interest_expense_ttm": 49.806,
+            "invested_capital": null,
+            "statement_as_of": "2026-09-30"
+          }
+        },
+        "roi_plan_6m_and_1y": {
+          "planned_avg_entry_3tranche_thb": 177.16,
+          "latest_price_thb": 180.5,
+          "stop_loss_thb": 167.5,
+          "take_profit_1_thb": 193.5,
+          "take_profit_2_thb": 201.0,
+          "consensus_target_mean_thb": 201.29,
+          "expected_6m_xd_dps_thb": 8.0,
+          "expected_6m_xd_yield_on_avg_cost_pct": 4.52,
+          "regular_annual_dps_yf_thb": 10.0,
+          "regular_annual_yield_on_avg_cost_pct": 5.64,
+          "tp1_price_return_pct": 9.22,
+          "tp2_price_return_pct": 13.46,
+          "expected_roi_tp1_with_6m_xd_pct": 13.74,
+          "expected_roi_tp2_with_6m_xd_pct": 17.97,
+          "expected_roi_blended_50_50_with_6m_xd_pct": 15.86,
+          "expected_1y_roi_from_avg_cost_pct": 19.27,
+          "expected_1y_roi_from_avg_cost_set_actual_div_alt_pct": null,
+          "expected_1y_roi_from_spot_price_pct": 17.03,
+          "xd_window": "ปลาย เม.ย. 2570 (อิงประวัติขึ้น XD 22 เม.ย. 2569 ที่ 8.00 บาท/หุ้น และ 23 เม.ย. 2568 ที่ 6.50 บาท/หุ้น; ยังไม่ประกาศทางการ)"
+        },
+        "key_indicators": {
+          "roe_pct": 6.48,
+          "roa_pct": 0.82,
+          "gross_margin_pct": null,
+          "operating_margin_pct": 36.0,
+          "net_profit_margin_pct": 28.91,
+          "debt_to_equity_x": null,
+          "net_debt_to_ebitda_x": null,
+          "ev_to_ebitda_x": null,
+          "fcf_yield_pct": null,
+          "payout_ratio_pct": 50.58,
+          "null_fields_reason": "Gross Margin, D/E, Net Debt/EBITDA, EV/EBITDA และ FCF Yield ไม่สามารถนำมาใช้กับงบการเงินกลุ่มธนาคารพาณิชย์ได้ จึงกำหนดเป็น null"
+        },
+        "analyst_notes": [
+          "BBL มี ROE 6.48% ต่ำกว่า KTB/SCB จากฐานเงินกองทุน CET1 สูงมาก (~17.2%) และนโยบายตั้งสำรองอนุรักษนิยม แต่ด้วย Beta ต่ำสุด (0.42) ทำให้ Ke อยู่ที่ 4.55% จึงยังคงสร้าง Economic Spread บวก +1.94% บน P/BV เพียง 0.59x"
+        ]
+      }
     },
     {
       "symbol": "KTB",
@@ -3740,7 +4037,82 @@
           "date": "2026-12-04",
           "close": 43.7
         }
-      ]
+      ],
+      "wacc_roi_indicators": {
+        "symbol": "KTB",
+        "name_th": "บมจ. ธนาคารกรุงไทย",
+        "name_en": "Krung Thai Bank Public Company Limited",
+        "sector_set": "Banking",
+        "portfolio_group": "core_portfolio",
+        "portfolio_weight_pct": 12,
+        "is_bank": true,
+        "wacc_and_roic": {
+          "applicable": false,
+          "methodology_note": "กลุ่มธนาคารพาณิชย์ใช้เงินฝากและหนี้สินเป็นวัตถุดิบทางการเงิน จึงไม่ใช้โครงสร้าง WACC และ ROIC แบบธุรกิจทั่วไป แต่ประเมินด้วย Cost of Equity (Ke), ROE และ Economic Spread (ROE − Ke) แทน",
+          "beta_set": 0.66,
+          "ke_pct": 6.06,
+          "kd_pre_tax_pct": null,
+          "effective_tax_rate_pct": 19.0,
+          "kd_after_tax_pct": null,
+          "weight_equity_pct": null,
+          "weight_debt_pct": null,
+          "wacc_pct": null,
+          "roic_pct": null,
+          "roe_pct": 10.84,
+          "economic_spread_pct": 4.78,
+          "economic_spread_basis": "ROE − Ke",
+          "value_creation_status": "Positive (ROE > Ke)",
+          "inputs_thb_billion": {
+            "market_cap": 610.754,
+            "total_debt_qs": 177.14,
+            "total_cash_qs": 140.74,
+            "stockholders_equity_q3_2026": 458.707,
+            "ebit_ttm": null,
+            "nopat_ttm": null,
+            "interest_expense_ttm": 36.323,
+            "invested_capital": null,
+            "statement_as_of": "2026-09-30"
+          }
+        },
+        "roi_plan_6m_and_1y": {
+          "planned_avg_entry_3tranche_thb": 41.99,
+          "latest_price_thb": 43.7,
+          "stop_loss_thb": 39.75,
+          "take_profit_1_thb": 45.5,
+          "take_profit_2_thb": 47.75,
+          "consensus_target_mean_thb": 47.72,
+          "expected_6m_xd_dps_thb": 2.24,
+          "expected_6m_xd_yield_on_avg_cost_pct": 5.33,
+          "regular_annual_dps_yf_thb": 2.12,
+          "regular_annual_yield_on_avg_cost_pct": 5.05,
+          "tp1_price_return_pct": 8.36,
+          "tp2_price_return_pct": 13.72,
+          "expected_roi_tp1_with_6m_xd_pct": 13.69,
+          "expected_roi_tp2_with_6m_xd_pct": 19.05,
+          "expected_roi_blended_50_50_with_6m_xd_pct": 16.37,
+          "expected_1y_roi_from_avg_cost_pct": 18.69,
+          "expected_1y_roi_from_avg_cost_set_actual_div_alt_pct": 20.12,
+          "expected_1y_roi_from_spot_price_pct": 14.07,
+          "xd_window": "กลาง เม.ย. 2570 (อิงประวัติขึ้น XD 10 เม.ย. 2569 ที่ 2.24 บาท/หุ้น และ 16 เม.ย. 2568 ที่ 1.545 บาท/หุ้น; ยังไม่ประกาศทางการ)"
+        },
+        "key_indicators": {
+          "roe_pct": 10.84,
+          "roa_pct": 1.36,
+          "gross_margin_pct": null,
+          "operating_margin_pct": 52.78,
+          "net_profit_margin_pct": 38.55,
+          "debt_to_equity_x": null,
+          "net_debt_to_ebitda_x": null,
+          "ev_to_ebitda_x": null,
+          "fcf_yield_pct": null,
+          "payout_ratio_pct": 74.39,
+          "null_fields_reason": "Gross Margin, D/E, Net Debt/EBITDA, EV/EBITDA และ FCF Yield ไม่สามารถนำมาใช้กับงบการเงินกลุ่มธนาคารพาณิชย์ได้ จึงกำหนดเป็น null"
+        },
+        "analyst_notes": [
+          "KTB มี ROE สูงสุดใน 3 ธนาคาร (10.84%) และสร้าง Economic Spread สูงสุดในกลุ่มแบงก์ (+4.78% เหนือ Ke 6.06%) สะท้อนคุณภาพสินทรัพย์และประสิทธิภาพการทำกำไรสูงสุดในกลุ่ม",
+          "สำหรับ KTB ค่า Expected 1Y ROI จากแผน 3 ไม้ฐานอนุรักษนิยม (อิงปันผล YF 2.12 บาท) อยู่ที่ +18.69% ซึ่งต่ำกว่า Expected ROI ที่ TP2 (+19.05%) เล็กน้อยเพราะ TP2 (47.75) ใกล้เคียง Consensus (47.72) แต่งวด XD เม.ย. 2569 จ่ายจริงถึง 2.24 บาท; หากใช้ปันผลจ่ายจริง 12 เดือน (SET 2.72 บาท) Expected 1Y ROI จะอยู่ที่ +20.12%"
+        ]
+      }
     },
     {
       "symbol": "WHA",
@@ -4378,7 +4750,81 @@
           "date": "2026-12-04",
           "close": 4.4
         }
-      ]
+      ],
+      "wacc_roi_indicators": {
+        "symbol": "WHA",
+        "name_th": "บมจ. ดับบลิวเอชเอ คอร์ปอเรชั่น",
+        "name_en": "WHA Corporation Public Company Limited",
+        "sector_set": "Property Development",
+        "portfolio_group": "core_portfolio",
+        "portfolio_weight_pct": 10,
+        "is_bank": false,
+        "wacc_and_roic": {
+          "applicable": true,
+          "methodology_note": "WACC = We×Ke + Wd×Kd×(1−T) โดยใช้ Market Cap และ Total Debt เป็นน้ำหนักโครงสร้างทุน; ROIC = NOPAT / Invested Capital โดย NOPAT = TTM EBIT×(1−T) และ Invested Capital = Total Debt + Total Equity (รวมส่วนได้เสียที่ไม่มีอำนาจควบคุม) − Cash & ST Investments",
+          "beta_set": 1.08,
+          "ke_pct": 8.7,
+          "kd_pre_tax_pct": 2.33,
+          "effective_tax_rate_pct": 8.0,
+          "kd_after_tax_pct": 2.14,
+          "weight_equity_pct": 55.68,
+          "weight_debt_pct": 44.32,
+          "wacc_pct": 5.79,
+          "roic_pct": 6.56,
+          "roe_pct": 11.87,
+          "economic_spread_pct": 0.77,
+          "economic_spread_basis": "ROIC − WACC",
+          "value_creation_status": "Positive (ROIC > WACC)",
+          "inputs_thb_billion": {
+            "market_cap": 65.766,
+            "total_debt": 52.351,
+            "total_cash": 3.345,
+            "total_equity_incl_mi": 42.283,
+            "ebit_ttm": 6.514,
+            "nopat_ttm": 5.993,
+            "interest_expense_ttm": 1.218,
+            "invested_capital": 91.289,
+            "statement_as_of": "2026-09-30"
+          }
+        },
+        "roi_plan_6m_and_1y": {
+          "planned_avg_entry_3tranche_thb": 4.18,
+          "latest_price_thb": 4.4,
+          "stop_loss_thb": 3.84,
+          "take_profit_1_thb": 4.86,
+          "take_profit_2_thb": 5.2,
+          "consensus_target_mean_thb": 5.44,
+          "expected_6m_xd_dps_thb": 0.1438,
+          "expected_6m_xd_yield_on_avg_cost_pct": 3.44,
+          "regular_annual_dps_yf_thb": 0.2107,
+          "regular_annual_yield_on_avg_cost_pct": 5.04,
+          "tp1_price_return_pct": 16.27,
+          "tp2_price_return_pct": 24.4,
+          "expected_roi_tp1_with_6m_xd_pct": 19.71,
+          "expected_roi_tp2_with_6m_xd_pct": 27.84,
+          "expected_roi_blended_50_50_with_6m_xd_pct": 23.77,
+          "expected_1y_roi_from_avg_cost_pct": 35.18,
+          "expected_1y_roi_from_avg_cost_set_actual_div_alt_pct": null,
+          "expected_1y_roi_from_spot_price_pct": 28.41,
+          "xd_window": "ต้น–กลาง พ.ค. 2570 (อิงประวัติขึ้น XD 11 พ.ค. 2569 และ 7 พ.ค. 2568; เพิ่งขึ้น XD ระหว่างกาล 26 พ.ย. 2569 ที่ 0.0669 บาท)"
+        },
+        "key_indicators": {
+          "roe_pct": 11.87,
+          "roa_pct": 2.74,
+          "gross_margin_pct": 47.98,
+          "operating_margin_pct": 31.88,
+          "net_profit_margin_pct": 30.44,
+          "debt_to_equity_x": 1.24,
+          "net_debt_to_ebitda_x": 8.72,
+          "ev_to_ebitda_x": 21.12,
+          "fcf_yield_pct": -0.26,
+          "payout_ratio_pct": 72.1,
+          "null_fields_reason": null
+        },
+        "analyst_notes": [
+          "WHA มี ROIC 6.56% เหนือ WACC 5.80% (Spread +0.77%) และ Effective Tax Rate ต่ำ (8.00%) จากสิทธิประโยชน์ BOI; ค่า Net Debt/EBITDA (8.72x) และ EV/EBITDA (21.12x) ของ Yahoo Finance ใช้ EBITDA ที่ยังไม่รวมส่วนแบ่งกำไรจากบริษัทร่วม (หากรวมส่วนแบ่งกำไร TTM EBITDA 7.59 พันล้านบาท จะเหลือ Net Debt/EBITDA ~6.45x และ EV/EBITDA ~15.63x)"
+        ]
+      }
     }
   ],
   "watchlist": [
@@ -5018,7 +5464,81 @@
           "date": "2026-12-04",
           "close": 51.0
         }
-      ]
+      ],
+      "wacc_roi_indicators": {
+        "symbol": "CPALL",
+        "name_th": "บมจ. ซีพี ออลล์",
+        "name_en": "CP ALL Public Company Limited",
+        "sector_set": "Commerce",
+        "portfolio_group": "watchlist",
+        "portfolio_weight_pct": 0,
+        "is_bank": false,
+        "wacc_and_roic": {
+          "applicable": true,
+          "methodology_note": "WACC = We×Ke + Wd×Kd×(1−T) โดยใช้ Market Cap และ Total Debt เป็นน้ำหนักโครงสร้างทุน; ROIC = NOPAT / Invested Capital โดย NOPAT = TTM EBIT×(1−T) และ Invested Capital = Total Debt + Total Equity (รวมส่วนได้เสียที่ไม่มีอำนาจควบคุม) − Cash & ST Investments",
+          "beta_set": 0.73,
+          "ke_pct": 6.5,
+          "kd_pre_tax_pct": 3.2,
+          "effective_tax_rate_pct": 18.59,
+          "kd_after_tax_pct": 2.61,
+          "weight_equity_pct": 49.97,
+          "weight_debt_pct": 50.03,
+          "wacc_pct": 4.55,
+          "roic_pct": 5.85,
+          "roe_pct": 9.77,
+          "economic_spread_pct": 1.3,
+          "economic_spread_basis": "ROIC − WACC",
+          "value_creation_status": "Positive (ROIC > WACC)",
+          "inputs_thb_billion": {
+            "market_cap": 454.466,
+            "total_debt": 455.103,
+            "total_cash": 36.734,
+            "total_equity_incl_mi": 340.214,
+            "ebit_ttm": 54.509,
+            "nopat_ttm": 44.375,
+            "interest_expense_ttm": 14.577,
+            "invested_capital": 758.582,
+            "statement_as_of": "2026-09-30"
+          }
+        },
+        "roi_plan_6m_and_1y": {
+          "planned_avg_entry_3tranche_thb": 48.07,
+          "latest_price_thb": 51.0,
+          "stop_loss_thb": 44.75,
+          "take_profit_1_thb": 54.5,
+          "take_profit_2_thb": 58.0,
+          "consensus_target_mean_thb": 62.7,
+          "expected_6m_xd_dps_thb": 1.65,
+          "expected_6m_xd_yield_on_avg_cost_pct": 3.43,
+          "regular_annual_dps_yf_thb": 1.65,
+          "regular_annual_yield_on_avg_cost_pct": 3.43,
+          "tp1_price_return_pct": 13.38,
+          "tp2_price_return_pct": 20.66,
+          "expected_roi_tp1_with_6m_xd_pct": 16.81,
+          "expected_roi_tp2_with_6m_xd_pct": 24.09,
+          "expected_roi_blended_50_50_with_6m_xd_pct": 20.45,
+          "expected_1y_roi_from_avg_cost_pct": 33.87,
+          "expected_1y_roi_from_avg_cost_set_actual_div_alt_pct": null,
+          "expected_1y_roi_from_spot_price_pct": 26.25,
+          "xd_window": "ปลาย เม.ย. – ต้น พ.ค. 2570 (อิงประวัติขึ้น XD 30 เม.ย. 2569 และ 6 พ.ค. 2568; ยังไม่ประกาศทางการ)"
+        },
+        "key_indicators": {
+          "roe_pct": 9.77,
+          "roa_pct": 3.55,
+          "gross_margin_pct": 25.28,
+          "operating_margin_pct": 5.2,
+          "net_profit_margin_pct": 2.84,
+          "debt_to_equity_x": 1.34,
+          "net_debt_to_ebitda_x": 5.46,
+          "ev_to_ebitda_x": 13.78,
+          "fcf_yield_pct": 5.9,
+          "payout_ratio_pct": 49.79,
+          "null_fields_reason": null
+        },
+        "analyst_notes": [
+          "CPALL มี WACC ต่ำที่สุดในกลุ่ม Non-bank (4.55%) จากสัดส่วนหนี้สิน 50% ที่ต้นทุนหลังภาษี 2.61% ทำให้ยังคงมี Economic Spread บวก (+1.30%) พร้อม FCF Yield แข็งแกร่ง 5.90% แม้ ROIC (5.85%) ถูกกดจากฐานสินทรัพย์/ค่าความนิยมของ CPAXT"
+        ]
+      }
     },
     {
       "symbol": "GULF",
@@ -5656,7 +6176,81 @@
           "date": "2026-12-04",
           "close": 60.25
         }
-      ]
+      ],
+      "wacc_roi_indicators": {
+        "symbol": "GULF",
+        "name_th": "บมจ. กัลฟ์ ดีเวลลอปเมนท์",
+        "name_en": "Gulf Development Public Company Limited",
+        "sector_set": "Energy & Utilities",
+        "portfolio_group": "watchlist",
+        "portfolio_weight_pct": 0,
+        "is_bank": false,
+        "wacc_and_roic": {
+          "applicable": true,
+          "methodology_note": "WACC = We×Ke + Wd×Kd×(1−T) โดยใช้ Market Cap และ Total Debt เป็นน้ำหนักโครงสร้างทุน; ROIC = NOPAT / Invested Capital โดย NOPAT = TTM EBIT×(1−T) และ Invested Capital = Total Debt + Total Equity (รวมส่วนได้เสียที่ไม่มีอำนาจควบคุม) − Cash & ST Investments",
+          "beta_set": 1.07,
+          "ke_pct": 8.64,
+          "kd_pre_tax_pct": 3.02,
+          "effective_tax_rate_pct": 3.77,
+          "kd_after_tax_pct": 2.91,
+          "weight_equity_pct": 67.62,
+          "weight_debt_pct": 32.38,
+          "wacc_pct": 6.78,
+          "roic_pct": 7.83,
+          "roe_pct": 14.3,
+          "economic_spread_pct": 1.05,
+          "economic_spread_basis": "ROIC − WACC",
+          "value_creation_status": "Positive (ROIC > WACC)",
+          "inputs_thb_billion": {
+            "market_cap": 900.125,
+            "total_debt": 431.042,
+            "total_cash": 64.781,
+            "total_equity_incl_mi": 362.836,
+            "ebit_ttm": 59.353,
+            "nopat_ttm": 57.116,
+            "interest_expense_ttm": 13.002,
+            "invested_capital": 729.097,
+            "statement_as_of": "2026-09-30 (4Q TTM post-amalgamation: Q4/2025–Q3/2026)"
+          }
+        },
+        "roi_plan_6m_and_1y": {
+          "planned_avg_entry_3tranche_thb": 58.61,
+          "latest_price_thb": 60.25,
+          "stop_loss_thb": 54.5,
+          "take_profit_1_thb": 67.75,
+          "take_profit_2_thb": 72.0,
+          "consensus_target_mean_thb": 79.79,
+          "expected_6m_xd_dps_thb": 1.05,
+          "expected_6m_xd_yield_on_avg_cost_pct": 1.79,
+          "regular_annual_dps_yf_thb": 1.05,
+          "regular_annual_yield_on_avg_cost_pct": 1.79,
+          "tp1_price_return_pct": 15.59,
+          "tp2_price_return_pct": 22.85,
+          "expected_roi_tp1_with_6m_xd_pct": 17.39,
+          "expected_roi_tp2_with_6m_xd_pct": 24.64,
+          "expected_roi_blended_50_50_with_6m_xd_pct": 21.02,
+          "expected_1y_roi_from_avg_cost_pct": 37.93,
+          "expected_1y_roi_from_avg_cost_set_actual_div_alt_pct": null,
+          "expected_1y_roi_from_spot_price_pct": 34.19,
+          "xd_window": "ต้น มี.ค. 2570 (อิงประวัติขึ้น XD 2 มี.ค. 2569; ยังไม่ประกาศทางการ)"
+        },
+        "key_indicators": {
+          "roe_pct": 14.3,
+          "roa_pct": 2.44,
+          "gross_margin_pct": 17.8,
+          "operating_margin_pct": 15.97,
+          "net_profit_margin_pct": 23.09,
+          "debt_to_equity_x": 1.19,
+          "net_debt_to_ebitda_x": 9.61,
+          "ev_to_ebitda_x": 34.0,
+          "fcf_yield_pct": -3.04,
+          "payout_ratio_pct": null,
+          "null_fields_reason": "Yahoo Finance รายงาน Payout Ratio เป็น 0.0% จากความคลาดเคลื่อนหลังควบรวม INTUCH จึงกำหนดเป็น null (หากอิงปันผลปกติคาดการณ์ 1.05 บาท เทียบ Forward EPS 2.62 บาท จะได้ Implied Payout ~40.1%)"
+        },
+        "analyst_notes": [
+          "GULF คำนวณ EBIT (59.35 พันล้านบาท), ดอกเบี้ยจ่าย (13.00 พันล้านบาท) และอัตราภาษีจริง (3.77% จากสิทธิ BOI และส่วนแบ่งกำไร ADVANC) จากงบ 4 ไตรมาสหลังควบรวม (Q4/2568–Q3/2569) ได้ ROIC 7.83% > WACC 6.78% (Spread +1.05%); ค่า EV/EBITDA (34.00x) และ Net Debt/EBITDA (9.61x) ของ Yahoo Finance ไม่รวมส่วนแบ่งกำไร ADVANC (หากรวม 4Q TTM EBITDA 65.01 พันล้านบาท จะอยู่ที่ ~19.93x และ ~5.63x) และ FCF Yield ติดลบ (-3.04%) จากงบ CAPEX โรงไฟฟ้าและ Data Center"
+        ]
+      }
     }
   ],
   "excluded": [
@@ -6296,7 +6890,81 @@
           "date": "2026-12-04",
           "close": 24.9
         }
-      ]
+      ],
+      "wacc_roi_indicators": {
+        "symbol": "AMATA",
+        "name_th": "บมจ. อมตะ คอร์ปอเรชัน",
+        "name_en": "Amata Corporation Public Company Limited",
+        "sector_set": "Property Development",
+        "portfolio_group": "excluded",
+        "portfolio_weight_pct": 0,
+        "is_bank": false,
+        "wacc_and_roic": {
+          "applicable": true,
+          "methodology_note": "WACC = We×Ke + Wd×Kd×(1−T) โดยใช้ Market Cap และ Total Debt เป็นน้ำหนักโครงสร้างทุน; ROIC = NOPAT / Invested Capital โดย NOPAT = TTM EBIT×(1−T) และ Invested Capital = Total Debt + Total Equity (รวมส่วนได้เสียที่ไม่มีอำนาจควบคุม) − Cash & ST Investments",
+          "beta_set": 1.07,
+          "ke_pct": 8.64,
+          "kd_pre_tax_pct": 2.06,
+          "effective_tax_rate_pct": 13.35,
+          "kd_after_tax_pct": 1.78,
+          "weight_equity_pct": 53.99,
+          "weight_debt_pct": 46.01,
+          "wacc_pct": 5.48,
+          "roic_pct": 12.81,
+          "roe_pct": 20.19,
+          "economic_spread_pct": 7.33,
+          "economic_spread_basis": "ROIC − WACC",
+          "value_creation_status": "Positive (ROIC > WACC)",
+          "inputs_thb_billion": {
+            "market_cap": 28.635,
+            "total_debt": 24.406,
+            "total_cash": 5.444,
+            "total_equity_incl_mi": 33.727,
+            "ebit_ttm": 7.789,
+            "nopat_ttm": 6.749,
+            "interest_expense_ttm": 0.504,
+            "invested_capital": 52.689,
+            "statement_as_of": "2026-09-30"
+          }
+        },
+        "roi_plan_6m_and_1y": {
+          "planned_avg_entry_3tranche_thb": 23.22,
+          "latest_price_thb": 24.9,
+          "stop_loss_thb": 20.9,
+          "take_profit_1_thb": 28.5,
+          "take_profit_2_thb": 32.0,
+          "consensus_target_mean_thb": 34.14,
+          "expected_6m_xd_dps_thb": 0.75,
+          "expected_6m_xd_yield_on_avg_cost_pct": 3.23,
+          "regular_annual_dps_yf_thb": 1.35,
+          "regular_annual_yield_on_avg_cost_pct": 5.81,
+          "tp1_price_return_pct": 22.74,
+          "tp2_price_return_pct": 37.81,
+          "expected_roi_tp1_with_6m_xd_pct": 25.97,
+          "expected_roi_tp2_with_6m_xd_pct": 41.04,
+          "expected_roi_blended_50_50_with_6m_xd_pct": 33.5,
+          "expected_1y_roi_from_avg_cost_pct": 52.84,
+          "expected_1y_roi_from_avg_cost_set_actual_div_alt_pct": null,
+          "expected_1y_roi_from_spot_price_pct": 42.46,
+          "xd_window": "ต้น–กลาง พ.ค. 2570 (อิงประวัติขึ้น XD 5 พ.ค. 2569 และ 13 พ.ค. 2568; ยังไม่ประกาศทางการ)"
+        },
+        "key_indicators": {
+          "roe_pct": 20.19,
+          "roa_pct": 5.86,
+          "gross_margin_pct": 52.73,
+          "operating_margin_pct": 41.87,
+          "net_profit_margin_pct": 32.61,
+          "debt_to_equity_x": 0.72,
+          "net_debt_to_ebitda_x": 2.64,
+          "ev_to_ebitda_x": 7.66,
+          "fcf_yield_pct": -19.72,
+          "payout_ratio_pct": 29.4,
+          "null_fields_reason": null
+        },
+        "analyst_notes": [
+          "AMATA มี ROIC สูง 12.81% (Spread +7.32%) และ EV/EBITDA ถูกที่สุด (7.66x) จากวัฏจักรโอนที่ดินปี 2569 แต่ FCF Yield ติดลบหนัก (-19.72%) จากการเร่งลงทุนซื้อและพัฒนาที่ดินรองรับ FDI"
+        ]
+      }
     },
     {
       "symbol": "SCB",
@@ -6934,7 +7602,81 @@
           "date": "2026-12-04",
           "close": 154.5
         }
-      ]
+      ],
+      "wacc_roi_indicators": {
+        "symbol": "SCB",
+        "name_th": "บมจ. เอสซีบี เอกซ์",
+        "name_en": "SCB X Public Company Limited",
+        "sector_set": "Banking",
+        "portfolio_group": "excluded",
+        "portfolio_weight_pct": 0,
+        "is_bank": true,
+        "wacc_and_roic": {
+          "applicable": false,
+          "methodology_note": "กลุ่มธนาคารพาณิชย์ใช้เงินฝากและหนี้สินเป็นวัตถุดิบทางการเงิน จึงไม่ใช้โครงสร้าง WACC และ ROIC แบบธุรกิจทั่วไป แต่ประเมินด้วย Cost of Equity (Ke), ROE และ Economic Spread (ROE − Ke) แทน",
+          "beta_set": 0.44,
+          "ke_pct": 4.67,
+          "kd_pre_tax_pct": null,
+          "effective_tax_rate_pct": 21.89,
+          "kd_after_tax_pct": null,
+          "weight_equity_pct": null,
+          "weight_debt_pct": null,
+          "wacc_pct": null,
+          "roic_pct": null,
+          "roe_pct": 8.73,
+          "economic_spread_pct": 4.06,
+          "economic_spread_basis": "ROE − Ke",
+          "value_creation_status": "Positive (ROE > Ke)",
+          "inputs_thb_billion": {
+            "market_cap": 520.218,
+            "total_debt_qs": 174.233,
+            "total_cash_qs": 645.585,
+            "stockholders_equity_q3_2026": 484.354,
+            "ebit_ttm": null,
+            "nopat_ttm": null,
+            "interest_expense_ttm": 22.653,
+            "invested_capital": null,
+            "statement_as_of": "2026-09-30"
+          }
+        },
+        "roi_plan_6m_and_1y": {
+          "planned_avg_entry_3tranche_thb": 150.8,
+          "latest_price_thb": 154.5,
+          "stop_loss_thb": 143.0,
+          "take_profit_1_thb": 160.0,
+          "take_profit_2_thb": 165.0,
+          "consensus_target_mean_thb": 159.51,
+          "expected_6m_xd_dps_thb": 9.28,
+          "expected_6m_xd_yield_on_avg_cost_pct": 6.15,
+          "regular_annual_dps_yf_thb": 11.28,
+          "regular_annual_yield_on_avg_cost_pct": 7.48,
+          "tp1_price_return_pct": 6.1,
+          "tp2_price_return_pct": 9.42,
+          "expected_roi_tp1_with_6m_xd_pct": 12.25,
+          "expected_roi_tp2_with_6m_xd_pct": 15.57,
+          "expected_roi_blended_50_50_with_6m_xd_pct": 13.91,
+          "expected_1y_roi_from_avg_cost_pct": 13.26,
+          "expected_1y_roi_from_avg_cost_set_actual_div_alt_pct": null,
+          "expected_1y_roi_from_spot_price_pct": 10.52,
+          "xd_window": "กลาง–ปลาย เม.ย. 2570 (อิงประวัติขึ้น XD 20 เม.ย. 2569 ที่ 9.28 บาท/หุ้น และ 16 เม.ย. 2568 ที่ 8.44 บาท/หุ้น; ยังไม่ประกาศทางการ)"
+        },
+        "key_indicators": {
+          "roe_pct": 8.73,
+          "roa_pct": 1.18,
+          "gross_margin_pct": null,
+          "operating_margin_pct": 44.81,
+          "net_profit_margin_pct": 34.34,
+          "debt_to_equity_x": null,
+          "net_debt_to_ebitda_x": null,
+          "ev_to_ebitda_x": null,
+          "fcf_yield_pct": null,
+          "payout_ratio_pct": 90.17,
+          "null_fields_reason": "Gross Margin, D/E, Net Debt/EBITDA, EV/EBITDA และ FCF Yield ไม่สามารถนำมาใช้กับงบการเงินกลุ่มธนาคารพาณิชย์ได้ จึงกำหนดเป็น null"
+        },
+        "analyst_notes": [
+          "SCB มี Economic Spread บวก (+4.06%) จาก ROE 8.73% เทียบ Ke 4.67% แต่มี Payout Ratio สูงถึง 90.17% ทำให้กันชนกำไรสะสมต่ำกว่า KTB และ BBL"
+        ]
+      }
     }
   ],
   "dynamic_cash_policy": [
@@ -7069,5 +7811,59 @@
       "url": "https://www.nationthailand.com/business/banking-finance/40074086",
       "scope": "Thailand household debt (~85% of GDP) and 2027 regulatory measures on non-bank lenders and BNPL"
     }
-  ]
+  ],
+  "wacc_roi_assumptions": {
+    "risk_free_rate_rf_pct": 1.9,
+    "risk_free_rate_source": "Thailand 10-Year Government Bond Yield as of 2026-12-04 (~1.90%, range 1.88%–1.90%; ThaiBMA / TradingEconomics / Investing.com)",
+    "equity_risk_premium_erp_pct": 6.3,
+    "equity_risk_premium_source": "Prof. Aswath Damodaran (NYU Stern, Jan 2026 Country Risk Premium update for Thailand: Mature Market ERP 4.23% + Thailand CRP 2.07%, Moody's Baa1)",
+    "beta_source": "Official SET Beta (beta_set) from market_dataset.json (SET Official API as of 2026-12-03)",
+    "formulas": {
+      "cost_of_equity_ke": "Ke = Rf + Beta × ERP = 1.90% + Beta × 6.30%",
+      "cost_of_debt_pre_tax": "Kd (pre-tax) = TTM Interest Expense / Latest Total Debt",
+      "effective_tax_rate": "T = TTM Tax Provision / TTM Pretax Income",
+      "cost_of_debt_after_tax": "Kd (after-tax) = Kd (pre-tax) × (1 − T)",
+      "wacc_non_banks": "WACC = [E/(E+D)] × Ke + [D/(E+D)] × Kd × (1 − T), where E = Market Cap, D = Total Debt",
+      "nopat": "NOPAT = TTM EBIT × (1 − T)",
+      "invested_capital": "IC = Total Debt + Total Equity (incl. Minority Interest) − Cash & Short-Term Investments",
+      "roic_non_banks": "ROIC = NOPAT / Invested Capital",
+      "economic_spread_non_banks": "Economic Spread = ROIC − WACC",
+      "economic_spread_banks": "Economic Spread (Banks) = ROE − Ke (WACC and ROIC are not applicable to banks)",
+      "expected_roi_tp1": "Expected ROI @ TP1 = [(TP1 − Planned Avg Entry) + Expected 6M XD DPS] / Planned Avg Entry",
+      "expected_roi_tp2": "Expected ROI @ TP2 = [(TP2 − Planned Avg Entry) + Expected 6M XD DPS] / Planned Avg Entry",
+      "expected_1y_roi_plan": "Expected 1Y ROI (Plan) = [(Consensus Mean Target − Planned Avg Entry) + Regular Annual DPS] / Planned Avg Entry",
+      "net_debt_to_ebitda": "(Total Debt − Cash & ST Investments) / TTM EBITDA (Yahoo Finance financialData)",
+      "fcf_yield": "TTM Free Cash Flow / Market Cap × 100%"
+    },
+    "data_sources": [
+      "C:\\Users\\Thanunchai\\OpenBot\\Shared\\thai_stock_plan\\data\\market_dataset.json (SET Official API & Yahoo Finance as of 2026-12-04)",
+      "C:\\Users\\Thanunchai\\OpenBot\\Shared\\thai_stock_plan\\pm_final_plan.json (3-Tranche Planned Avg Entry, TP1, TP2, Weights)",
+      "Yahoo Finance quoteSummary API (financialData, defaultKeyStatistics, summaryDetail) & fundamentals-timeseries API verified live on 2026-12-04",
+      "ThaiBMA / TradingEconomics / Investing.com (Thailand 10Y Government Bond Yield as of 2026-12-04)",
+      "NYU Stern — Prof. Aswath Damodaran Country Risk Premium Dataset (Jan 2026)"
+    ]
+  },
+  "wacc_roi_portfolio_summary": {
+    "core_equity_weight_pct": 85,
+    "strategic_cash_weight_pct": 15,
+    "equity_sleeve_weighted_avg": {
+      "ke_pct": 5.9,
+      "wacc_non_banks_only_pct": 5.13,
+      "roic_non_banks_only_pct": 13.51,
+      "economic_spread_non_banks_pct": 8.38,
+      "ke_banks_only_pct": 5.27,
+      "roe_banks_only_pct": 8.57,
+      "economic_spread_banks_pct": 3.3,
+      "expected_roi_tp1_with_6m_xd_pct": 14.77,
+      "expected_roi_tp2_with_6m_xd_pct": 21.63,
+      "expected_roi_blended_6m_pct": 18.2,
+      "expected_1y_roi_from_avg_cost_pct": 26.76
+    },
+    "total_portfolio_with_15pct_cash_0pct_return": {
+      "expected_roi_tp1_with_6m_xd_pct": 12.55,
+      "expected_roi_tp2_with_6m_xd_pct": 18.38,
+      "expected_roi_blended_6m_pct": 15.47,
+      "expected_1y_roi_from_avg_cost_pct": 22.75
+    }
+  }
 }

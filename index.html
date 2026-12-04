@@ -28,9 +28,10 @@
         <a href="#charts">กราฟวิเคราะห์</a>
         <a href="#stock-prices">กราฟราคาหุ้น</a>
         <a href="#core-portfolio">พอร์ตหลัก 6 หุ้น</a>
+        <a href="#wacc-indicators">WACC &amp; Indicators</a>
         <a href="#watchlist">Watchlist &amp; คัดออก</a>
-        <a href="#risk-roadmap">เงินสด &amp; แผน 6 เดือน</a>
-        <a href="#macro-sources">มหภาค &amp; แหล่งอ้างอิง</a>
+        <a href="#risk-roadmap">แผน 6 เดือน</a>
+        <a href="#macro-sources">มหภาค &amp; อ้างอิง</a>
       </nav>
 
       <div class="topbar-actions">
@@ -367,8 +368,91 @@
       </div>
     </section>
 
+    <!-- 4.5 WACC, ROI & Key Indicators (Fundamental + Technical) -->
+    <section class="section" id="wacc-indicators">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Capital Efficiency · Expected ROI · Key Indicators</span>
+            <h2 class="section-title">WACC, ROI &amp; Key Indicators (พื้นฐาน + เทคนิค ครบ 10 หุ้น)</h2>
+          </div>
+          <p class="section-note" id="waccAsOfNote">คำนวณจากงบการเงินจริง (TTM ณ Q3/2569) และราคาแผน 3 ไม้ ณ 4 ธ.ค. 2569</p>
+        </div>
+
+        <!-- (ก) Assumptions Strip + Portfolio Weighted Summary KPIs -->
+        <div class="assumptions-strip mb-20" id="waccAssumptionsStrip" aria-label="สมมติฐานการคำนวณ WACC และ CAPM">
+          <!-- Populated dynamically from wacc_roi_assumptions -->
+        </div>
+
+        <div class="wacc-kpi-grid mb-24" id="waccKpiGrid">
+          <!-- Populated dynamically from wacc_roi_portfolio_summary -->
+        </div>
+
+        <!-- (ข) 2 Interactive Comparison Charts -->
+        <div class="charts-two-col mb-24">
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">ROIC vs WACC (และ Bank ROE vs Ke) + Economic Spread</h3>
+                <p class="card-sub">วัดการสร้างมูลค่าเพิ่มเหนือต้นทุนทุน (กลุ่มธนาคารใช้โมเดล ROE − Ke แทน WACC/ROIC)</p>
+              </div>
+              <div class="segmented-control wacc-scope-control" role="tablist" aria-label="เลือกขอบเขตหุ้นในกราฟ WACC และ ROI">
+                <button type="button" class="seg-btn active" data-wacc-scope="core6" role="tab" aria-selected="true">พอร์ตหลัก 6 ตัว</button>
+                <button type="button" class="seg-btn" data-wacc-scope="all10" role="tab" aria-selected="false">ครบ 10 หุ้น</button>
+              </div>
+            </div>
+            <div class="chart-box chart-box-lg">
+              <canvas id="waccSpreadChart" aria-label="กราฟเปรียบเทียบ ROIC vs WACC และ Bank ROE vs Ke"></canvas>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Expected ROI จากแผนซื้อ 3 ไม้ (+ ปันผลปกติ)</h3>
+                <p class="card-sub">เปรียบเทียบ ROI @ TP1 (+XD 6M), ROI @ TP2 (+XD 6M) และ Expected 1Y Plan ROI</p>
+              </div>
+              <div class="segmented-control wacc-scope-control" role="tablist" aria-label="เลือกขอบเขตหุ้นในกราฟ Expected ROI">
+                <button type="button" class="seg-btn active" data-wacc-scope="core6" role="tab" aria-selected="true">พอร์ตหลัก 6 ตัว</button>
+                <button type="button" class="seg-btn" data-wacc-scope="all10" role="tab" aria-selected="false">ครบ 10 หุ้น</button>
+              </div>
+            </div>
+            <div class="chart-box chart-box-lg">
+              <canvas id="roiPlanChart" aria-label="กราฟเปรียบเทียบ Expected ROI ที่ TP1, TP2 และ 1Y Plan"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- (ค) 10-Stock Key Indicators 3-Tab Table -->
+        <div class="card table-card">
+          <div class="ind-table-toolbar">
+            <div>
+              <h3 class="card-title">ตาราง Key Indicators ครบทั้ง 10 หุ้น (คลิกแถวเพื่อเปิด Detail Drawer)</h3>
+              <p class="card-sub">ครอบคลุมหุ้นหลัก 6 ตัว, Watchlist 2 ตัว และคัดออก 2 ตัว · กลุ่มธนาคารแสดงป้าย <strong>Bank Model</strong></p>
+            </div>
+            <div class="segmented-control ind-tabs-control" role="tablist" aria-label="สลับมุมมองตาราง Key Indicators">
+              <button type="button" class="seg-btn active" data-ind-tab="wacc_roi" role="tab" aria-selected="true">WACC / Ke &amp; ROI</button>
+              <button type="button" class="seg-btn" data-ind-tab="fundamental" role="tab" aria-selected="false">Fundamental Indicators</button>
+              <button type="button" class="seg-btn" data-ind-tab="technical" role="tab" aria-selected="false">Technical Indicators</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="indicatorsTable">
+              <thead id="indicatorsTableHead"></thead>
+              <tbody id="indicatorsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="ind-table-footnote" id="indicatorsFootnote">
+            <!-- Populated dynamically with Bank Model & methodology notes -->
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. Watchlist & Excluded Stocks -->
-    <section class="section" id="watchlist">
+    <section class="section section-alt" id="watchlist">
       <div class="container">
         <div class="section-head">
           <div>
@@ -397,7 +481,7 @@
     </section>
 
     <!-- 6. Dynamic Cash Policy, Risk Rules & 6-Month Roadmap -->
-    <section class="section section-alt" id="risk-roadmap">
+    <section class="section" id="risk-roadmap">
       <div class="container">
         <div class="section-head">
           <div>
@@ -455,7 +539,7 @@
     </section>
 
     <!-- 7. Macro Backdrop, Glossary & Sources -->
-    <section class="section" id="macro-sources">
+    <section class="section section-alt" id="macro-sources">
       <div class="container">
         <div class="section-head">
           <div>

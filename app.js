@@ -16,6 +16,8 @@
     showPlanLines: true,
     showConsensusLine: true,
     showEmaLines: false,
+    waccChartScope: 'core6',
+    indicatorTab: 'wacc_roi',
     activeDrawerSymbol: null,
     charts: {
       equity: null,
@@ -24,6 +26,8 @@
       priceLevels: null,
       explorer: null,
       miniCharts: {},
+      waccSpread: null,
+      roiPlan: null,
       drawerStock: null
     }
   };
@@ -345,6 +349,8 @@
     renderPriceLevelsChart();
     renderStockPriceExplorer();
     renderCoreMiniCharts();
+    renderWaccSpreadChart();
+    renderRoiPlanChart();
   }
 
   function renderEquityCurveChart() {
@@ -1173,6 +1179,56 @@
       `;
     }).join('');
 
+    const wri = stock.wacc_roi_indicators || null;
+    const isBank = !!(wri && wri.is_bank);
+    const wr = wri?.wacc_and_roic || null;
+    const roiPlan = wri?.roi_plan_6m_and_1y || null;
+    const ki = wri?.key_indicators || null;
+    const fmtNullBank = (v, formatter) => {
+      if (v === null || v === undefined) return isBank ? 'N/A (Bank)' : '—';
+      return formatter(v);
+    };
+
+    const waccDrawerHtml = wri && wr && roiPlan && ki ? `
+      <!-- WACC / Ke, Economic Spread & Expected ROI -->
+      <div class="drawer-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <h3 class="drawer-section-title" style="margin:0">${isBank ? 'Cost of Equity (Ke), ROE Spread &amp; Expected ROI' : 'WACC, ROIC Spread &amp; Expected ROI'}</h3>
+          ${isBank ? '<span class="bank-badge">Bank Model (ไม่ใช้ WACC/ROIC)</span>' : `<span class="score-pill">${escapeHtml(wr.economic_spread_basis || 'ROIC − WACC')}</span>`}
+        </div>
+        <div class="drawer-kv-grid">
+          ${isBank ? `
+            <div class="drawer-kv"><span>Cost of Equity (Ke)</span><strong class="num">${fmtPct(wr.ke_pct)}</strong></div>
+            <div class="drawer-kv"><span>ROE (TTM)</span><strong class="num text-emerald">${fmtPct(wr.roe_pct)}</strong></div>
+            <div class="drawer-kv"><span>Economic Spread (ROE − Ke)</span><strong class="num ${wr.economic_spread_pct >= 0 ? 'text-emerald' : 'text-rose'}">${fmtPct(wr.economic_spread_pct, true)}</strong></div>
+          ` : `
+            <div class="drawer-kv"><span>WACC (Ke ${fmtPct(wr.ke_pct)} · Kd ${fmtPct(wr.kd_after_tax_pct)})</span><strong class="num">${fmtPct(wr.wacc_pct)}</strong></div>
+            <div class="drawer-kv"><span>ROIC (TTM)</span><strong class="num text-emerald">${fmtPct(wr.roic_pct)}</strong></div>
+            <div class="drawer-kv"><span>Economic Spread (ROIC − WACC)</span><strong class="num ${wr.economic_spread_pct >= 0 ? 'text-emerald' : 'text-rose'}">${fmtPct(wr.economic_spread_pct, true)}</strong></div>
+          `}
+          <div class="drawer-kv"><span>Expected ROI @ TP1 (+6M XD)</span><strong class="num text-emerald">${fmtPct(roiPlan.expected_roi_tp1_with_6m_xd_pct, true)}</strong></div>
+          <div class="drawer-kv"><span>Expected ROI @ TP2 (+6M XD)</span><strong class="num text-emerald">${fmtPct(roiPlan.expected_roi_tp2_with_6m_xd_pct, true)}</strong></div>
+          <div class="drawer-kv"><span>Blended 6M / 1Y Plan ROI</span><strong class="num text-blue">${fmtPct(roiPlan.expected_roi_blended_50_50_with_6m_xd_pct, true)} / ${fmtPct(roiPlan.expected_1y_roi_from_avg_cost_pct, true)}</strong></div>
+        </div>
+        <p style="margin:9px 0 0;font-size:0.76rem;color:var(--text-muted)">${escapeHtml(wr.methodology_note || '')}</p>
+        ${(wri.analyst_notes || []).length ? `<p style="margin:6px 0 0;font-size:0.78rem;color:var(--text-secondary)"><strong>หมายเหตุนักวิเคราะห์:</strong> ${escapeHtml(wri.analyst_notes.join(' '))}</p>` : ''}
+      </div>
+
+      <!-- Fundamental Key Indicators -->
+      <div class="drawer-section">
+        <h3 class="drawer-section-title">Fundamental Key Indicators (งบ TTM)</h3>
+        <div class="drawer-kv-grid">
+          <div class="drawer-kv"><span>ROE / ROA</span><strong class="num">${fmtNullBank(ki.roe_pct, fmtPct)} / ${fmtNullBank(ki.roa_pct, fmtPct)}</strong></div>
+          <div class="drawer-kv"><span>Gross Margin</span><strong class="num">${fmtNullBank(ki.gross_margin_pct, fmtPct)}</strong></div>
+          <div class="drawer-kv"><span>Operating / Net Margin</span><strong class="num">${fmtNullBank(ki.operating_margin_pct, fmtPct)} / ${fmtNullBank(ki.net_profit_margin_pct, fmtPct)}</strong></div>
+          <div class="drawer-kv"><span>D/E / Net Debt÷EBITDA</span><strong class="num">${fmtNullBank(ki.debt_to_equity_x, fmtRatio)} / ${fmtNullBank(ki.net_debt_to_ebitda_x, fmtRatio)}</strong></div>
+          <div class="drawer-kv"><span>EV/EBITDA / FCF Yield</span><strong class="num">${fmtNullBank(ki.ev_to_ebitda_x, fmtRatio)} / ${fmtNullBank(ki.fcf_yield_pct, fmtPct)}</strong></div>
+          <div class="drawer-kv"><span>Payout Ratio / Mkt Cap</span><strong class="num">${fmtNullBank(ki.payout_ratio_pct, fmtPct)} / ${val.market_cap_bn_thb ? `${val.market_cap_bn_thb.toFixed(1)}B` : '—'}</strong></div>
+        </div>
+        ${ki.null_fields_reason ? `<p style="margin:8px 0 0;font-size:0.75rem;color:var(--text-muted)">${escapeHtml(ki.null_fields_reason)}</p>` : ''}
+      </div>
+    ` : '';
+
     document.getElementById('drawerBody').innerHTML = `
       <!-- 6M Price Chart -->
       <div class="drawer-section">
@@ -1262,15 +1318,20 @@
           <div class="drawer-kv"><span>ปันผลปกติ (Regular)</span><strong class="num text-emerald">${fmtPct(val.regular_dividend_yield_pct)}</strong></div>
           <div class="drawer-kv"><span>Total Return 12M</span><strong class="num text-emerald">${fmtPct(val.expected_1y_total_return_pct, true)}</strong></div>
           <div class="drawer-kv"><span>EMA 20 / 50 / 200</span><strong class="num" style="font-size:0.8rem">${fmtPrice(ind.ema20)} / ${fmtPrice(ind.ema50)} / ${fmtPrice(ind.ema200)}</strong></div>
-          <div class="drawer-kv"><span>RSI14 / ATR14%</span><strong class="num">${ind.rsi14.toFixed(2)} / ${ind.c2c_atr14_pct.toFixed(2)}%</strong></div>
-          <div class="drawer-kv"><span>ผลตอบแทน 6M / 1Y</span><strong class="num">${fmtPct(stock.returns_pct['6m'], true)} / ${fmtPct(stock.returns_pct['1y'], true)}</strong></div>
+          <div class="drawer-kv"><span>RSI14 / ATR14 (฿ · %)</span><strong class="num">${ind.rsi14.toFixed(2)} / ${fmtPrice(ind.c2c_atr14)} (${ind.c2c_atr14_pct.toFixed(2)}%)</strong></div>
+          <div class="drawer-kv"><span>MACD / Sig / Hist</span><strong class="num" style="font-size:0.78rem">${ind.macd_12_26.toFixed(2)} / ${ind.macd_signal_9.toFixed(2)} / ${ind.macd_histogram.toFixed(2)}</strong></div>
+          <div class="drawer-kv"><span>Bollinger (Lower – Upper)</span><strong class="num" style="font-size:0.8rem">${fmtPrice(ind.bb20_lower)} – ${fmtPrice(ind.bb20_upper)}</strong></div>
           <div class="drawer-kv"><span>Vol 6M / MDD 6M</span><strong class="num text-rose">${risk.volatility_6m_ann_pct.toFixed(1)}% / ${risk.max_drawdown_6m_pct.toFixed(1)}%</strong></div>
           <div class="drawer-kv"><span>Beta / Downside Beta</span><strong class="num">${risk.beta_set_official.toFixed(2)} / ${risk.downside_beta_6m_vs_set.toFixed(2)}</strong></div>
+          <div class="drawer-kv"><span>ผลตอบแทน 6M / 1Y</span><strong class="num">${fmtPct(stock.returns_pct['6m'], true)} / ${fmtPct(stock.returns_pct['1y'], true)}</strong></div>
+          <div class="drawer-kv"><span>Market Cap (พันล้าน฿)</span><strong class="num">${val.market_cap_bn_thb ? `${val.market_cap_bn_thb.toFixed(2)}B` : '—'}</strong></div>
         </div>
         <p style="margin:10px 0 0;font-size:0.79rem;color:var(--text-secondary)">
           <strong>ช่วงคาดการณ์ XD:</strong> ${escapeHtml(stock.xd_window)}
         </p>
       </div>
+
+      ${waccDrawerHtml}
 
       <!-- PM Rationale -->
       <div class="drawer-section">
@@ -2050,12 +2111,475 @@
     });
   }
 
+  // ---------- WACC, ROI & Key Indicators Section (#wacc-indicators) ----------
+  function initWaccIndicatorEvents() {
+    document.querySelectorAll('.wacc-scope-control .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        STATE.waccChartScope = btn.dataset.waccScope;
+        document.querySelectorAll('.wacc-scope-control .seg-btn').forEach((b) => {
+          const active = b.dataset.waccScope === STATE.waccChartScope;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        renderWaccSpreadChart();
+        renderRoiPlanChart();
+      });
+    });
+
+    document.querySelectorAll('.ind-tabs-control .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        STATE.indicatorTab = btn.dataset.indTab;
+        document.querySelectorAll('.ind-tabs-control .seg-btn').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        renderIndicatorsTable();
+      });
+    });
+  }
+
+  function renderWaccIndicatorsOverview() {
+    const assump = STATE.data.wacc_roi_assumptions;
+    const summary = STATE.data.wacc_roi_portfolio_summary;
+    if (!assump || !summary) return;
+
+    const stripEl = document.getElementById('waccAssumptionsStrip');
+    if (stripEl) {
+      stripEl.innerHTML = `
+        <span class="assump-item"><strong>Risk-Free Rate (Rf):</strong> <span class="num">${assump.risk_free_rate_rf_pct.toFixed(2)}%</span> (พันธบัตรรัฐบาลไทย 10 ปี ณ 4 ธ.ค. 2569)</span>
+        <span class="assump-item"><strong>Equity Risk Premium (ERP):</strong> <span class="num">${assump.equity_risk_premium_erp_pct.toFixed(2)}%</span> (Damodaran Jan 2026)</span>
+        <span class="assump-item"><strong>CAPM:</strong> <span class="num">Ke = Rf + Beta × ERP</span></span>
+        <span class="assump-item"><span class="bank-badge">Bank Model</span> กลุ่มธนาคาร (BBL, KTB, SCB) ประเมินด้วย <strong>ROE − Ke</strong> ไม่ใช้ WACC/ROIC</span>
+      `;
+    }
+
+    const eq = summary.equity_sleeve_weighted_avg;
+    const tot = summary.total_portfolio_with_15pct_cash_0pct_return;
+    const kpiCards = [
+      {
+        label: 'Non-Bank ROIC vs WACC (พอร์ตหลัก)',
+        tag: `Spread ${fmtPct(eq.economic_spread_non_banks_pct, true)}`,
+        tagClass: 'kpi-tag-emerald',
+        accent: 'var(--emerald)',
+        value: `${fmtPct(eq.roic_non_banks_only_pct)} vs ${fmtPct(eq.wacc_non_banks_only_pct)}`,
+        valueClass: 'text-emerald',
+        detail: 'ค่าเฉลี่ยถ่วงน้ำหนักหุ้น Non-Bank 4 ตัว (ADVANC, BDMS, CPN, WHA) — สร้างมูลค่าเพิ่มสูงกว่าต้นทุนทุนชัดเจน'
+      },
+      {
+        label: 'Bank Model ROE vs Ke (BBL + KTB)',
+        tag: `Spread ${fmtPct(eq.economic_spread_banks_pct, true)}`,
+        tagClass: 'kpi-tag-blue',
+        accent: 'var(--blue)',
+        value: `${fmtPct(eq.roe_banks_only_pct)} vs ${fmtPct(eq.ke_banks_only_pct)}`,
+        valueClass: 'text-blue',
+        detail: 'ค่าเฉลี่ยถ่วงน้ำหนักหุ้นธนาคาร 2 ตัวในพอร์ตหลัก (ไม่ใช้ WACC/ROIC ตามมาตรฐานวิเคราะห์ธนาคาร)'
+      },
+      {
+        label: 'Expected 6M Blended ROI (แผน 3 ไม้ + XD)',
+        tag: `พอร์ตรวม ${fmtPct(tot.expected_roi_blended_6m_pct, true)}`,
+        tagClass: 'kpi-tag-emerald',
+        accent: 'var(--accent)',
+        value: fmtPct(eq.expected_roi_blended_6m_pct, true),
+        valueClass: 'text-emerald',
+        detail: `ส่วนหุ้น 85%: @TP1 ${fmtPct(eq.expected_roi_tp1_with_6m_xd_pct, true)} | @TP2 ${fmtPct(eq.expected_roi_tp2_with_6m_xd_pct, true)} (รวมปันผล XD รอบ 6 เดือน)`
+      },
+      {
+        label: 'Expected 1Y Plan ROI (จากทุนเฉลี่ย 3 ไม้)',
+        tag: `พอร์ตรวม ${fmtPct(tot.expected_1y_roi_from_avg_cost_pct, true)}`,
+        tagClass: 'kpi-tag-amber',
+        accent: 'var(--amber)',
+        value: fmtPct(eq.expected_1y_roi_from_avg_cost_pct, true),
+        valueClass: '',
+        detail: `ส่วนหุ้น 85% (Consensus Mean + ปันผลปกติรายปี) · Ke เฉลี่ยส่วนหุ้น ${fmtPct(eq.ke_pct)}`
+      }
+    ];
+
+    const grid = document.getElementById('waccKpiGrid');
+    if (grid) {
+      grid.innerHTML = kpiCards.map((c) => `
+        <article class="kpi-card" style="--kpi-accent:${c.accent}">
+          <div class="kpi-top">
+            <span class="kpi-label">${escapeHtml(c.label)}</span>
+            <span class="kpi-tag ${c.tagClass} num">${escapeHtml(c.tag)}</span>
+          </div>
+          <div class="kpi-value num ${c.valueClass}" style="font-size:1.38rem">${escapeHtml(c.value)}</div>
+          <div class="kpi-detail">${escapeHtml(c.detail)}</div>
+        </article>
+      `).join('');
+    }
+  }
+
+  function getWaccScopedStocks() {
+    if (!STATE.data) return [];
+    const list = STATE.waccChartScope === 'all10' ? getAllStocks() : (STATE.data.core_portfolio || []);
+    return list.filter((s) => s.wacc_roi_indicators);
+  }
+
+  function renderWaccSpreadChart() {
+    const ctx = document.getElementById('waccSpreadChart');
+    if (!ctx || !STATE.data || typeof Chart === 'undefined') return;
+    destroyChart('waccSpread');
+
+    const stocks = getWaccScopedStocks();
+    const colors = getChartColors();
+
+    const labels = stocks.map((s) => s.wacc_roi_indicators.is_bank ? `${s.symbol} [Bank]` : s.symbol);
+    const returnVals = stocks.map((s) => {
+      const wr = s.wacc_roi_indicators.wacc_and_roic;
+      return s.wacc_roi_indicators.is_bank ? wr.roe_pct : wr.roic_pct;
+    });
+    const costVals = stocks.map((s) => {
+      const wr = s.wacc_roi_indicators.wacc_and_roic;
+      return s.wacc_roi_indicators.is_bank ? wr.ke_pct : wr.wacc_pct;
+    });
+    const spreadVals = stocks.map((s) => s.wacc_roi_indicators.wacc_and_roic.economic_spread_pct);
+    const spreadColors = spreadVals.map((v) => v >= 0 ? '#2563eb' : '#dc2626');
+
+    STATE.charts.waccSpread = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'ผลตอบแทนทุน (ROIC / Bank ROE)',
+            data: returnVals,
+            backgroundColor: '#059669',
+            borderRadius: 4
+          },
+          {
+            label: 'ต้นทุนทุน (WACC / Bank Ke)',
+            data: costVals,
+            backgroundColor: '#d97706',
+            borderRadius: 4
+          },
+          {
+            label: 'Economic Spread (ROIC−WACC / ROE−Ke)',
+            data: spreadVals,
+            backgroundColor: spreadColors,
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'start',
+            labels: { color: colors.text, usePointStyle: true, font: { family: 'Noto Sans Thai', size: 11.5 } }
+          },
+          tooltip: {
+            backgroundColor: colors.tooltipBg,
+            padding: 11,
+            bodyFont: { family: 'JetBrains Mono', size: 11.5 },
+            callbacks: {
+              label: (item) => {
+                const st = stocks[item.dataIndex];
+                const bank = st.wacc_roi_indicators.is_bank;
+                const dsIdx = item.datasetIndex;
+                let tag = item.dataset.label;
+                if (dsIdx === 0) tag = bank ? 'ROE (Bank Model)' : 'ROIC';
+                if (dsIdx === 1) tag = bank ? 'Ke (Bank Model)' : 'WACC';
+                if (dsIdx === 2) tag = bank ? 'Spread (ROE − Ke)' : 'Spread (ROIC − WACC)';
+                const v = item.parsed.y;
+                const sign = dsIdx === 2 && v > 0 ? '+' : '';
+                return ` ${tag}: ${sign}${v.toFixed(2)}%`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: colors.text, font: { family: 'JetBrains Mono', size: 10.5, weight: '600' } }
+          },
+          y: {
+            grid: { color: colors.grid },
+            ticks: {
+              color: colors.muted,
+              callback: (v) => `${v}%`,
+              font: { family: 'JetBrains Mono', size: 11 }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function renderRoiPlanChart() {
+    const ctx = document.getElementById('roiPlanChart');
+    if (!ctx || !STATE.data || typeof Chart === 'undefined') return;
+    destroyChart('roiPlan');
+
+    const stocks = getWaccScopedStocks();
+    const colors = getChartColors();
+
+    const labels = stocks.map((s) => s.symbol);
+    const tp1Roi = stocks.map((s) => s.wacc_roi_indicators.roi_plan_6m_and_1y.expected_roi_tp1_with_6m_xd_pct);
+    const tp2Roi = stocks.map((s) => s.wacc_roi_indicators.roi_plan_6m_and_1y.expected_roi_tp2_with_6m_xd_pct);
+    const y1Roi = stocks.map((s) => s.wacc_roi_indicators.roi_plan_6m_and_1y.expected_1y_roi_from_avg_cost_pct);
+
+    STATE.charts.roiPlan = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'ROI @ TP1 (+6M XD)',
+            data: tp1Roi,
+            backgroundColor: '#0d9488',
+            borderRadius: 4
+          },
+          {
+            label: 'ROI @ TP2 (+6M XD)',
+            data: tp2Roi,
+            backgroundColor: '#059669',
+            borderRadius: 4
+          },
+          {
+            label: 'Expected 1Y Plan ROI',
+            data: y1Roi,
+            backgroundColor: '#2563eb',
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'start',
+            labels: { color: colors.text, usePointStyle: true, font: { family: 'Noto Sans Thai', size: 11.5 } }
+          },
+          tooltip: {
+            backgroundColor: colors.tooltipBg,
+            padding: 11,
+            bodyFont: { family: 'JetBrains Mono', size: 11.5 },
+            callbacks: {
+              label: (item) => ` ${item.dataset.label}: +${item.parsed.y.toFixed(2)}%`
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: colors.text, font: { family: 'JetBrains Mono', size: 11, weight: '600' } }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: colors.grid },
+            ticks: {
+              color: colors.muted,
+              callback: (v) => `+${v}%`,
+              font: { family: 'JetBrains Mono', size: 11 }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function renderIndicatorsTable() {
+    const thead = document.getElementById('indicatorsTableHead');
+    const tbody = document.getElementById('indicatorsTableBody');
+    const footnote = document.getElementById('indicatorsFootnote');
+    if (!thead || !tbody || !STATE.data) return;
+
+    const allStocks = getAllStocks();
+    const tab = STATE.indicatorTab;
+
+    const roleBadge = (s) => {
+      if (s.role === 'core') return `<span class="role-chip role-chip-core">Core ${s.weight_pct}%</span>`;
+      if (s.role === 'watchlist') return '<span class="role-chip role-chip-watch">Watchlist</span>';
+      return '<span class="role-chip role-chip-excl">คัดออก</span>';
+    };
+
+    const symCellHtml = (s) => {
+      const isBank = !!s.wacc_roi_indicators?.is_bank;
+      return `
+        <div class="sym-cell">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span class="sym-code">${escapeHtml(s.symbol)}</span>
+            ${roleBadge(s)}
+            ${isBank ? '<span class="bank-badge">Bank Model</span>' : ''}
+          </div>
+          <span class="text-muted" style="font-size:0.73rem">${escapeHtml(s.name_th)}</span>
+        </div>
+      `;
+    };
+
+    if (tab === 'wacc_roi') {
+      thead.innerHTML = `
+        <tr>
+          <th>หุ้น / โมเดล</th>
+          <th class="num-col">Ke (%)</th>
+          <th class="num-col">WACC (%)</th>
+          <th class="num-col">ROIC / ROE (%)</th>
+          <th class="num-col">Economic Spread</th>
+          <th class="num-col">ROI @ TP1 (+XD)</th>
+          <th class="num-col">ROI @ TP2 (+XD)</th>
+          <th class="num-col">Blended 6M</th>
+          <th class="num-col">1Y Plan ROI</th>
+          <th class="action-col">เจาะลึก</th>
+        </tr>
+      `;
+      tbody.innerHTML = allStocks.map((s) => {
+        const wri = s.wacc_roi_indicators;
+        const isBank = !!wri?.is_bank;
+        const wr = wri.wacc_and_roic;
+        const roi = wri.roi_plan_6m_and_1y;
+        const spreadPos = wr.economic_spread_pct >= 0;
+
+        return `
+          <tr class="stock-row" data-ind-symbol="${escapeHtml(s.symbol)}">
+            <td>${symCellHtml(s)}</td>
+            <td class="num-col num">${fmtPct(wr.ke_pct)}</td>
+            <td class="num-col">${isBank ? '<span class="na-bank-text">N/A (Bank)</span>' : `<span class="num" style="font-weight:700">${fmtPct(wr.wacc_pct)}</span>`}</td>
+            <td class="num-col">
+              <div class="num" style="font-weight:700">${isBank ? fmtPct(wr.roe_pct) : fmtPct(wr.roic_pct)}</div>
+              <div class="spread-basis">${isBank ? 'ROE' : 'ROIC'}</div>
+            </td>
+            <td class="num-col">
+              <div class="spread-pill">
+                <strong class="num ${spreadPos ? 'text-emerald' : 'text-rose'}">${fmtPct(wr.economic_spread_pct, true)}</strong>
+                <span class="spread-basis">${escapeHtml(wr.economic_spread_basis)}</span>
+              </div>
+            </td>
+            <td class="num-col num text-emerald">${fmtPct(roi.expected_roi_tp1_with_6m_xd_pct, true)}</td>
+            <td class="num-col num text-emerald" style="font-weight:700">${fmtPct(roi.expected_roi_tp2_with_6m_xd_pct, true)}</td>
+            <td class="num-col num">${fmtPct(roi.expected_roi_blended_50_50_with_6m_xd_pct, true)}</td>
+            <td class="num-col num text-blue" style="font-weight:700">${fmtPct(roi.expected_1y_roi_from_avg_cost_pct, true)}</td>
+            <td class="action-col"><button type="button" class="btn-detail" data-ind-drawer="${escapeHtml(s.symbol)}">ดูรายละเอียด</button></td>
+          </tr>
+        `;
+      }).join('');
+    } else if (tab === 'fundamental') {
+      thead.innerHTML = `
+        <tr>
+          <th>หุ้น / โมเดล</th>
+          <th class="num-col">ROE (%)</th>
+          <th class="num-col">ROA (%)</th>
+          <th class="num-col">Gross Margin</th>
+          <th class="num-col">Op Margin</th>
+          <th class="num-col">Net Margin</th>
+          <th class="num-col">D/E (x)</th>
+          <th class="num-col">Net Debt/EBITDA</th>
+          <th class="num-col">EV/EBITDA</th>
+          <th class="num-col">FCF Yield</th>
+          <th class="num-col">Payout (%)</th>
+          <th class="action-col">เจาะลึก</th>
+        </tr>
+      `;
+      tbody.innerHTML = allStocks.map((s) => {
+        const isBank = !!s.wacc_roi_indicators?.is_bank;
+        const ki = s.wacc_roi_indicators.key_indicators;
+        const cell = (v, fn) => {
+          if (v === null || v === undefined) {
+            return isBank ? '<span class="na-bank-text">N/A (Bank)</span>' : '<span class="text-muted">—</span>';
+          }
+          return `<span class="num">${fn(v)}</span>`;
+        };
+        return `
+          <tr class="stock-row" data-ind-symbol="${escapeHtml(s.symbol)}">
+            <td>${symCellHtml(s)}</td>
+            <td class="num-col" style="font-weight:700">${cell(ki.roe_pct, fmtPct)}</td>
+            <td class="num-col">${cell(ki.roa_pct, fmtPct)}</td>
+            <td class="num-col">${cell(ki.gross_margin_pct, fmtPct)}</td>
+            <td class="num-col">${cell(ki.operating_margin_pct, fmtPct)}</td>
+            <td class="num-col">${cell(ki.net_profit_margin_pct, fmtPct)}</td>
+            <td class="num-col">${cell(ki.debt_to_equity_x, fmtRatio)}</td>
+            <td class="num-col">${cell(ki.net_debt_to_ebitda_x, fmtRatio)}</td>
+            <td class="num-col">${cell(ki.ev_to_ebitda_x, fmtRatio)}</td>
+            <td class="num-col text-emerald" style="font-weight:700">${cell(ki.fcf_yield_pct, fmtPct)}</td>
+            <td class="num-col">${cell(ki.payout_ratio_pct, fmtPct)}</td>
+            <td class="action-col"><button type="button" class="btn-detail" data-ind-drawer="${escapeHtml(s.symbol)}">ดูรายละเอียด</button></td>
+          </tr>
+        `;
+      }).join('');
+    } else {
+      // technical tab
+      thead.innerHTML = `
+        <tr>
+          <th>หุ้น / แนวโน้ม</th>
+          <th class="num-col">ราคาล่าสุด</th>
+          <th class="num-col">EMA20 / 50 / 200</th>
+          <th class="num-col">RSI(14)</th>
+          <th class="num-col">MACD / Sig / Hist</th>
+          <th class="num-col">Bollinger (L – U)</th>
+          <th class="num-col">ATR14 (฿ / %)</th>
+          <th class="num-col">Beta (SET)</th>
+          <th class="num-col">Vol 6M</th>
+          <th class="num-col">Max DD 6M</th>
+          <th class="action-col">เจาะลึก</th>
+        </tr>
+      `;
+      tbody.innerHTML = allStocks.map((s) => {
+        const ind = s.indicators;
+        const risk = s.risk_profile;
+        const rsiClass = ind.rsi14 >= 65 ? 'text-rose' : ind.rsi14 <= 45 ? 'text-amber' : 'text-emerald';
+        const histClass = ind.macd_histogram >= 0 ? 'text-emerald' : 'text-rose';
+        return `
+          <tr class="stock-row" data-ind-symbol="${escapeHtml(s.symbol)}">
+            <td>
+              <div class="sym-cell">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <span class="sym-code">${escapeHtml(s.symbol)}</span>
+                  ${roleBadge(s)}
+                  <span class="trend-badge ${getTrendClass(s.trend_status)}" style="margin-top:0">${escapeHtml(s.trend_status)}</span>
+                </div>
+                <span class="text-muted" style="font-size:0.73rem">${escapeHtml(s.name_th)}</span>
+              </div>
+            </td>
+            <td class="num-col num" style="font-weight:700">฿${fmtPrice(s.latest_price)}</td>
+            <td class="num-col num" style="font-size:0.78rem">${fmtPrice(ind.ema20)} / ${fmtPrice(ind.ema50)} / ${fmtPrice(ind.ema200)}</td>
+            <td class="num-col num ${rsiClass}" style="font-weight:700">${ind.rsi14.toFixed(2)}</td>
+            <td class="num-col num" style="font-size:0.78rem">
+              ${ind.macd_12_26.toFixed(2)} / ${ind.macd_signal_9.toFixed(2)} / <span class="${histClass}" style="font-weight:700">${ind.macd_histogram >= 0 ? '+' : ''}${ind.macd_histogram.toFixed(2)}</span>
+            </td>
+            <td class="num-col num" style="font-size:0.78rem">${fmtPrice(ind.bb20_lower)} – ${fmtPrice(ind.bb20_upper)}</td>
+            <td class="num-col num" style="font-size:0.78rem">${fmtPrice(ind.c2c_atr14)} (${ind.c2c_atr14_pct.toFixed(2)}%)</td>
+            <td class="num-col num">${risk.beta_set_official.toFixed(2)}</td>
+            <td class="num-col num">${risk.volatility_6m_ann_pct.toFixed(1)}%</td>
+            <td class="num-col num text-rose" style="font-weight:700">${risk.max_drawdown_6m_pct.toFixed(1)}%</td>
+            <td class="action-col"><button type="button" class="btn-detail" data-ind-drawer="${escapeHtml(s.symbol)}">ดูรายละเอียด</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Bind row & button click -> open Detail Drawer
+    tbody.querySelectorAll('tr.stock-row').forEach((tr) => {
+      tr.addEventListener('click', () => openDrawer(tr.dataset.indSymbol));
+    });
+    tbody.querySelectorAll('[data-ind-drawer]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openDrawer(btn.dataset.indDrawer);
+      });
+    });
+
+    if (footnote) {
+      const f = STATE.data.wacc_roi_assumptions?.formulas || {};
+      footnote.innerHTML = `
+        <div><strong>Bank Model (BBL, KTB, SCB):</strong> ธนาคารใช้เงินฝากและหนี้สินเป็นวัตถุดิบทางการเงิน จึงไม่ใช้ WACC, ROIC, Gross Margin, D/E, Net Debt/EBITDA, EV/EBITDA และ FCF Yield — ประเมินด้วย <strong>Ke</strong> และ <strong>Economic Spread = ROE − Ke</strong> แทน</div>
+        <div><strong>สูตรอ้างอิง:</strong> <span class="num">${escapeHtml(f.wacc_non_banks || '')}</span> · <span class="num">${escapeHtml(f.expected_roi_tp2 || '')}</span> · <strong>หมายเหตุ ADVANC:</strong> ROE (83.05%) และ D/E (6.90x) สูงจากผลจ่ายปันผลพิเศษ ก.พ. 2569 ควรดูควบคู่ ROIC (20.62%) และ Net Debt/EBITDA (2.35x)</div>
+      `;
+    }
+  }
+
   // ---------- Bootstrap ----------
   async function init() {
     initTheme();
     initUIEvents();
     initPriceChartToggle();
     initStockPriceExplorerEvents();
+    initWaccIndicatorEvents();
 
     try {
       const resp = await fetch('./data/pm_final_plan.json', { cache: 'no-store' });
@@ -2070,6 +2594,8 @@
       renderHero();
       renderKpiCards();
       renderExplorerSelector();
+      renderWaccIndicatorsOverview();
+      renderIndicatorsTable();
       renderWatchlistAndExcluded();
       renderRiskRulesAndRoadmap();
       renderMacroAndReferences();
