@@ -183,6 +183,9 @@
         if (st) renderDrawerStockChart(st);
       }
     }
+    if (rerenderCharts) {
+      window.dispatchEvent(new CustomEvent('setplan:themechange', { detail: { theme } }));
+    }
   }
 
   // ---------- Render Hero & Calculator ----------
@@ -1453,7 +1456,34 @@
     backdrop.classList.add('hidden');
     document.body.style.overflow = '';
     destroyChart('drawerStock');
+    window.dispatchEvent(new CustomEvent('setplan:drawerclosed'));
   }
+
+  window.SET_PLAN_SHARED = {
+    openCustomDrawer({ badgesHtml, title, subtitle, bodyHtml }) {
+      STATE.activeDrawerSymbol = null;
+      destroyChart('drawerStock');
+      document.getElementById('drawerBadges').innerHTML = badgesHtml || '';
+      document.getElementById('drawerTitle').textContent = title || '—';
+      document.getElementById('drawerSubtitle').textContent = subtitle || '';
+      document.getElementById('drawerBody').innerHTML = bodyHtml || '';
+      const drawer = document.getElementById('stockDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      backdrop.classList.remove('hidden');
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    },
+    closeDrawer,
+    getChartColors,
+    escapeHtml,
+    fmtThb,
+    fmtPrice,
+    fmtPct,
+    fmtRatio,
+    fmtThaiDate,
+    fmtShortDate
+  };
 
   function renderDrawerStockChart(stock) {
     const ctx = document.getElementById('drawerStockChart');
@@ -1564,7 +1594,7 @@
     document.getElementById('drawerCloseBtn').addEventListener('click', closeDrawer);
     document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && STATE.activeDrawerSymbol) closeDrawer();
+      if (e.key === 'Escape' && document.getElementById('stockDrawer').classList.contains('open')) closeDrawer();
     });
 
     // Mobile nav toggle

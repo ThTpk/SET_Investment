@@ -1,11 +1,16 @@
-# แผนการลงทุนหุ้นไทยระยะกลาง 6 เดือน (ธ.ค. 2569 – พ.ค. 2570)
+# SET Investment Platform — 3 กลยุทธ์การลงทุนหุ้นไทย (ธ.ค. 2569+)
 
-หน้าเว็บสรุปแผนการลงทุนหุ้นไทยระยะกลาง 6 เดือน (Static Financial Dashboard สำหรับ GitHub Pages) พัฒนาจากข้อมูลแผนสุดท้ายที่ **Investment PM** อนุมัติแล้ว
+หน้าเว็บแพลตฟอร์มสรุปแผนการลงทุนหุ้นไทยครบ 3 กลยุทธ์ (Static Financial Dashboard สำหรับ GitHub Pages) พัฒนาจากข้อมูลที่ **Investment PM** และทีมวิเคราะห์อนุมัติแล้ว
 
 - **GitHub Repository:** https://github.com/ThTpk/SET_Investment
 - **GitHub Pages URL:** https://thtpk.github.io/SET_Investment/
 - **วันที่ข้อมูลอ้างอิง:** 4 ธันวาคม 2569 (`2026-12-04`)
-- **กลยุทธ์หลัก:** Balanced (หุ้นหลัก 6 ตัว **85%** + เงินสดสำรองเชิงกลยุทธ์ **15%**)
+
+## 3 กลยุทธ์บนแพลตฟอร์ม (สลับได้ทันทีผ่าน Strategy Switcher Bar / URL Hash)
+
+1. **ระยะกลาง 6 เดือน (`#strategy=medium` · `./data/pm_final_plan.json`):** Balanced Core 6 หุ้น (85%: ADVANC, BDMS, CPN, BBL, KTB, WHA) + เงินสดสำรอง (15%) พร้อม Backtest 6 เดือน, แผนเข้าซื้อ 3 ไม้, WACC/ROI, Key Indicators และ FY2027E Projection
+2. **ระยะยาว 3–5 ปี+ (`#strategy=long-term` · `./data/long_term_plan.json`):** Quality Value & Economic Moat — Top 6 Core (90%: ADVANC, CPALL, BDMS, CPN, PTTEP, BBL) + เงินสดสำรอง (10%) + Watchlist 4 ตัว (BH, KTC, WHA, OSP) พร้อม DCF/DDM, Margin of Safety, Buy Zone และ Projection รายปี FY27E–FY30E
+3. **หุ้นนอกสายตา (`#strategy=hidden-gems` · `./data/hidden_gems_plan.json`):** Hidden Gems & Value Trap Forensic Audit 6 ด้าน — Top 6 Passed (100%: VIH, FM, ILM, HUMAN, DITTO, TMAN) + Watchlist 2 ตัว (MEB, AAI) + กล่องเตือนแดงคัดออก 2 หุ้นกับดัก (NYT, SNC) พร้อมเพดานสภาพคล่อง (8.0 ลบ./5 วัน, 16.0 ลบ./10 วัน) และ Projection ปี 2570–2571
 
 ## โครงสร้างพอร์ตหลัก (Core Portfolio)
 

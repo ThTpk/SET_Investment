@@ -2231,6 +2231,215 @@ body {
   background: var(--surface);
 }
 
+/* Strategy Switcher Bar */
+.strategy-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.strategy-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.strategy-bar-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.strategy-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1 1 600px;
+}
+
+.strategy-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+  min-width: 0;
+}
+
+.strategy-tab:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--text);
+}
+
+.strategy-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.22);
+}
+
+.strategy-tab[data-strategy="long-term"].active {
+  background: #0d7a6f;
+  border-color: #0d7a6f;
+}
+
+.strategy-tab[data-strategy="hidden-gems"].active {
+  background: #4f46e5;
+  border-color: #4f46e5;
+}
+
+.st-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.st-sub {
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+.hero-longterm {
+  background: linear-gradient(135deg, #07282b 0%, #0d4a4f 52%, #0f3f63 100%);
+}
+
+.hero-hiddengems {
+  background: linear-gradient(135deg, #1b1642 0%, #2c2569 52%, #113b5c 100%);
+}
+
+.liquidity-banner {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  color: #fef3c7;
+  font-size: 0.83rem;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.liquidity-banner strong {
+  color: #fde68a;
+}
+
+.group-label-emerald {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border-left: 4px solid var(--emerald);
+}
+
+.mb-14 { margin-bottom: 14px; }
+
+/* Rejected Value Traps Red Alert Box */
+.reject-alert-box {
+  background: var(--rose-soft);
+  border: 1.5px solid var(--rose);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reject-alert-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reject-alert-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--rose);
+}
+
+.reject-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.reject-card {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--rose) 40%, var(--border));
+  border-left: 4px solid var(--rose);
+  border-radius: var(--radius-sm);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+/* 6-Pillar Audit Grid inside Drawer */
+.audit-pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.audit-pillar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.audit-pillar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.pillar-status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.pillar-pass { background: var(--emerald-soft); color: var(--emerald); }
+.pillar-watch { background: var(--amber-soft); color: var(--amber); }
+.pillar-fail { background: var(--rose-soft); color: var(--rose); }
+
+.moat-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.moat-wide { background: var(--emerald-soft); color: var(--emerald); }
+.moat-narrow-wide { background: var(--blue-soft); color: var(--blue); }
+.moat-narrow { background: var(--amber-soft); color: var(--amber); }
+
 /* Responsive Breakpoints */
 @media (max-width: 1120px) {
   .hero-grid { grid-template-columns: 1fr; }
@@ -2301,6 +2510,18 @@ body {
     grid-template-columns: 1fr;
   }
   .ind-tabs-control {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .strategy-tabs {
+    grid-template-columns: 1fr;
+  }
+  .reject-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .lt-ind-tabs,
+  .hg-ind-tabs {
     width: 100%;
     display: grid;
     grid-template-columns: 1fr;
