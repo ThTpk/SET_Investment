@@ -18,6 +18,9 @@
     showEmaLines: false,
     waccChartScope: 'core6',
     indicatorTab: 'wacc_roi',
+    projBasis: 'cost',
+    projScenario: 'all',
+    projStockFilter: 'ALL',
     activeDrawerSymbol: null,
     charts: {
       equity: null,
@@ -28,6 +31,7 @@
       miniCharts: {},
       waccSpread: null,
       roiPlan: null,
+      projRoi: null,
       drawerStock: null
     }
   };
@@ -81,6 +85,11 @@
   function fmtRatio(val, suffix = 'x') {
     if (val === null || val === undefined || Number.isNaN(val)) return '—';
     return `${Number(val).toFixed(2)}${suffix}`;
+  }
+
+  function fmtMillions(val) {
+    if (val === null || val === undefined || Number.isNaN(val)) return '—';
+    return `${Math.round(Number(val)).toLocaleString('th-TH')} ลบ.`;
   }
 
   function fmtThaiDate(isoStr) {
@@ -351,6 +360,7 @@
     renderCoreMiniCharts();
     renderWaccSpreadChart();
     renderRoiPlanChart();
+    renderProjectionRoiChart();
   }
 
   function renderEquityCurveChart() {
@@ -1229,6 +1239,73 @@
       </div>
     ` : '';
 
+    const fp = stock.financial_projection || null;
+    const projDrawerHtml = fp ? (() => {
+      const ttm = fp.baseline_ttm_q3_2026_actual;
+      const fy26 = fp.baseline_fy2026e_consensus;
+      const pw = fp.probability_weighted_summary_25_50_25;
+      const scKeys = [
+        { key: 'bull', tag: 'ดี (Bull 25%)', cls: 'text-emerald', rowCls: 'proj-row-bull' },
+        { key: 'base', tag: 'กลาง (Base 50%)', cls: 'text-blue', rowCls: 'proj-row-base' },
+        { key: 'bear', tag: 'แย่ (Bear 25%)', cls: 'text-rose', rowCls: 'proj-row-bear' }
+      ];
+      const rows = scKeys.map(({ key, tag, cls, rowCls }) => {
+        const sc = fp.scenarios[key];
+        const f = sc.fy2027e_financials;
+        const v = sc.valuation_and_roi;
+        return `
+          <tr class="${rowCls}">
+            <td><strong class="${cls}">${tag}</strong></td>
+            <td class="num">${fmtPct(f.revenue_growth_yoy_vs_fy26e_pct, true)}</td>
+            <td class="num">${Math.round(f.net_income_thb_m).toLocaleString('th-TH')}</td>
+            <td class="num">${fmtPrice(f.eps_thb)}</td>
+            <td class="num">${fmtPct(f.net_margin_pct)} / ${fmtPct(f.roe_pct)}</td>
+            <td class="num">฿${fmtPrice(f.regular_dps_thb)}</td>
+            <td class="num">${v.target_pe_fy27e_x.toFixed(1)}x / ${v.target_pbv_fy27e_x.toFixed(2)}x</td>
+            <td class="num"><strong>฿${fmtPrice(v.target_fair_value_thb)}</strong></td>
+            <td class="num ${v.expected_roi_from_3tranche_cost_pct >= 0 ? 'text-emerald' : 'text-rose'}"><strong>${fmtPct(v.expected_roi_from_3tranche_cost_pct, true)}</strong></td>
+          </tr>
+        `;
+      }).join('');
+      const driverNotes = scKeys.map(({ key, tag, cls }) => {
+        const kd = fp.scenarios[key].key_drivers;
+        return `<li><strong class="${cls}">${tag}:</strong> ${escapeHtml(kd.growth_driver)} · ${escapeHtml(kd.margin_driver)} · ${escapeHtml(kd.multiple_driver)}</li>`;
+      }).join('');
+      return `
+        <!-- FY2027E Financial Projection (Bull / Base / Bear) -->
+        <div class="drawer-section">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <h3 class="drawer-section-title" style="margin:0">Financial Projection ปี 2570 (ดี / ปานกลาง / แย่)</h3>
+            <span class="score-pill">ถ่วงน้ำหนัก 25/50/25: ฿${fmtPrice(pw.expected_fair_value_thb)} (${fmtPct(pw.expected_roi_from_3tranche_cost_pct, true)})</span>
+          </div>
+          <p style="margin:0 0 10px;font-size:0.76rem;color:var(--text-muted)">
+            <strong>ฐาน TTM:</strong> ${escapeHtml(fp.revenue_metric_label_th)} ${fmtMillions(ttm.revenue_or_operating_income_thb_m)}, กำไร ${fmtMillions(ttm.net_income_thb_m)}, EPS ฿${fmtPrice(ttm.eps_thb)} ·
+            <strong>FY2026E:</strong> ${fmtMillions(fy26.revenue_or_operating_income_thb_m)}, กำไร ${fmtMillions(fy26.net_income_thb_m)}, EPS ฿${fmtPrice(fy26.eps_thb)}
+          </p>
+          <div class="table-wrap" style="margin-bottom:10px">
+            <table class="drawer-proj-table">
+              <thead>
+                <tr>
+                  <th>สถานการณ์</th>
+                  <th>Rev YoY</th>
+                  <th>กำไร (ลบ.)</th>
+                  <th>EPS (฿)</th>
+                  <th>NPM / ROE</th>
+                  <th>DPS ปกติ</th>
+                  <th>P/E · P/BV</th>
+                  <th>เป้าปี 70</th>
+                  <th>ROI 3 ไม้</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+          <ul class="drawer-list" style="font-size:0.78rem">${driverNotes}</ul>
+          ${ttm.note ? `<p style="margin:8px 0 0;font-size:0.74rem;color:var(--text-muted)">${escapeHtml(ttm.note)}</p>` : ''}
+        </div>
+      `;
+    })() : '';
+
     document.getElementById('drawerBody').innerHTML = `
       <!-- 6M Price Chart -->
       <div class="drawer-section">
@@ -1332,6 +1409,8 @@
       </div>
 
       ${waccDrawerHtml}
+
+      ${projDrawerHtml}
 
       <!-- PM Rationale -->
       <div class="drawer-section">
@@ -2573,6 +2652,395 @@
     }
   }
 
+  // ---------- FY2027E Financial Projection Section (#projections) ----------
+  function getProjectedStocks() {
+    if (!STATE.data) return [];
+    return [...(STATE.data.core_portfolio || []), ...(STATE.data.watchlist || [])]
+      .filter((s) => s.financial_projection);
+  }
+
+  function initProjectionEvents() {
+    document.querySelectorAll('.proj-basis-control .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        STATE.projBasis = btn.dataset.projBasis;
+        document.querySelectorAll('.proj-basis-control .seg-btn').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        renderProjectionRoiChart();
+      });
+    });
+
+    document.querySelectorAll('.proj-scenario-filter .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        STATE.projScenario = btn.dataset.projScenario;
+        document.querySelectorAll('.proj-scenario-filter .seg-btn').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        renderProjectionCards();
+      });
+    });
+  }
+
+  function renderProjectionsOverview() {
+    const assump = STATE.data.medium_term_projections_assumptions;
+    const sum = STATE.data.medium_term_projections_summary;
+    if (!assump || !sum) return;
+
+    const fw = assump.scenario_framework || {};
+    const fwEl = document.getElementById('scenarioFrameworkGrid');
+    if (fwEl) {
+      const items = [
+        { key: 'bull', title: '🟢 สถานการณ์ดี (Bull Case)', prob: 'น้ำหนัก 25%', color: 'var(--emerald)', badgeCls: 'kpi-tag-emerald', text: fw.bull },
+        { key: 'base', title: '🔵 สถานการณ์ปานกลาง (Base Case)', prob: 'น้ำหนัก 50%', color: 'var(--blue)', badgeCls: 'kpi-tag-blue', text: fw.base },
+        { key: 'bear', title: '🔴 สถานการณ์แย่ (Bear Case)', prob: 'น้ำหนัก 25%', color: 'var(--rose)', badgeCls: 'kpi-tag-rose', text: fw.bear }
+      ];
+      fwEl.innerHTML = items.map((it) => `
+        <article class="scenario-fw-card" style="--fw-color:${it.color}">
+          <div class="scenario-fw-head">
+            <span class="scenario-fw-title">${it.title}</span>
+            <span class="kpi-tag ${it.badgeCls} num">${it.prob}</span>
+          </div>
+          <p class="scenario-fw-body">${escapeHtml(it.text || '')}</p>
+        </article>
+      `).join('');
+    }
+
+    const kpiEl = document.getElementById('projectionKpiGrid');
+    if (kpiEl) {
+      const kpis = [
+        {
+          label: 'พอร์ตหลักปี 2570 — ดี (Bull 25%)',
+          tag: `ส่วนหุ้น 85%: ${fmtPct(sum.bull.equity_sleeve_85pct_roi_from_3tranche_cost_pct, true)}`,
+          tagCls: 'kpi-tag-emerald',
+          accent: 'var(--emerald)',
+          val: fmtPct(sum.bull.total_portfolio_100pct_roi_from_3tranche_cost_pct, true),
+          valCls: 'text-emerald',
+          detail: `พอร์ตรวมจากทุน 3 ไม้ (เทียบราคา 4 ธ.ค. 69: พอร์ตรวม ${fmtPct(sum.bull.total_portfolio_100pct_roi_from_spot_pct, true)} / ส่วนหุ้น ${fmtPct(sum.bull.equity_sleeve_85pct_roi_from_spot_pct, true)}) · ปันผลปกติพอร์ตรวม ${fmtPct(sum.bull.total_portfolio_regular_div_yield_on_cost_pct)}`
+        },
+        {
+          label: 'พอร์ตหลักปี 2570 — ปานกลาง (Base 50%)',
+          tag: `ส่วนหุ้น 85%: ${fmtPct(sum.base.equity_sleeve_85pct_roi_from_3tranche_cost_pct, true)}`,
+          tagCls: 'kpi-tag-blue',
+          accent: 'var(--blue)',
+          val: fmtPct(sum.base.total_portfolio_100pct_roi_from_3tranche_cost_pct, true),
+          valCls: 'text-blue',
+          detail: `พอร์ตรวมจากทุน 3 ไม้ (เทียบราคา 4 ธ.ค. 69: พอร์ตรวม ${fmtPct(sum.base.total_portfolio_100pct_roi_from_spot_pct, true)} / ส่วนหุ้น ${fmtPct(sum.base.equity_sleeve_85pct_roi_from_spot_pct, true)}) · ปันผลปกติพอร์ตรวม ${fmtPct(sum.base.total_portfolio_regular_div_yield_on_cost_pct)}`
+        },
+        {
+          label: 'พอร์ตหลักปี 2570 — แย่ (Bear 25%)',
+          tag: `ส่วนหุ้น 85%: ${fmtPct(sum.bear.equity_sleeve_85pct_roi_from_3tranche_cost_pct, true)}`,
+          tagCls: 'kpi-tag-rose',
+          accent: 'var(--rose)',
+          val: fmtPct(sum.bear.total_portfolio_100pct_roi_from_3tranche_cost_pct, true),
+          valCls: 'text-rose',
+          detail: `พอร์ตรวมจากทุน 3 ไม้ (เทียบราคา 4 ธ.ค. 69: พอร์ตรวม ${fmtPct(sum.bear.total_portfolio_100pct_roi_from_spot_pct, true)} / ส่วนหุ้น ${fmtPct(sum.bear.equity_sleeve_85pct_roi_from_spot_pct, true)}) · ปันผลปกติช่วยกันกระแทก ${fmtPct(sum.bear.total_portfolio_regular_div_yield_on_cost_pct)}`
+        },
+        {
+          label: 'ค่าคาดหวังถ่วงน้ำหนัก (25 / 50 / 25)',
+          tag: `ส่วนหุ้น 85%: ${fmtPct(sum.probability_weighted_25_50_25.equity_sleeve_85pct_roi_from_3tranche_cost_pct, true)}`,
+          tagCls: 'kpi-tag-emerald',
+          accent: 'var(--accent)',
+          val: fmtPct(sum.probability_weighted_25_50_25.total_portfolio_100pct_roi_from_3tranche_cost_pct, true),
+          valCls: 'text-emerald',
+          detail: `พอร์ตรวมจากทุน 3 ไม้ (เทียบราคา 4 ธ.ค. 69: พอร์ตรวม ${fmtPct(sum.probability_weighted_25_50_25.total_portfolio_100pct_roi_from_spot_pct, true)} / ส่วนหุ้น ${fmtPct(sum.probability_weighted_25_50_25.equity_sleeve_85pct_roi_from_spot_pct, true)}) · ปันผลปกติพอร์ตรวม ${fmtPct(sum.probability_weighted_25_50_25.total_portfolio_regular_div_yield_on_cost_pct)}`
+        }
+      ];
+      kpiEl.innerHTML = kpis.map((c) => `
+        <article class="kpi-card" style="--kpi-accent:${c.accent}">
+          <div class="kpi-top">
+            <span class="kpi-label">${escapeHtml(c.label)}</span>
+            <span class="kpi-tag ${c.tagCls} num">${escapeHtml(c.tag)}</span>
+          </div>
+          <div class="kpi-value num ${c.valCls}">${escapeHtml(c.val)}</div>
+          <div class="kpi-detail">${escapeHtml(c.detail)}</div>
+        </article>
+      `).join('');
+    }
+
+    const convEl = document.getElementById('projConventionsCard');
+    if (convEl) {
+      convEl.innerHTML = `
+        <strong style="font-size:0.86rem;color:var(--text)">สมมติฐานทางบัญชีและแหล่งข้อมูลประมาณการ (Accounting Conventions)</strong>
+        <ul class="proj-conventions-list">
+          ${(assump.accounting_conventions || []).map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
+        </ul>
+      `;
+    }
+  }
+
+  function renderProjectionRoiChart() {
+    const ctx = document.getElementById('projectionRoiChart');
+    if (!ctx || !STATE.data || typeof Chart === 'undefined') return;
+    destroyChart('projRoi');
+
+    const stocks = getProjectedStocks();
+    const colors = getChartColors();
+    const isCost = STATE.projBasis === 'cost';
+
+    const subEl = document.getElementById('projectionChartSub');
+    if (subEl) {
+      subEl.textContent = isCost
+        ? 'แสดงผลตอบแทนคาดหวังปี 2570 (รวมปันผลปกติ) เทียบกับต้นทุนเฉลี่ยแผน 3 ไม้ (ชี้ที่แท่งเพื่อดูราคาเป้าหมาย Fair Value และปันผล)'
+        : 'แสดงผลตอบแทนคาดหวังปี 2570 (รวมปันผลปกติ) เทียบกับราคาปิดล่าสุด ณ 4 ธ.ค. 2569 (ชี้ที่แท่งเพื่อดูราคาเป้าหมาย Fair Value และปันผล)';
+    }
+
+    const roiKey = isCost ? 'expected_roi_from_3tranche_cost_pct' : 'expected_roi_from_spot_pct';
+    const upKey = isCost ? 'price_upside_from_3tranche_cost_pct' : 'price_upside_from_spot_pct';
+    const divKey = isCost ? 'regular_div_yield_on_3tranche_cost_pct' : 'regular_div_yield_on_spot_pct';
+
+    const labels = stocks.map((s) => s.role === 'watchlist' ? `${s.symbol} (WL)` : `${s.symbol} (${s.weight_pct}%)`);
+    const scKeys = ['bull', 'base', 'bear'];
+
+    STATE.charts.projRoi = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'ดี (Bull · 25%)',
+            data: stocks.map((s) => s.financial_projection.scenarios.bull.valuation_and_roi[roiKey]),
+            backgroundColor: '#059669',
+            borderRadius: 4
+          },
+          {
+            label: 'ปานกลาง (Base · 50%)',
+            data: stocks.map((s) => s.financial_projection.scenarios.base.valuation_and_roi[roiKey]),
+            backgroundColor: '#2563eb',
+            borderRadius: 4
+          },
+          {
+            label: 'แย่ (Bear · 25%)',
+            data: stocks.map((s) => s.financial_projection.scenarios.bear.valuation_and_roi[roiKey]),
+            backgroundColor: '#dc2626',
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'start',
+            labels: { color: colors.text, usePointStyle: true, font: { family: 'Noto Sans Thai', size: 12 } }
+          },
+          tooltip: {
+            backgroundColor: colors.tooltipBg,
+            padding: 11,
+            bodyFont: { family: 'JetBrains Mono', size: 11.5 },
+            callbacks: {
+              label: (item) => {
+                const st = stocks[item.dataIndex];
+                const scKey = scKeys[item.datasetIndex];
+                const vr = st.financial_projection.scenarios[scKey].valuation_and_roi;
+                const val = item.parsed.y;
+                const sign = val > 0 ? '+' : '';
+                return ` ${item.dataset.label}: ${sign}${val.toFixed(2)}% (เป้า ฿${fmtPrice(vr.target_fair_value_thb)} · ราคา ${fmtPct(vr[upKey], true)} + ปันผล ${fmtPct(vr[divKey])})`;
+              },
+              afterBody: (items) => {
+                const st = stocks[items[0].dataIndex];
+                const pw = st.financial_projection.probability_weighted_summary_25_50_25;
+                const pwRoi = isCost ? pw.expected_roi_from_3tranche_cost_pct : pw.expected_roi_from_spot_pct;
+                return `\nถ่วงน้ำหนัก 25/50/25: ${fmtPct(pwRoi, true)} (Fair Value ฿${fmtPrice(pw.expected_fair_value_thb)})`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: colors.text, font: { family: 'JetBrains Mono', size: 11, weight: '600' } }
+          },
+          y: {
+            grid: { color: colors.grid },
+            ticks: {
+              color: colors.muted,
+              callback: (v) => `${v > 0 ? '+' : ''}${v}%`,
+              font: { family: 'JetBrains Mono', size: 11 }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function renderProjectionStockPills() {
+    const wrap = document.getElementById('projStockPills');
+    if (!wrap || !STATE.data) return;
+
+    const stocks = getProjectedStocks();
+    const allActive = STATE.projStockFilter === 'ALL' ? 'active' : '';
+    wrap.innerHTML = `
+      <button type="button" class="stock-pill-btn compare-pill ${allActive}" data-proj-stock="ALL">ครบทั้ง ${stocks.length} หุ้นแนะนำ</button>
+      ${stocks.map((s) => {
+        const active = STATE.projStockFilter === s.symbol ? 'active' : '';
+        const tag = s.role === 'core' ? `${s.weight_pct}%` : 'WL';
+        return `<button type="button" class="stock-pill-btn ${active}" data-proj-stock="${escapeHtml(s.symbol)}">${escapeHtml(s.symbol)}<span class="stock-pill-wt">${tag}</span></button>`;
+      }).join('')}
+    `;
+
+    wrap.querySelectorAll('[data-proj-stock]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        STATE.projStockFilter = btn.dataset.projStock;
+        wrap.querySelectorAll('[data-proj-stock]').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        renderProjectionCards();
+      });
+    });
+  }
+
+  function renderProjectionCards() {
+    const stack = document.getElementById('projectionCardsStack');
+    if (!stack || !STATE.data) return;
+
+    const allProj = getProjectedStocks();
+    const filteredStocks = STATE.projStockFilter === 'ALL'
+      ? allProj
+      : allProj.filter((s) => s.symbol === STATE.projStockFilter);
+
+    const scDefs = [
+      { key: 'bull', label: 'ดี (Bull · 25%)', cls: 'text-emerald', rowCls: 'proj-row-bull', cardCls: 'driver-card-bull' },
+      { key: 'base', label: 'ปานกลาง (Base · 50%)', cls: 'text-blue', rowCls: 'proj-row-base', cardCls: 'driver-card-base' },
+      { key: 'bear', label: 'แย่ (Bear · 25%)', cls: 'text-rose', rowCls: 'proj-row-bear', cardCls: 'driver-card-bear' }
+    ];
+    const activeScs = STATE.projScenario === 'all'
+      ? scDefs
+      : scDefs.filter((x) => x.key === STATE.projScenario);
+
+    stack.innerHTML = filteredStocks.map((s) => {
+      const fp = s.financial_projection;
+      const ttm = fp.baseline_ttm_q3_2026_actual;
+      const fy26 = fp.baseline_fy2026e_consensus;
+      const pw = fp.probability_weighted_summary_25_50_25;
+      const rp = fp.reference_prices;
+
+      const roleChip = s.role === 'core'
+        ? `<span class="role-chip role-chip-core">Core ${s.weight_pct}%</span>`
+        : '<span class="role-chip role-chip-watch">Watchlist</span>';
+
+      const rowsHtml = activeScs.map((scDef) => {
+        const sc = fp.scenarios[scDef.key];
+        const f = sc.fy2027e_financials;
+        const v = sc.valuation_and_roi;
+        const roiCostPos = v.expected_roi_from_3tranche_cost_pct >= 0;
+        const roiSpotPos = v.expected_roi_from_spot_pct >= 0;
+
+        return `
+          <tr class="${scDef.rowCls}">
+            <td><strong class="${scDef.cls}">${scDef.label}</strong></td>
+            <td class="num ${f.revenue_growth_yoy_vs_fy26e_pct >= 0 ? 'text-emerald' : 'text-rose'}">${fmtPct(f.revenue_growth_yoy_vs_fy26e_pct, true)}</td>
+            <td class="num">${fmtMillions(f.revenue_or_operating_income_thb_m)}</td>
+            <td class="num">${fmtMillions(f.net_income_thb_m)}</td>
+            <td class="num">
+              <strong>฿${fmtPrice(f.eps_thb)}</strong>
+              <div style="font-size:0.7rem" class="${f.eps_growth_yoy_vs_fy26e_pct >= 0 ? 'text-emerald' : 'text-rose'}">(${fmtPct(f.eps_growth_yoy_vs_fy26e_pct, true)})</div>
+            </td>
+            <td class="num">${fmtPct(f.net_margin_pct)} / ${fmtPct(f.roe_pct)}</td>
+            <td class="num text-emerald">฿${fmtPrice(f.regular_dps_thb)}</td>
+            <td class="num">
+              <div>P/E ${v.target_pe_fy27e_x.toFixed(1)}x</div>
+              <div class="text-muted" style="font-size:0.7rem">P/BV ${v.target_pbv_fy27e_x.toFixed(2)}x</div>
+            </td>
+            <td class="num"><strong>฿${fmtPrice(v.target_fair_value_thb)}</strong></td>
+            <td class="num ${roiCostPos ? 'text-emerald' : 'text-rose'}" style="font-weight:800">${fmtPct(v.expected_roi_from_3tranche_cost_pct, true)}</td>
+            <td class="num ${roiSpotPos ? 'text-emerald' : 'text-rose'}">${fmtPct(v.expected_roi_from_spot_pct, true)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const driversHtml = activeScs.map((scDef) => {
+        const kd = fp.scenarios[scDef.key].key_drivers;
+        return `
+          <div class="driver-card ${scDef.cardCls}">
+            <span class="driver-card-title ${scDef.cls}">${scDef.label}</span>
+            <p class="driver-line"><strong>รายได้/การเติบโต:</strong> ${escapeHtml(kd.growth_driver)}</p>
+            <p class="driver-line"><strong>กำไร/มาร์จิ้น:</strong> ${escapeHtml(kd.margin_driver)}</p>
+            <p class="driver-line"><strong>กรอบประเมินมูลค่า:</strong> ${escapeHtml(kd.multiple_driver)}</p>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article class="proj-stock-card" data-proj-card="${escapeHtml(s.symbol)}">
+          <div class="proj-stock-head">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <strong class="sym-code" style="font-size:1.12rem">${escapeHtml(s.symbol)}</strong>
+                ${roleChip}
+                ${fp.is_bank ? '<span class="bank-badge">Bank Model</span>' : ''}
+                <span class="score-pill">ถ่วงน้ำหนัก 25/50/25: เป้า ฿${fmtPrice(pw.expected_fair_value_thb)} · ROI 3 ไม้ ${fmtPct(pw.expected_roi_from_3tranche_cost_pct, true)}</span>
+              </div>
+              <div class="text-muted" style="font-size:0.78rem;margin-top:3px">
+                ${escapeHtml(s.name_th)} · ฐานรายได้: ${escapeHtml(fp.revenue_metric_label_th)} · ราคา 4 ธ.ค.: <span class="num">฿${fmtPrice(rp.latest_price_2026_12_04_thb)}</span> · ทุนแผน 3 ไม้: <span class="num">฿${fmtPrice(rp.planned_avg_entry_3tranche_thb)}</span>
+              </div>
+            </div>
+            <button type="button" class="btn-detail" data-proj-drawer="${escapeHtml(s.symbol)}">เปิด Detail Drawer →</button>
+          </div>
+
+          <div class="proj-baseline-strip">
+            <div class="baseline-box">
+              <span class="baseline-box-title">ฐานงบจริง TTM (${escapeHtml(ttm.as_of)})</span>
+              <div class="baseline-metrics num">
+                <span>รายได้: <strong>${fmtMillions(ttm.revenue_or_operating_income_thb_m)}</strong></span>
+                <span>กำไรสุทธิ: <strong>${fmtMillions(ttm.net_income_thb_m)}</strong></span>
+                <span>EPS: <strong>฿${fmtPrice(ttm.eps_thb)}</strong></span>
+                <span>NPM / ROE: <strong>${fmtPct(ttm.net_margin_pct)} / ${fmtPct(ttm.roe_pct)}</strong></span>
+              </div>
+            </div>
+            <div class="baseline-box">
+              <span class="baseline-box-title">ฐานประมาณการ FY2026E Consensus (ปี 2569)</span>
+              <div class="baseline-metrics num">
+                <span>รายได้: <strong>${fmtMillions(fy26.revenue_or_operating_income_thb_m)}</strong></span>
+                <span>กำไรสุทธิ: <strong>${fmtMillions(fy26.net_income_thb_m)}</strong></span>
+                <span>EPS: <strong>฿${fmtPrice(fy26.eps_thb)}</strong></span>
+                <span>NPM / ROE: <strong>${fmtPct(fy26.net_margin_pct)} / ${fmtPct(fy26.roe_pct)}</strong></span>
+                <span>DPS ปกติ: <strong class="text-emerald">฿${fmtPrice(fy26.regular_dps_thb)}</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="proj-table">
+              <thead>
+                <tr>
+                  <th>สถานการณ์ FY2027E (ปี 2570)</th>
+                  <th>โต YoY (%)</th>
+                  <th>รายได้รวม</th>
+                  <th>กำไรสุทธิ</th>
+                  <th>EPS (YoY)</th>
+                  <th>Net Margin / ROE</th>
+                  <th>ปันผลปกติ/หุ้น</th>
+                  <th>Target Multiple</th>
+                  <th>ราคาเป้าหมาย</th>
+                  <th>ROI ทุน 3 ไม้</th>
+                  <th>ROI ราคา 4 ธ.ค.</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+
+          <div class="proj-drivers-grid ${activeScs.length === 1 ? 'single-col' : ''}">
+            ${driversHtml}
+          </div>
+
+          ${ttm.note ? `<div class="proj-note-strip"><strong>หมายเหตุฐานงบ:</strong> ${escapeHtml(ttm.note)}</div>` : ''}
+        </article>
+      `;
+    }).join('');
+
+    stack.querySelectorAll('[data-proj-drawer]').forEach((btn) => {
+      btn.addEventListener('click', () => openDrawer(btn.dataset.projDrawer));
+    });
+  }
+
   // ---------- Bootstrap ----------
   async function init() {
     initTheme();
@@ -2580,6 +3048,7 @@
     initPriceChartToggle();
     initStockPriceExplorerEvents();
     initWaccIndicatorEvents();
+    initProjectionEvents();
 
     try {
       const resp = await fetch('./data/pm_final_plan.json', { cache: 'no-store' });
@@ -2596,6 +3065,9 @@
       renderExplorerSelector();
       renderWaccIndicatorsOverview();
       renderIndicatorsTable();
+      renderProjectionsOverview();
+      renderProjectionStockPills();
+      renderProjectionCards();
       renderWatchlistAndExcluded();
       renderRiskRulesAndRoadmap();
       renderMacroAndReferences();

@@ -1262,6 +1262,141 @@
         "analyst_notes": [
           "ADVANC มี ROIC (20.62%) และ Economic Spread (+15.90%) สูงที่สุดใน 10 หุ้น พร้อม FCF Yield สูงถึง 7.68% (FCF 75.57 พันล้านบาท); ทั้งนี้ค่า ROE (83.05%) และ D/E (6.90x) ทางบัญชีสูงผิดปกติหลังจ่ายปันผลพิเศษ ก.พ. 2569 ซึ่งลดส่วนของผู้ถือหุ้นลง ควรประเมินควบคู่กับ Net Debt/EBITDA ที่อยู่ในระดับปลอดภัยเพียง 2.35x"
         ]
+      },
+      "financial_projection": {
+        "symbol": "ADVANC",
+        "name_th": "บมจ. แอดวานซ์ อินโฟร์ เซอร์วิส",
+        "name_en": "Advanced Info Service Public Company Limited",
+        "sector_set": "Information & Communication Technology",
+        "portfolio_group": "core_portfolio",
+        "portfolio_weight_pct": 18,
+        "is_bank": false,
+        "revenue_metric_label_th": "รายได้รวม (Total Revenue)",
+        "shares_outstanding_million": 2974.21,
+        "reference_prices": {
+          "latest_price_2026_12_04_thb": 331.0,
+          "planned_avg_entry_3tranche_thb": 321.52,
+          "stop_loss_thb": 302.0,
+          "consensus_target_low_thb": 326.0,
+          "consensus_target_mean_thb": 409.09,
+          "consensus_target_high_thb": 470.0
+        },
+        "baseline_ttm_q3_2026_actual": {
+          "as_of": "2026-09-30 (TTM Q4/2025–Q3/2026)",
+          "revenue_or_operating_income_thb_m": 232302.5,
+          "net_income_thb_m": 54997.4,
+          "eps_thb": 18.49,
+          "net_margin_pct": 23.67,
+          "roe_pct": 83.05,
+          "stockholders_equity_q3_2026_thb_m": 39033.7,
+          "note": "ฐาน TTM งบจริง 4 ไตรมาสล่าสุด (Q4/2568–Q3/2569 ณ 30 ก.ย. 2569); หมายเหตุ: ค่า ROE ปี 2570E สูงระดับ 124%–143% (จาก TTM 83.05%) เนื่องจากฐานส่วนของผู้ถือหุ้นลดลงเหลือ 39,034 ลบ. หลังจ่ายปันผลพิเศษ ก.พ. 2569 เต็มปี"
+        },
+        "baseline_fy2026e_consensus": {
+          "period": "FY2026E (ปี 2569 — Yahoo Finance Consensus 0y)",
+          "revenue_or_operating_income_thb_m": 234322.0,
+          "net_income_thb_m": 53327.6,
+          "eps_thb": 17.93,
+          "net_margin_pct": 22.76,
+          "roe_pct": 134.78,
+          "regular_dps_thb": 16.5
+        },
+        "scenarios": {
+          "bull": {
+            "label_th": "สถานการณ์ดี (Bull Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 โต +7.8% YoY (สู่ 252,537 ลบ.) จาก ARPU 5G/FBB (3BB) ปรับขึ้นต่อเนื่องและรายได้ Enterprise/Cloud/AI โตทะลุ 10%",
+              "margin_driver": "Net Margin ขยายตัวสู่ 24.2% จาก Economies of Scale และคุมต้นทุนโครงข่าย พร้อมผลขาดทุน Virtual Bank (CLICX) น้อยกว่าคาด",
+              "multiple_driver": "ตลาด Re-rate ขึ้นสู่ Forward P/E 22.0x (ใกล้เคียง Consensus High 470 บาท) รับสถานะ Digital Infrastructure ชั้นนำและกระแสเงินสด FCF แกร่ง"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 252537.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 7.77,
+              "net_income_thb_m": 61158.7,
+              "eps_thb": 20.56,
+              "eps_growth_yoy_vs_fy26e_pct": 14.68,
+              "net_margin_pct": 24.22,
+              "roe_pct": 143.17,
+              "projected_bvps_thb": 15.24,
+              "regular_dps_thb": 18.8
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 452.39,
+              "target_pe_fy27e_x": 22.0,
+              "target_pbv_fy27e_x": 29.68,
+              "price_upside_from_spot_pct": 36.67,
+              "regular_div_yield_on_spot_pct": 5.68,
+              "expected_roi_from_spot_pct": 42.35,
+              "price_upside_from_3tranche_cost_pct": 40.7,
+              "regular_div_yield_on_3tranche_cost_pct": 5.85,
+              "expected_roi_from_3tranche_cost_pct": 46.55
+            }
+          },
+          "base": {
+            "label_th": "สถานการณ์ปานกลาง (Base Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 โต +3.3% YoY (สู่ 242,081 ลบ. ตาม Consensus) นำโดยเน็ตบ้าน 3BB และลูกค้าองค์กรโต 5–8% ขณะที่มือถือทรงตัวดี",
+              "margin_driver": "Net Margin ทรงตัวแกร่ง ~23.6% รับรู้ต้นทุนช่วงเริ่มต้นของ Virtual Bank ตามแผน แต่ชดเชยด้วยการลดค่าใช้จ่าย SG&A และดอกเบี้ยจ่าย",
+              "multiple_driver": "ให้มูลค่าที่ Forward P/E 21.3x (ตรงกับราคาเป้าหมายเฉลี่ย Consensus 409.09 บาท) พร้อมปันผลปกติสม่ำเสมอ ~17.38 บาท/หุ้น (ไม่รวมปันผลพิเศษ)"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 242081.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 3.31,
+              "net_income_thb_m": 57030.5,
+              "eps_thb": 19.18,
+              "eps_growth_yoy_vs_fy26e_pct": 6.94,
+              "net_margin_pct": 23.56,
+              "roe_pct": 133.35,
+              "projected_bvps_thb": 15.28,
+              "regular_dps_thb": 17.38
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 409.09,
+              "target_pe_fy27e_x": 21.33,
+              "target_pbv_fy27e_x": 26.77,
+              "price_upside_from_spot_pct": 23.59,
+              "regular_div_yield_on_spot_pct": 5.25,
+              "expected_roi_from_spot_pct": 28.84,
+              "price_upside_from_3tranche_cost_pct": 27.24,
+              "regular_div_yield_on_3tranche_cost_pct": 5.41,
+              "expected_roi_from_3tranche_cost_pct": 32.64
+            }
+          },
+          "bear": {
+            "label_th": "สถานการณ์แย่ (Bear Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 หดตัวเล็กน้อย -1.0% YoY (231,933 ลบ.) จากกำลังซื้อผู้บริโภคอ่อนแอและโปรโมชันแข่งขันราคาแพ็กเกจ",
+              "margin_driver": "Net Margin ลดลงสู่ 23.1% จากผลขาดทุนช่วงเปิดตัว Virtual Bank สูงกว่าคาดและค่าตัดจำหน่ายคลื่นความถี่/งบลงทุนโครงข่าย",
+              "multiple_driver": "ตลาด De-rate ลงสู่ Forward P/E 16.5x (ใกล้เคียงโซน 52W Low 304 บาท / Stop Loss 302 บาท) หากนักลงทุนผิดหวังที่ไม่มีปันผลพิเศษซ้ำ"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 231933.0,
+              "revenue_growth_yoy_vs_fy26e_pct": -1.02,
+              "net_income_thb_m": 53684.5,
+              "eps_thb": 18.05,
+              "eps_growth_yoy_vs_fy26e_pct": 0.67,
+              "net_margin_pct": 23.15,
+              "roe_pct": 123.57,
+              "projected_bvps_thb": 15.73,
+              "regular_dps_thb": 15.8
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 297.82,
+              "target_pe_fy27e_x": 16.5,
+              "target_pbv_fy27e_x": 18.93,
+              "price_upside_from_spot_pct": -10.02,
+              "regular_div_yield_on_spot_pct": 4.77,
+              "expected_roi_from_spot_pct": -5.25,
+              "price_upside_from_3tranche_cost_pct": -7.37,
+              "regular_div_yield_on_3tranche_cost_pct": 4.91,
+              "expected_roi_from_3tranche_cost_pct": -2.46
+            }
+          }
+        },
+        "probability_weighted_summary_25_50_25": {
+          "expected_fair_value_thb": 392.1,
+          "expected_roi_from_spot_pct": 23.7,
+          "expected_roi_from_3tranche_cost_pct": 27.34
+        }
       }
     },
     {
@@ -1975,6 +2110,141 @@
           "BDMS สร้าง ROIC 13.49% เหนือ WACC 4.86% (Spread +8.62%) บนงบดุลปลอดภาระที่สุดในกลุ่ม (D/E 0.21x, Net Debt/EBITDA เพียง 0.55x) โดย Kd ก่อนภาษี 1.41% ต่ำมากจากสัดส่วนหนี้สินที่มีดอกเบี้ยต่ำและหนี้เช่า",
           "สำหรับ BDMS หากใช้ปันผลจ่ายจริง 12 เดือน (SET 1.00 บาท/หุ้น แทนฐานอนุรักษนิยม YF 0.75 บาท) Expected 1Y ROI จากต้นทุนเฉลี่ย 3 ไม้จะเพิ่มจาก +26.55% เป็น +27.79%"
         ]
+      },
+      "financial_projection": {
+        "symbol": "BDMS",
+        "name_th": "บมจ. กรุงเทพดุสิตเวชการ",
+        "name_en": "Bangkok Dusit Medical Services Public Company Limited",
+        "sector_set": "Health Care Services",
+        "portfolio_group": "core_portfolio",
+        "portfolio_weight_pct": 16,
+        "is_bank": false,
+        "revenue_metric_label_th": "รายได้รวม (Total Revenue)",
+        "shares_outstanding_million": 15892.002,
+        "reference_prices": {
+          "latest_price_2026_12_04_thb": 20.75,
+          "planned_avg_entry_3tranche_thb": 20.19,
+          "stop_loss_thb": 19.2,
+          "consensus_target_low_thb": 20.5,
+          "consensus_target_mean_thb": 24.8,
+          "consensus_target_high_thb": 29.8
+        },
+        "baseline_ttm_q3_2026_actual": {
+          "as_of": "2026-09-30 (TTM Q4/2025–Q3/2026)",
+          "revenue_or_operating_income_thb_m": 115659.8,
+          "net_income_thb_m": 15535.6,
+          "eps_thb": 0.98,
+          "net_margin_pct": 13.43,
+          "roe_pct": 15.25,
+          "stockholders_equity_q3_2026_thb_m": 102246.6,
+          "note": "ฐาน TTM งบจริง 4 ไตรมาสล่าสุด (Q4/2568–Q3/2569 ณ 30 ก.ย. 2569) จาก Yahoo Finance quoteSummary & fundamentals-timeseries"
+        },
+        "baseline_fy2026e_consensus": {
+          "period": "FY2026E (ปี 2569 — Yahoo Finance Consensus 0y)",
+          "revenue_or_operating_income_thb_m": 114926.0,
+          "net_income_thb_m": 16225.7,
+          "eps_thb": 1.02,
+          "net_margin_pct": 14.12,
+          "roe_pct": 15.79,
+          "regular_dps_thb": 0.75
+        },
+        "scenarios": {
+          "bull": {
+            "label_th": "สถานการณ์ดี (Bull Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 โต +9.4% YoY (สู่ 125,738 ลบ.) จากผู้ป่วยต่างชาติ (Medical Tourism/ตะวันออกกลาง/CLMV) และ Wellness ฟื้นแรง",
+              "margin_driver": "Net Margin ขยายตัวสู่ 14.3% จากสัดส่วนเคสโรคซับซ้อน (High-Intensity) สูงขึ้นและ Utilization Rate ของเครือข่ายโรงพยาบาลดีขึ้น",
+              "multiple_driver": "Re-rate สู่ Forward P/E 25.0x (ต่ำกว่า Consensus High 29.80 บาท) ในฐานะ Safe-Haven อันดับ 1 ที่งบดุลปลอดภาระ (D/E 0.21x)"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 125738.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 9.41,
+              "net_income_thb_m": 17958.0,
+              "eps_thb": 1.13,
+              "eps_growth_yoy_vs_fy26e_pct": 10.68,
+              "net_margin_pct": 14.28,
+              "roe_pct": 17.08,
+              "projected_bvps_thb": 6.73,
+              "regular_dps_thb": 0.9
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 28.25,
+              "target_pe_fy27e_x": 25.0,
+              "target_pbv_fy27e_x": 4.2,
+              "price_upside_from_spot_pct": 36.14,
+              "regular_div_yield_on_spot_pct": 4.34,
+              "expected_roi_from_spot_pct": 40.48,
+              "price_upside_from_3tranche_cost_pct": 39.92,
+              "regular_div_yield_on_3tranche_cost_pct": 4.46,
+              "expected_roi_from_3tranche_cost_pct": 44.38
+            }
+          },
+          "base": {
+            "label_th": "สถานการณ์ปานกลาง (Base Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 โต +5.4% YoY (สู่ 121,087 ลบ. ตาม Consensus) ขยายตัวมั่นคงทั้งผู้ป่วยไทยและต่างชาติกลุ่มรายได้สูง",
+              "margin_driver": "Net Margin ปรับขึ้นเล็กน้อยสู่ 14.2% จากการบริหารต้นทุนและการเพิ่มสัดส่วนผู้ป่วยต่างชาติมาร์จิ้นสูง แม้มีเกณฑ์ประกัน Co-payment",
+              "multiple_driver": "ให้มูลค่าที่ Forward P/E 22.9x (ตรงกับ Consensus Mean 24.80 บาท) สะท้อนคุณภาพกำไรและ Beta ต่ำ 0.51"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 121087.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 5.36,
+              "net_income_thb_m": 17226.9,
+              "eps_thb": 1.08,
+              "eps_growth_yoy_vs_fy26e_pct": 6.17,
+              "net_margin_pct": 14.23,
+              "roe_pct": 16.32,
+              "projected_bvps_thb": 6.79,
+              "regular_dps_thb": 0.8
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 24.8,
+              "target_pe_fy27e_x": 22.88,
+              "target_pbv_fy27e_x": 3.65,
+              "price_upside_from_spot_pct": 19.52,
+              "regular_div_yield_on_spot_pct": 3.86,
+              "expected_roi_from_spot_pct": 23.37,
+              "price_upside_from_3tranche_cost_pct": 22.83,
+              "regular_div_yield_on_3tranche_cost_pct": 3.96,
+              "expected_roi_from_3tranche_cost_pct": 26.8
+            }
+          },
+          "bear": {
+            "label_th": "สถานการณ์แย่ (Bear Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 โตชะลอเหลือ +3.5% YoY (118,973 ลบ.) จากความขัดแย้งภูมิรัฐศาสตร์กระทบผู้ป่วย Fly-in และเกณฑ์ Co-payment ชะลอเคสประกันในประเทศ",
+              "margin_driver": "Net Margin ทรงตัว/อ่อนลงที่ 14.0% จากต้นทุนบุคลากรแพทย์และค่าเสื่อมราคาการขยายศูนย์การแพทย์ใหม่",
+              "multiple_driver": "De-rate ลงสู่ Forward P/E 17.5x (โซนระหว่าง 52W Low 17.40 และ SL 19.20 บาท) เมื่อการเติบโตต่ำกว่าความคาดหวังของหุ้น Defensive พรีเมียม"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 118973.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 3.52,
+              "net_income_thb_m": 16686.6,
+              "eps_thb": 1.05,
+              "eps_growth_yoy_vs_fy26e_pct": 2.84,
+              "net_margin_pct": 14.03,
+              "roe_pct": 15.73,
+              "projected_bvps_thb": 6.85,
+              "regular_dps_thb": 0.7
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 18.38,
+              "target_pe_fy27e_x": 17.5,
+              "target_pbv_fy27e_x": 2.68,
+              "price_upside_from_spot_pct": -11.42,
+              "regular_div_yield_on_spot_pct": 3.37,
+              "expected_roi_from_spot_pct": -8.05,
+              "price_upside_from_3tranche_cost_pct": -8.96,
+              "regular_div_yield_on_3tranche_cost_pct": 3.47,
+              "expected_roi_from_3tranche_cost_pct": -5.5
+            }
+          }
+        },
+        "probability_weighted_summary_25_50_25": {
+          "expected_fair_value_thb": 24.06,
+          "expected_roi_from_spot_pct": 19.79,
+          "expected_roi_from_3tranche_cost_pct": 23.12
+        }
       }
     },
     {
@@ -2687,6 +2957,141 @@
         "analyst_notes": [
           "CPN สร้าง ROIC 9.86% เหนือ WACC 5.44% (Spread +4.42%) พร้อม Gross Margin (61.93%), Operating Margin (48.14%) และ FCF Yield (7.15%) แข็งแกร่งที่สุดในกลุ่มอสังหาฯ/ค้าปลีก"
         ]
+      },
+      "financial_projection": {
+        "symbol": "CPN",
+        "name_th": "บมจ. เซ็นทรัลพัฒนา",
+        "name_en": "Central Pattana Public Company Limited",
+        "sector_set": "Property Development",
+        "portfolio_group": "core_portfolio",
+        "portfolio_weight_pct": 16,
+        "is_bank": false,
+        "revenue_metric_label_th": "รายได้รวม (Total Revenue)",
+        "shares_outstanding_million": 4488.0,
+        "reference_prices": {
+          "latest_price_2026_12_04_thb": 64.25,
+          "planned_avg_entry_3tranche_thb": 62.83,
+          "stop_loss_thb": 59.75,
+          "consensus_target_low_thb": 71.65,
+          "consensus_target_mean_thb": 77.55,
+          "consensus_target_high_thb": 83.0
+        },
+        "baseline_ttm_q3_2026_actual": {
+          "as_of": "2026-09-30 (TTM Q4/2025–Q3/2026)",
+          "revenue_or_operating_income_thb_m": 57031.5,
+          "net_income_thb_m": 19537.7,
+          "eps_thb": 4.35,
+          "net_margin_pct": 34.26,
+          "roe_pct": 16.63,
+          "stockholders_equity_q3_2026_thb_m": 113979.9,
+          "note": "ฐาน TTM งบจริง 4 ไตรมาสล่าสุด (Q4/2568–Q3/2569 ณ 30 ก.ย. 2569) จาก Yahoo Finance quoteSummary & fundamentals-timeseries"
+        },
+        "baseline_fy2026e_consensus": {
+          "period": "FY2026E (ปี 2569 — Yahoo Finance Consensus 0y)",
+          "revenue_or_operating_income_thb_m": 54616.0,
+          "net_income_thb_m": 19437.5,
+          "eps_thb": 4.33,
+          "net_margin_pct": 35.59,
+          "roe_pct": 16.89,
+          "regular_dps_thb": 2.4
+        },
+        "scenarios": {
+          "bull": {
+            "label_th": "สถานการณ์ดี (Bull Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 พุ่ง +19.6% YoY (สู่ 65,334 ลบ.) จากการเปิดโครงการ Mixed-use ใหม่เต็มรูปแบบ ค่าเช่าศูนย์การค้า/โรงแรมโตเด่น และยอดโอนคอนโดฟื้นตัว",
+              "margin_driver": "Net Margin ระดับสูง 34.6% และ ROE แตะ ~17.6% จาก Positive Rental Reversion และสัดส่วนรายได้ค่าเช่ามาร์จิ้นสูง",
+              "multiple_driver": "Re-rate สู่ Forward P/E 16.5x (สอดคล้อง Consensus High 83.00 บาท) จากกระแสเงินสดแข็งแกร่งและสินทรัพย์ Mixed-use คุณภาพสูง"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 65334.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 19.62,
+              "net_income_thb_m": 22619.5,
+              "eps_thb": 5.04,
+              "eps_growth_yoy_vs_fy26e_pct": 16.37,
+              "net_margin_pct": 34.62,
+              "roe_pct": 18.65,
+              "projected_bvps_thb": 28.17,
+              "regular_dps_thb": 2.75
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 83.16,
+              "target_pe_fy27e_x": 16.5,
+              "target_pbv_fy27e_x": 2.95,
+              "price_upside_from_spot_pct": 29.43,
+              "regular_div_yield_on_spot_pct": 4.28,
+              "expected_roi_from_spot_pct": 33.71,
+              "price_upside_from_3tranche_cost_pct": 32.36,
+              "regular_div_yield_on_3tranche_cost_pct": 4.38,
+              "expected_roi_from_3tranche_cost_pct": 36.73
+            }
+          },
+          "base": {
+            "label_th": "สถานการณ์ปานกลาง (Base Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 โต +8.6% YoY (สู่ 59,308 ลบ. ตาม Consensus) ขับเคลื่อนโดย Traffic ไฮซีซัน อัตราเช่าพื้นที่ >90% และโครงการปรับปรุงสินทรัพย์",
+              "margin_driver": "Net Margin แข็งแกร่ง 35.7% (รวมส่วนแบ่งกำไรบริษัทร่วม) และ ROE ~16.7% คุมค่าใช้จ่ายพลังงานและการเปิดโครงการได้ดี",
+              "multiple_driver": "ให้มูลค่าที่ Forward P/E 16.5x (ตรงกับ Consensus Mean 77.55 บาท) พร้อมรับปันผลประจำปีก้อนเดียวช่วงต้น มี.ค."
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 59308.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 8.59,
+              "net_income_thb_m": 21160.9,
+              "eps_thb": 4.71,
+              "eps_growth_yoy_vs_fy26e_pct": 8.87,
+              "net_margin_pct": 35.68,
+              "roe_pct": 17.49,
+              "projected_bvps_thb": 28.04,
+              "regular_dps_thb": 2.55
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 77.55,
+              "target_pe_fy27e_x": 16.45,
+              "target_pbv_fy27e_x": 2.77,
+              "price_upside_from_spot_pct": 20.7,
+              "regular_div_yield_on_spot_pct": 3.97,
+              "expected_roi_from_spot_pct": 24.67,
+              "price_upside_from_3tranche_cost_pct": 23.43,
+              "regular_div_yield_on_3tranche_cost_pct": 4.06,
+              "expected_roi_from_3tranche_cost_pct": 27.49
+            }
+          },
+          "bear": {
+            "label_th": "สถานการณ์แย่ (Bear Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 โตจำกัด +1.8% YoY (55,597 ลบ.) จากธุรกิจอสังหาฯ เพื่อขายชะลอหนักตาม Rejection Rate และกำลังซื้อแบบ K-Shaped",
+              "margin_driver": "Net Margin ทรงตัว/ถูกกดดันจากค่าเสื่อมราคาโครงการใหม่และต้องให้ส่วนลดค่าเช่าบางกลุ่มร้านค้า (EPS เหลือ 4.54 บาท)",
+              "multiple_driver": "De-rate ลงสู่ Forward P/E 12.5x (ต่ำกว่าค่าเฉลี่ยตลาด อยู่ระหว่าง 52W Low 52.25 และ SL 59.75 บาท)"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 55597.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 1.8,
+              "net_income_thb_m": 20375.5,
+              "eps_thb": 4.54,
+              "eps_growth_yoy_vs_fy26e_pct": 4.83,
+              "net_margin_pct": 36.65,
+              "roe_pct": 16.82,
+              "projected_bvps_thb": 28.12,
+              "regular_dps_thb": 2.3
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 56.75,
+              "target_pe_fy27e_x": 12.5,
+              "target_pbv_fy27e_x": 2.02,
+              "price_upside_from_spot_pct": -11.67,
+              "regular_div_yield_on_spot_pct": 3.58,
+              "expected_roi_from_spot_pct": -8.09,
+              "price_upside_from_3tranche_cost_pct": -9.68,
+              "regular_div_yield_on_3tranche_cost_pct": 3.66,
+              "expected_roi_from_3tranche_cost_pct": -6.02
+            }
+          }
+        },
+        "probability_weighted_summary_25_50_25": {
+          "expected_fair_value_thb": 73.75,
+          "expected_roi_from_spot_pct": 18.74,
+          "expected_roi_from_3tranche_cost_pct": 21.42
+        }
       }
     },
     {
@@ -3399,6 +3804,141 @@
         "analyst_notes": [
           "BBL มี ROE 6.48% ต่ำกว่า KTB/SCB จากฐานเงินกองทุน CET1 สูงมาก (~17.2%) และนโยบายตั้งสำรองอนุรักษนิยม แต่ด้วย Beta ต่ำสุด (0.42) ทำให้ Ke อยู่ที่ 4.55% จึงยังคงสร้าง Economic Spread บวก +1.94% บน P/BV เพียง 0.59x"
         ]
+      },
+      "financial_projection": {
+        "symbol": "BBL",
+        "name_th": "บมจ. ธนาคารกรุงเทพ",
+        "name_en": "Bangkok Bank Public Company Limited",
+        "sector_set": "Banking",
+        "portfolio_group": "core_portfolio",
+        "portfolio_weight_pct": 13,
+        "is_bank": true,
+        "revenue_metric_label_th": "รายได้จากการดำเนินงาน (NII + Non-NII)",
+        "shares_outstanding_million": 1908.843,
+        "reference_prices": {
+          "latest_price_2026_12_04_thb": 180.5,
+          "planned_avg_entry_3tranche_thb": 177.16,
+          "stop_loss_thb": 167.5,
+          "consensus_target_low_thb": 123.0,
+          "consensus_target_mean_thb": 201.29,
+          "consensus_target_high_thb": 240.0
+        },
+        "baseline_ttm_q3_2026_actual": {
+          "as_of": "2026-09-30 (TTM Q4/2025–Q3/2026)",
+          "revenue_or_operating_income_thb_m": 175150.0,
+          "net_income_thb_m": 37740.0,
+          "eps_thb": 19.77,
+          "net_margin_pct": 21.55,
+          "roe_pct": 6.48,
+          "stockholders_equity_q3_2026_thb_m": 588664.0,
+          "note": "รายได้รวมของธนาคารแสดงเป็นรายได้จากการดำเนินงาน (NII 124,829 ล้านบาท + Non-NII 50,321 ล้านบาท = 175,150 ล้านบาท ก่อนหักผลขาดทุนด้านเครดิต 32,922 ล้านบาท) เพื่อให้เทียบกับประมาณการนักวิเคราะห์ FY2026E–FY2027E บนฐานเดียวกัน"
+        },
+        "baseline_fy2026e_consensus": {
+          "period": "FY2026E (ปี 2569 — Yahoo Finance Consensus 0y)",
+          "revenue_or_operating_income_thb_m": 162733.0,
+          "net_income_thb_m": 39656.2,
+          "eps_thb": 20.77,
+          "net_margin_pct": 24.37,
+          "roe_pct": 6.71,
+          "regular_dps_thb": 10.0
+        },
+        "scenarios": {
+          "bull": {
+            "label_th": "สถานการณ์ดี (Bull Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ดำเนินงาน (NII+Non-NII) ปี 2570 โต +6.3% YoY (สู่ 173,000 ลบ.) จากสินเชื่อธุรกิจขนาดใหญ่/FDI และ Permata Bank ขยายตัว พร้อม กนง. คงดอกเบี้ยที่ 1.00%",
+              "margin_driver": "NIM ประคองตัวเหนือ 2.5%–2.6% และ Credit Cost ลดลงจากฐานสำรองสูง หนุน Net Margin 26.9% และ ROE ฟื้นแตะ ~7.4%",
+              "multiple_driver": "Re-rate ขึ้นสู่ P/E 9.5x / P/BV ~0.70x (ต่ำกว่า Consensus High 240 บาท) จากโอกาสเพิ่ม Payout Ratio บน CET1 ~17.2%"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 173000.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 6.31,
+              "net_income_thb_m": 46461.2,
+              "eps_thb": 24.34,
+              "eps_growth_yoy_vs_fy26e_pct": 17.16,
+              "net_margin_pct": 26.86,
+              "roe_pct": 7.66,
+              "projected_bvps_thb": 324.42,
+              "regular_dps_thb": 11.0
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 231.23,
+              "target_pe_fy27e_x": 9.5,
+              "target_pbv_fy27e_x": 0.71,
+              "price_upside_from_spot_pct": 28.11,
+              "regular_div_yield_on_spot_pct": 6.09,
+              "expected_roi_from_spot_pct": 34.2,
+              "price_upside_from_3tranche_cost_pct": 30.52,
+              "regular_div_yield_on_3tranche_cost_pct": 6.21,
+              "expected_roi_from_3tranche_cost_pct": 36.73
+            }
+          },
+          "base": {
+            "label_th": "สถานการณ์ปานกลาง (Base Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ดำเนินงาน (NII+Non-NII) ปี 2570 โต +2.9% YoY (สู่ 167,394 ลบ. ตาม Consensus) สินเชื่อองค์กร/FDI โตปานกลางชดเชยดอกเบี้ยต่ำ",
+              "margin_driver": "NIM อยู่ในกรอบคาดการณ์ผู้บริหาร 2.4%–2.5%, Credit Cost ลดลงเล็กน้อย หนุนกำไรสุทธิฟื้น +7.3% YoY (EPS 22.29 บาท, ROE ~6.8%)",
+              "multiple_driver": "ให้มูลค่าที่ P/E 9.0x / P/BV ~0.61x (ตรงกับ Consensus Mean 201.29 บาท) รักษาจุดเด่น Deep Value และปันผล ~10.50 บาท/หุ้น"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 167394.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 2.86,
+              "net_income_thb_m": 42542.4,
+              "eps_thb": 22.29,
+              "eps_growth_yoy_vs_fy26e_pct": 7.28,
+              "net_margin_pct": 25.41,
+              "roe_pct": 7.03,
+              "projected_bvps_thb": 322.87,
+              "regular_dps_thb": 10.5
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 201.29,
+              "target_pe_fy27e_x": 9.03,
+              "target_pbv_fy27e_x": 0.62,
+              "price_upside_from_spot_pct": 11.52,
+              "regular_div_yield_on_spot_pct": 5.82,
+              "expected_roi_from_spot_pct": 17.34,
+              "price_upside_from_3tranche_cost_pct": 13.62,
+              "regular_div_yield_on_3tranche_cost_pct": 5.93,
+              "expected_roi_from_3tranche_cost_pct": 19.55
+            }
+          },
+          "bear": {
+            "label_th": "สถานการณ์แย่ (Bear Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ดำเนินงาน (NII+Non-NII) ปี 2570 ทรงตัว/โตเพียง +1.3% YoY (164,788 ลบ.) หาก กนง. ลดดอกเบี้ยต่ำกว่า 1.00% กดรายได้ดอกเบี้ยลอยตัว",
+              "margin_driver": "NIM ถูกบีบลงสู่ 2.2%–2.3% ร่วมกับตั้งสำรองเพิ่มจากลูกหนี้รายใหญ่/เศรษฐกิจภูมิภาค (อินโดนีเซีย/จีน) กด EPS เหลือ 20.96 บาท (ROE ~6.5%)",
+              "multiple_driver": "De-rate ลงสู่ P/E 7.5x / P/BV ~0.48x (โซน 52W Low 155.50 บาท) สะท้อนภาวะ Risk-Off กลุ่มธนาคาร"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 164788.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 1.26,
+              "net_income_thb_m": 40009.3,
+              "eps_thb": 20.96,
+              "eps_growth_yoy_vs_fy26e_pct": 0.89,
+              "net_margin_pct": 24.28,
+              "roe_pct": 6.61,
+              "projected_bvps_thb": 323.04,
+              "regular_dps_thb": 9.0
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 157.2,
+              "target_pe_fy27e_x": 7.5,
+              "target_pbv_fy27e_x": 0.49,
+              "price_upside_from_spot_pct": -12.91,
+              "regular_div_yield_on_spot_pct": 4.99,
+              "expected_roi_from_spot_pct": -7.92,
+              "price_upside_from_3tranche_cost_pct": -11.27,
+              "regular_div_yield_on_3tranche_cost_pct": 5.08,
+              "expected_roi_from_3tranche_cost_pct": -6.19
+            }
+          }
+        },
+        "probability_weighted_summary_25_50_25": {
+          "expected_fair_value_thb": 197.75,
+          "expected_roi_from_spot_pct": 15.24,
+          "expected_roi_from_3tranche_cost_pct": 17.41
+        }
       }
     },
     {
@@ -4112,6 +4652,141 @@
           "KTB มี ROE สูงสุดใน 3 ธนาคาร (10.84%) และสร้าง Economic Spread สูงสุดในกลุ่มแบงก์ (+4.78% เหนือ Ke 6.06%) สะท้อนคุณภาพสินทรัพย์และประสิทธิภาพการทำกำไรสูงสุดในกลุ่ม",
           "สำหรับ KTB ค่า Expected 1Y ROI จากแผน 3 ไม้ฐานอนุรักษนิยม (อิงปันผล YF 2.12 บาท) อยู่ที่ +18.69% ซึ่งต่ำกว่า Expected ROI ที่ TP2 (+19.05%) เล็กน้อยเพราะ TP2 (47.75) ใกล้เคียง Consensus (47.72) แต่งวด XD เม.ย. 2569 จ่ายจริงถึง 2.24 บาท; หากใช้ปันผลจ่ายจริง 12 เดือน (SET 2.72 บาท) Expected 1Y ROI จะอยู่ที่ +20.12%"
         ]
+      },
+      "financial_projection": {
+        "symbol": "KTB",
+        "name_th": "บมจ. ธนาคารกรุงไทย",
+        "name_en": "Krung Thai Bank Public Company Limited",
+        "sector_set": "Banking",
+        "portfolio_group": "core_portfolio",
+        "portfolio_weight_pct": 12,
+        "is_bank": true,
+        "revenue_metric_label_th": "รายได้จากการดำเนินงาน (NII + Non-NII)",
+        "shares_outstanding_million": 13976.061,
+        "reference_prices": {
+          "latest_price_2026_12_04_thb": 43.7,
+          "planned_avg_entry_3tranche_thb": 41.99,
+          "stop_loss_thb": 39.75,
+          "consensus_target_low_thb": 34.5,
+          "consensus_target_mean_thb": 47.72,
+          "consensus_target_high_thb": 55.0
+        },
+        "baseline_ttm_q3_2026_actual": {
+          "as_of": "2026-09-30 (TTM Q4/2025–Q3/2026)",
+          "revenue_or_operating_income_thb_m": 152199.3,
+          "net_income_thb_m": 47917.0,
+          "eps_thb": 3.43,
+          "net_margin_pct": 31.48,
+          "roe_pct": 10.84,
+          "stockholders_equity_q3_2026_thb_m": 458707.2,
+          "note": "รายได้รวมของธนาคารแสดงเป็นรายได้จากการดำเนินงาน (NII + Non-NII ก่อนหักผลขาดทุนด้านเครดิต 27,916 ล้านบาท = 152,199.3 ล้านบาท; ปี 2568 อยู่ที่ 156,430.1 ล้านบาท) เพื่อให้เทียบตรงกับประมาณการนักวิเคราะห์ FY2026E–FY2027E"
+        },
+        "baseline_fy2026e_consensus": {
+          "period": "FY2026E (ปี 2569 — Yahoo Finance Consensus 0y)",
+          "revenue_or_operating_income_thb_m": 150605.0,
+          "net_income_thb_m": 48203.4,
+          "eps_thb": 3.45,
+          "net_margin_pct": 32.01,
+          "roe_pct": 10.47,
+          "regular_dps_thb": 2.4
+        },
+        "scenarios": {
+          "bull": {
+            "label_th": "สถานการณ์ดี (Bull Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ดำเนินงาน (NII+Non-NII) ปี 2570 พุ่ง +11.7% YoY (สู่ 168,216 ลบ.) จากการเร่งเบิกจ่ายสินเชื่อภาครัฐ/โครงสร้างพื้นฐานและรายได้ค่าธรรมเนียมดิจิทัล",
+              "margin_driver": "NIM ประคองระดับ 2.7%–2.8%, NPL ต่ำสุดในกลุ่มทำให้ Credit Cost ผ่อนคลาย ดัน ROE ขึ้นแตะ ~10.9% (EPS 3.84 บาท)",
+              "multiple_driver": "Re-rate สู่ P/E 14.0x / P/BV ~1.49x (ใกล้เคียง Consensus High 55.00 บาท) จากสถานะ Top Pick คุณภาพสินทรัพย์สูงสุดในกลุ่มธนาคาร"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 168216.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 11.69,
+              "net_income_thb_m": 53668.1,
+              "eps_thb": 3.84,
+              "eps_growth_yoy_vs_fy26e_pct": 11.34,
+              "net_margin_pct": 31.9,
+              "roe_pct": 11.44,
+              "projected_bvps_thb": 34.07,
+              "regular_dps_thb": 2.85
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 53.76,
+              "target_pe_fy27e_x": 14.0,
+              "target_pbv_fy27e_x": 1.58,
+              "price_upside_from_spot_pct": 23.02,
+              "regular_div_yield_on_spot_pct": 6.52,
+              "expected_roi_from_spot_pct": 29.54,
+              "price_upside_from_3tranche_cost_pct": 28.03,
+              "regular_div_yield_on_3tranche_cost_pct": 6.79,
+              "expected_roi_from_3tranche_cost_pct": 34.82
+            }
+          },
+          "base": {
+            "label_th": "สถานการณ์ปานกลาง (Base Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ดำเนินงาน (NII+Non-NII) ปี 2570 โต +2.7% YoY (สู่ 154,661 ลบ. ตาม Consensus) สินเชื่อภาครัฐ/รัฐวิสาหกิจประคองพอร์ตได้ดี",
+              "margin_driver": "NIM ชะลอลงตามกรอบ ~2.5%–2.7% แต่คุมค่าใช้จ่ายและสำรองได้ดี หนุน Net Margin 32.6% และ ROE ~10.4% (EPS 3.61 บาท)",
+              "multiple_driver": "ให้มูลค่าที่ P/E 13.2x / P/BV ~1.34x (ตรงกับ Consensus Mean 47.72 บาท) พร้อมปันผลปกติคาด ~2.60 บาท/หุ้น (อิงนโยบาย Payout ~72%)"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 154661.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 2.69,
+              "net_income_thb_m": 50397.7,
+              "eps_thb": 3.61,
+              "eps_growth_yoy_vs_fy26e_pct": 4.55,
+              "net_margin_pct": 32.59,
+              "roe_pct": 10.74,
+              "projected_bvps_thb": 34.09,
+              "regular_dps_thb": 2.6
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 47.72,
+              "target_pe_fy27e_x": 13.23,
+              "target_pbv_fy27e_x": 1.4,
+              "price_upside_from_spot_pct": 9.2,
+              "regular_div_yield_on_spot_pct": 5.95,
+              "expected_roi_from_spot_pct": 15.15,
+              "price_upside_from_3tranche_cost_pct": 13.65,
+              "regular_div_yield_on_3tranche_cost_pct": 6.19,
+              "expected_roi_from_3tranche_cost_pct": 19.84
+            }
+          },
+          "bear": {
+            "label_th": "สถานการณ์แย่ (Bear Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ดำเนินงาน (NII+Non-NII) ปี 2570 หดตัว -1.5% YoY (148,351 ลบ.) จาก กนง. ลดดอกเบี้ยต่อและมาตรการรัฐช่วยลูกหนี้ลดภาระดอกเบี้ย",
+              "margin_driver": "NIM อ่อนตัวต่ำกว่า 2.4% และ Credit Cost พอร์ตเอกชนขยับขึ้น กด EPS ลงสู่ 3.30 บาท (ROE ~9.6%)",
+              "multiple_driver": "De-rate ลงสู่ P/E 10.5x / P/BV ~0.98x (ตรงกับ Consensus Low 34.50 บาท) จากแรงขายทำกำไรหลังราคาขึ้นแรง +53.6% YTD"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 148351.0,
+              "revenue_growth_yoy_vs_fy26e_pct": -1.5,
+              "net_income_thb_m": 46121.0,
+              "eps_thb": 3.3,
+              "eps_growth_yoy_vs_fy26e_pct": -4.32,
+              "net_margin_pct": 31.09,
+              "roe_pct": 9.8,
+              "projected_bvps_thb": 34.23,
+              "regular_dps_thb": 2.15
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 34.65,
+              "target_pe_fy27e_x": 10.5,
+              "target_pbv_fy27e_x": 1.01,
+              "price_upside_from_spot_pct": -20.71,
+              "regular_div_yield_on_spot_pct": 4.92,
+              "expected_roi_from_spot_pct": -15.79,
+              "price_upside_from_3tranche_cost_pct": -17.48,
+              "regular_div_yield_on_3tranche_cost_pct": 5.12,
+              "expected_roi_from_3tranche_cost_pct": -12.36
+            }
+          }
+        },
+        "probability_weighted_summary_25_50_25": {
+          "expected_fair_value_thb": 45.96,
+          "expected_roi_from_spot_pct": 11.01,
+          "expected_roi_from_3tranche_cost_pct": 15.54
+        }
       }
     },
     {
@@ -4824,6 +5499,141 @@
         "analyst_notes": [
           "WHA มี ROIC 6.56% เหนือ WACC 5.80% (Spread +0.77%) และ Effective Tax Rate ต่ำ (8.00%) จากสิทธิประโยชน์ BOI; ค่า Net Debt/EBITDA (8.72x) และ EV/EBITDA (21.12x) ของ Yahoo Finance ใช้ EBITDA ที่ยังไม่รวมส่วนแบ่งกำไรจากบริษัทร่วม (หากรวมส่วนแบ่งกำไร TTM EBITDA 7.59 พันล้านบาท จะเหลือ Net Debt/EBITDA ~6.45x และ EV/EBITDA ~15.63x)"
         ]
+      },
+      "financial_projection": {
+        "symbol": "WHA",
+        "name_th": "บมจ. ดับบลิวเอชเอ คอร์ปอเรชั่น",
+        "name_en": "WHA Corporation Public Company Limited",
+        "sector_set": "Property Development",
+        "portfolio_group": "core_portfolio",
+        "portfolio_weight_pct": 10,
+        "is_bank": false,
+        "revenue_metric_label_th": "รายได้รวม (Total Revenue)",
+        "shares_outstanding_million": 14946.835,
+        "reference_prices": {
+          "latest_price_2026_12_04_thb": 4.4,
+          "planned_avg_entry_3tranche_thb": 4.18,
+          "stop_loss_thb": 3.84,
+          "consensus_target_low_thb": 4.4,
+          "consensus_target_mean_thb": 5.44,
+          "consensus_target_high_thb": 6.1
+        },
+        "baseline_ttm_q3_2026_actual": {
+          "as_of": "2026-09-30 (TTM Q4/2025–Q3/2026)",
+          "revenue_or_operating_income_thb_m": 14351.6,
+          "net_income_thb_m": 4368.4,
+          "eps_thb": 0.29,
+          "net_margin_pct": 30.44,
+          "roe_pct": 11.87,
+          "stockholders_equity_q3_2026_thb_m": 38382.3,
+          "note": "ฐาน TTM งบจริง 4 ไตรมาสล่าสุด (Q4/2568–Q3/2569 ณ 30 ก.ย. 2569) จาก Yahoo Finance quoteSummary & fundamentals-timeseries"
+        },
+        "baseline_fy2026e_consensus": {
+          "period": "FY2026E (ปี 2569 — Yahoo Finance Consensus 0y)",
+          "revenue_or_operating_income_thb_m": 15572.0,
+          "net_income_thb_m": 4962.3,
+          "eps_thb": 0.332,
+          "net_margin_pct": 31.87,
+          "roe_pct": 12.85,
+          "regular_dps_thb": 0.21
+        },
+        "scenarios": {
+          "bull": {
+            "label_th": "สถานการณ์ดี (Bull Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 พุ่ง +42.1% YoY (สู่ 22,135 ลบ.) จากการโอนที่ดิน Data Center/Hyperscalers ใน EEC เต็มพิกัด ขายสินทรัพย์เข้า REIT และ WHAUP โตตามโรงงานใหม่",
+              "margin_driver": "Net Margin 29.9% และ ROE ขยับขึ้น ~14.7% จากราคาขายที่ดินนิคมปรับขึ้นและสิทธิประโยชน์ภาษี BOI (Effective Tax ~8%)",
+              "multiple_driver": "ให้มูลค่าที่ Forward P/E 13.8x (ตรงกับ Consensus High 6.10 บาท) รับวัฏจักร BOI FDI ขาขึ้นเต็มตัว"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 22135.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 42.15,
+              "net_income_thb_m": 6621.4,
+              "eps_thb": 0.443,
+              "eps_growth_yoy_vs_fy26e_pct": 33.43,
+              "net_margin_pct": 29.91,
+              "roe_pct": 16.5,
+              "projected_bvps_thb": 2.77,
+              "regular_dps_thb": 0.27
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 6.11,
+              "target_pe_fy27e_x": 13.8,
+              "target_pbv_fy27e_x": 2.21,
+              "price_upside_from_spot_pct": 38.86,
+              "regular_div_yield_on_spot_pct": 6.14,
+              "expected_roi_from_spot_pct": 45.0,
+              "price_upside_from_3tranche_cost_pct": 46.17,
+              "regular_div_yield_on_3tranche_cost_pct": 6.46,
+              "expected_roi_from_3tranche_cost_pct": 52.63
+            }
+          },
+          "base": {
+            "label_th": "สถานการณ์ปานกลาง (Base Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 โต +15.8% YoY (สู่ 18,027 ลบ. ตาม Consensus) รับรู้ Backlog ~8 พันล้านบาทใน WHA ESIE 5 + รายได้ประจำ WHAUP/คลังสินค้า",
+              "margin_driver": "Net Margin แข็งแกร่ง 30.5% (รวมส่วนแบ่งกำไรโรงไฟฟ้า/REIT) และ ROE ~12.8% (EPS 0.368 บาท โต +10.9% จาก FY26E / +22.6% จาก TTM)",
+              "multiple_driver": "ให้มูลค่าที่ Forward P/E 14.8x (ตรงกับ Consensus Mean 5.44 บาท) สะท้อนการเติบโตเด่นสุดในพอร์ต"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 18027.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 15.77,
+              "net_income_thb_m": 5500.4,
+              "eps_thb": 0.368,
+              "eps_growth_yoy_vs_fy26e_pct": 10.84,
+              "net_margin_pct": 30.51,
+              "roe_pct": 13.8,
+              "projected_bvps_thb": 2.74,
+              "regular_dps_thb": 0.23
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 5.44,
+              "target_pe_fy27e_x": 14.78,
+              "target_pbv_fy27e_x": 1.99,
+              "price_upside_from_spot_pct": 23.64,
+              "regular_div_yield_on_spot_pct": 5.23,
+              "expected_roi_from_spot_pct": 28.86,
+              "price_upside_from_3tranche_cost_pct": 30.14,
+              "regular_div_yield_on_3tranche_cost_pct": 5.5,
+              "expected_roi_from_3tranche_cost_pct": 35.65
+            }
+          },
+          "bear": {
+            "label_th": "สถานการณ์แย่ (Bear Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 หดตัว -8.0% YoY (14,327 ลบ.) หากสหรัฐฯ บังคับใช้ภาษีนำเข้า (US Tariffs) และกฎคุมส่งออกชิป AI เข้มงวดจน Presales ชะลอหนัก",
+              "margin_driver": "ยอดโอนที่ดินมาร์จิ้นสูงเลื่อนรับรู้ กดกำไรสุทธิลงสู่ 3,886 ลบ. (EPS 0.26 บาท, ROE ~9.5%)",
+              "multiple_driver": "De-rate ลงสู่ Forward P/E 12.5x (ใกล้เคียง 52W Low 3.12 บาท) ตามความผันผวนของหุ้นวัฏจักร Beta 1.08"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 14327.0,
+              "revenue_growth_yoy_vs_fy26e_pct": -8.0,
+              "net_income_thb_m": 3886.2,
+              "eps_thb": 0.26,
+              "eps_growth_yoy_vs_fy26e_pct": -21.69,
+              "net_margin_pct": 27.13,
+              "roe_pct": 9.84,
+              "projected_bvps_thb": 2.69,
+              "regular_dps_thb": 0.17
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 3.25,
+              "target_pe_fy27e_x": 12.5,
+              "target_pbv_fy27e_x": 1.21,
+              "price_upside_from_spot_pct": -26.14,
+              "regular_div_yield_on_spot_pct": 3.86,
+              "expected_roi_from_spot_pct": -22.27,
+              "price_upside_from_3tranche_cost_pct": -22.25,
+              "regular_div_yield_on_3tranche_cost_pct": 4.07,
+              "expected_roi_from_3tranche_cost_pct": -18.18
+            }
+          }
+        },
+        "probability_weighted_summary_25_50_25": {
+          "expected_fair_value_thb": 5.06,
+          "expected_roi_from_spot_pct": 20.11,
+          "expected_roi_from_3tranche_cost_pct": 26.44
+        }
       }
     }
   ],
@@ -5538,6 +6348,141 @@
         "analyst_notes": [
           "CPALL มี WACC ต่ำที่สุดในกลุ่ม Non-bank (4.55%) จากสัดส่วนหนี้สิน 50% ที่ต้นทุนหลังภาษี 2.61% ทำให้ยังคงมี Economic Spread บวก (+1.30%) พร้อม FCF Yield แข็งแกร่ง 5.90% แม้ ROIC (5.85%) ถูกกดจากฐานสินทรัพย์/ค่าความนิยมของ CPAXT"
         ]
+      },
+      "financial_projection": {
+        "symbol": "CPALL",
+        "name_th": "บมจ. ซีพี ออลล์",
+        "name_en": "CP ALL Public Company Limited",
+        "sector_set": "Commerce",
+        "portfolio_group": "watchlist",
+        "portfolio_weight_pct": 0,
+        "is_bank": false,
+        "revenue_metric_label_th": "รายได้รวม (Total Revenue)",
+        "shares_outstanding_million": 8911.101,
+        "reference_prices": {
+          "latest_price_2026_12_04_thb": 51.0,
+          "planned_avg_entry_3tranche_thb": 48.07,
+          "stop_loss_thb": 44.75,
+          "consensus_target_low_thb": 58.0,
+          "consensus_target_mean_thb": 62.7,
+          "consensus_target_high_thb": 74.0
+        },
+        "baseline_ttm_q3_2026_actual": {
+          "as_of": "2026-09-30 (TTM Q4/2025–Q3/2026)",
+          "revenue_or_operating_income_thb_m": 1056778.0,
+          "net_income_thb_m": 30047.5,
+          "eps_thb": 3.37,
+          "net_margin_pct": 2.84,
+          "roe_pct": 20.36,
+          "stockholders_equity_q3_2026_thb_m": 147553.8,
+          "note": "ฐาน TTM งบจริง 4 ไตรมาสล่าสุด (Q4/2568–Q3/2569 ณ 30 ก.ย. 2569); หมายเหตุ: ROE ในตารางประมาณการคำนวณบนฐานส่วนของผู้ถือหุ้นบริษัทใหญ่ (147,554 ลบ. -> TTM ~20.36%) ให้ต่อเนื่องกับกำไรสุทธิส่วนของบริษัทใหญ่ ขณะที่ ROE รวมส่วนได้เสียที่ไม่มีอำนาจควบคุม (CPAXT) บน Yahoo Finance อยู่ที่ 9.77%"
+        },
+        "baseline_fy2026e_consensus": {
+          "period": "FY2026E (ปี 2569 — Yahoo Finance Consensus 0y)",
+          "revenue_or_operating_income_thb_m": 1040929.0,
+          "net_income_thb_m": 30770.0,
+          "eps_thb": 3.45,
+          "net_margin_pct": 2.96,
+          "roe_pct": 20.57,
+          "regular_dps_thb": 1.65
+        },
+        "scenarios": {
+          "bull": {
+            "label_th": "สถานการณ์ดี (Bull Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 โต +8.2% YoY (สู่ 1,126,025 ลบ.) จาก SSSG ร้าน 7-Eleven โต 3%+, ขยายสาขาใหม่ต่อเนื่อง และการฟื้นตัวของ CPAXT และนักท่องเที่ยว",
+              "margin_driver": "Net Margin ขยับขึ้นสู่ 3.12% จากสัดส่วนอาหารพร้อมทาน (RTE)/เครื่องดื่มมาร์จิ้นสูง และดอกเบี้ยจ่าย CPAXT ลดลง หนุน EPS 3.94 บาท",
+              "multiple_driver": "Re-rate สู่ Forward P/E 18.0x (ใกล้เคียง Consensus High 74.00 บาท) กลับสู่ค่าเฉลี่ยค้าปลีกคุณภาพสูง"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 1126025.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 8.18,
+              "net_income_thb_m": 35109.7,
+              "eps_thb": 3.94,
+              "eps_growth_yoy_vs_fy26e_pct": 14.1,
+              "net_margin_pct": 3.12,
+              "roe_pct": 21.88,
+              "projected_bvps_thb": 19.0,
+              "regular_dps_thb": 1.95
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 70.92,
+              "target_pe_fy27e_x": 18.0,
+              "target_pbv_fy27e_x": 3.73,
+              "price_upside_from_spot_pct": 39.06,
+              "regular_div_yield_on_spot_pct": 3.82,
+              "expected_roi_from_spot_pct": 42.88,
+              "price_upside_from_3tranche_cost_pct": 47.53,
+              "regular_div_yield_on_3tranche_cost_pct": 4.06,
+              "expected_roi_from_3tranche_cost_pct": 51.59
+            }
+          },
+          "base": {
+            "label_th": "สถานการณ์ปานกลาง (Base Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 โต +4.3% YoY (สู่ 1,085,906 ลบ. ตาม Consensus) นำโดย 7-Eleven SSSG ~2% ขณะที่ CPAXT ฟื้นตัวค่อยเป็นค่อยไป",
+              "margin_driver": "Net Margin ปรับขึ้นสู่ 3.10% (EPS 3.78 บาท โต +9.6% YoY จาก FY26E) จาก Product Mix และประสิทธิภาพคลังสินค้า",
+              "multiple_driver": "ให้มูลค่าที่ Forward P/E 16.6x (ตรงกับ Consensus Mean 62.70 บาท) บนฉันทามติ Strong Buy 22/22 ราย"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 1085906.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 4.32,
+              "net_income_thb_m": 33710.7,
+              "eps_thb": 3.78,
+              "eps_growth_yoy_vs_fy26e_pct": 9.56,
+              "net_margin_pct": 3.1,
+              "roe_pct": 21.05,
+              "projected_bvps_thb": 18.94,
+              "regular_dps_thb": 1.85
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 62.7,
+              "target_pe_fy27e_x": 16.57,
+              "target_pbv_fy27e_x": 3.31,
+              "price_upside_from_spot_pct": 22.94,
+              "regular_div_yield_on_spot_pct": 3.63,
+              "expected_roi_from_spot_pct": 26.57,
+              "price_upside_from_3tranche_cost_pct": 30.43,
+              "regular_div_yield_on_3tranche_cost_pct": 3.85,
+              "expected_roi_from_3tranche_cost_pct": 34.28
+            }
+          },
+          "bear": {
+            "label_th": "สถานการณ์แย่ (Bear Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 โตต่ำเพียง +1.7% YoY (1,058,384 ลบ.) จากหนี้ครัวเรือน ~85% GDP กดกำลังซื้อฐานราก/CPAXT และนักท่องเที่ยวจีนฟื้นช้า",
+              "margin_driver": "Net Margin ถูกกดดันที่ 2.96% จากค่าจ้างแรงงาน ค่าไฟฟ้า และโปรโมชันค้าปลีก กด EPS ลงสู่ 3.52 บาท",
+              "multiple_driver": "De-rate ลงสู่ Forward P/E 12.0x (โซนระหว่าง 52W Low 40.50 และ SL 44.75 บาท)"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 1058384.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 1.68,
+              "net_income_thb_m": 31367.1,
+              "eps_thb": 3.52,
+              "eps_growth_yoy_vs_fy26e_pct": 1.94,
+              "net_margin_pct": 2.96,
+              "roe_pct": 19.59,
+              "projected_bvps_thb": 18.93,
+              "regular_dps_thb": 1.6
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 42.24,
+              "target_pe_fy27e_x": 12.0,
+              "target_pbv_fy27e_x": 2.23,
+              "price_upside_from_spot_pct": -17.18,
+              "regular_div_yield_on_spot_pct": 3.14,
+              "expected_roi_from_spot_pct": -14.04,
+              "price_upside_from_3tranche_cost_pct": -12.13,
+              "regular_div_yield_on_3tranche_cost_pct": 3.33,
+              "expected_roi_from_3tranche_cost_pct": -8.8
+            }
+          }
+        },
+        "probability_weighted_summary_25_50_25": {
+          "expected_fair_value_thb": 59.64,
+          "expected_roi_from_spot_pct": 20.5,
+          "expected_roi_from_3tranche_cost_pct": 27.84
+        }
       }
     },
     {
@@ -6250,6 +7195,141 @@
         "analyst_notes": [
           "GULF คำนวณ EBIT (59.35 พันล้านบาท), ดอกเบี้ยจ่าย (13.00 พันล้านบาท) และอัตราภาษีจริง (3.77% จากสิทธิ BOI และส่วนแบ่งกำไร ADVANC) จากงบ 4 ไตรมาสหลังควบรวม (Q4/2568–Q3/2569) ได้ ROIC 7.83% > WACC 6.78% (Spread +1.05%); ค่า EV/EBITDA (34.00x) และ Net Debt/EBITDA (9.61x) ของ Yahoo Finance ไม่รวมส่วนแบ่งกำไร ADVANC (หากรวม 4Q TTM EBITDA 65.01 พันล้านบาท จะอยู่ที่ ~19.93x และ ~5.63x) และ FCF Yield ติดลบ (-3.04%) จากงบ CAPEX โรงไฟฟ้าและ Data Center"
         ]
+      },
+      "financial_projection": {
+        "symbol": "GULF",
+        "name_th": "บมจ. กัลฟ์ ดีเวลลอปเมนท์",
+        "name_en": "Gulf Development Public Company Limited",
+        "sector_set": "Energy & Utilities",
+        "portfolio_group": "watchlist",
+        "portfolio_weight_pct": 0,
+        "is_bank": false,
+        "revenue_metric_label_th": "รายได้รวม (ไม่รวมส่วนแบ่งกำไร ADVANC ที่บันทึกเป็น Equity Income)",
+        "shares_outstanding_million": 14939.838,
+        "reference_prices": {
+          "latest_price_2026_12_04_thb": 60.25,
+          "planned_avg_entry_3tranche_thb": 58.61,
+          "stop_loss_thb": 54.5,
+          "consensus_target_low_thb": 71.0,
+          "consensus_target_mean_thb": 79.79,
+          "consensus_target_high_thb": 91.0
+        },
+        "baseline_ttm_q3_2026_actual": {
+          "as_of": "2026-09-30 (TTM Q4/2025–Q3/2026)",
+          "revenue_or_operating_income_thb_m": 164556.2,
+          "net_income_thb_m": 39703.2,
+          "eps_thb": 2.66,
+          "net_margin_pct": 24.13,
+          "roe_pct": 14.3,
+          "stockholders_equity_q3_2026_thb_m": 330132.3,
+          "note": "ฐาน TTM ใช้ผลรวมงบ 4 ไตรมาสหลังควบรวม INTUCH (Q4/2568–Q3/2569: รายได้ 164,556 ล้านบาท, กำไรสุทธิ 39,703 ล้านบาท หรือ ~2.66 บาท/หุ้น) เพื่อตัดกำไรทางบัญชีครั้งเดียวจากการควบรวม (Trailing EPS บนกระดาน 5.09 บาท) ออกให้เทียบกับ FY2026E–FY2027E ได้แม่นยำ"
+        },
+        "baseline_fy2026e_consensus": {
+          "period": "FY2026E (ปี 2569 — Yahoo Finance Consensus 0y)",
+          "revenue_or_operating_income_thb_m": 147200.0,
+          "net_income_thb_m": 35422.4,
+          "eps_thb": 2.37,
+          "net_margin_pct": 24.06,
+          "roe_pct": 10.65,
+          "regular_dps_thb": 1.05
+        },
+        "scenarios": {
+          "bull": {
+            "label_th": "สถานการณ์ดี (Bull Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 พุ่ง +17.1% YoY (สู่ 172,333 ลบ.) จาก COD โรงไฟฟ้าใหม่, Data Center GSA01 เต็มกำลัง + ลงนามดีลใหม่ และความชัดเจน Direct PPA/PDP2026",
+              "margin_driver": "รับรู้ส่วนแบ่งกำไรก้อนใหญ่จาก ADVANC (40.44%) และ Gulf Edge พลิกมีกำไรเต็มปี ดัน EPS แตะ 2.82 บาท (ROE ~11.2%)",
+              "multiple_driver": "Re-rate สู่ Forward P/E 31.5x (ใกล้เคียง Consensus High 91.00 บาท) สะท้อนพรีเมียมหุ้น Growth โครงสร้างพื้นฐานพลังงาน-AI"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 172333.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 17.07,
+              "net_income_thb_m": 42130.3,
+              "eps_thb": 2.82,
+              "eps_growth_yoy_vs_fy26e_pct": 18.94,
+              "net_margin_pct": 24.45,
+              "roe_pct": 12.15,
+              "projected_bvps_thb": 24.0,
+              "regular_dps_thb": 1.25
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 88.83,
+              "target_pe_fy27e_x": 31.5,
+              "target_pbv_fy27e_x": 3.7,
+              "price_upside_from_spot_pct": 47.44,
+              "regular_div_yield_on_spot_pct": 2.07,
+              "expected_roi_from_spot_pct": 49.51,
+              "price_upside_from_3tranche_cost_pct": 51.56,
+              "regular_div_yield_on_3tranche_cost_pct": 2.13,
+              "expected_roi_from_3tranche_cost_pct": 53.69
+            }
+          },
+          "base": {
+            "label_th": "สถานการณ์ปานกลาง (Base Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 โต +2.0% YoY (สู่ 150,089 ลบ. ตาม Consensus) ขับเคลื่อนโดย IPP (GPD/HKP) พลังงานหมุนเวียน และ Data Center GSA01",
+              "margin_driver": "กำไรสุทธิหลักโต +10.5% YoY สู่ 39,151 ลบ. (EPS 2.62 บาท) นำโดยส่วนแบ่งกำไร ADVANC ~60% ของกำไรหลัก และอัตราภาษีต่ำจาก BOI",
+              "multiple_driver": "ให้มูลค่าที่ Forward P/E 30.4x (ตรงกับ Consensus Mean 79.79 บาท) แต่ปันผลปกติยังต่ำ ~1.10 บาท/หุ้น (ไม่รวมปันผลพิเศษ)"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 150089.0,
+              "revenue_growth_yoy_vs_fy26e_pct": 1.96,
+              "net_income_thb_m": 39157.3,
+              "eps_thb": 2.62,
+              "eps_growth_yoy_vs_fy26e_pct": 10.54,
+              "net_margin_pct": 26.09,
+              "roe_pct": 11.3,
+              "projected_bvps_thb": 23.95,
+              "regular_dps_thb": 1.1
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 79.79,
+              "target_pe_fy27e_x": 30.44,
+              "target_pbv_fy27e_x": 3.33,
+              "price_upside_from_spot_pct": 32.43,
+              "regular_div_yield_on_spot_pct": 1.83,
+              "expected_roi_from_spot_pct": 34.26,
+              "price_upside_from_3tranche_cost_pct": 36.14,
+              "regular_div_yield_on_3tranche_cost_pct": 1.88,
+              "expected_roi_from_3tranche_cost_pct": 38.01
+            }
+          },
+          "bear": {
+            "label_th": "สถานการณ์แย่ (Bear Case)",
+            "key_drivers": {
+              "growth_driver": "รายได้ปี 2570 หดตัว -9.3% YoY (133,485 ลบ.) หากเกณฑ์ Direct PPA/PDP2026 ล่าช้า ค่า Ft ถูกคุม และต้นทุนก๊าซธรรมชาติผันผวน",
+              "margin_driver": "ภาระดอกเบี้ยจ่ายจากงบ CAPEX ขนาดใหญ่และส่วนแบ่งกำไร ADVANC ชะลอลง กด EPS เหลือ 2.34 บาท (ROE ~9.6%)",
+              "multiple_driver": "De-rate ลงแรงสู่ Forward P/E 21.0x (โซนระหว่าง 52W Low 39.75 และ SL 54.50 บาท) จาก Valuation ตั้งต้นที่แพงสุดในกลุ่ม"
+            },
+            "fy2027e_financials": {
+              "revenue_or_operating_income_thb_m": 133485.0,
+              "revenue_growth_yoy_vs_fy26e_pct": -9.32,
+              "net_income_thb_m": 34959.2,
+              "eps_thb": 2.34,
+              "eps_growth_yoy_vs_fy26e_pct": -1.31,
+              "net_margin_pct": 26.19,
+              "roe_pct": 10.12,
+              "projected_bvps_thb": 23.82,
+              "regular_dps_thb": 0.95
+            },
+            "valuation_and_roi": {
+              "target_fair_value_thb": 49.14,
+              "target_pe_fy27e_x": 21.0,
+              "target_pbv_fy27e_x": 2.06,
+              "price_upside_from_spot_pct": -18.44,
+              "regular_div_yield_on_spot_pct": 1.58,
+              "expected_roi_from_spot_pct": -16.86,
+              "price_upside_from_3tranche_cost_pct": -16.16,
+              "regular_div_yield_on_3tranche_cost_pct": 1.62,
+              "expected_roi_from_3tranche_cost_pct": -14.54
+            }
+          }
+        },
+        "probability_weighted_summary_25_50_25": {
+          "expected_fair_value_thb": 74.39,
+          "expected_roi_from_spot_pct": 25.29,
+          "expected_roi_from_3tranche_cost_pct": 28.79
+        }
       }
     }
   ],
@@ -7865,5 +8945,75 @@
       "expected_roi_blended_6m_pct": 15.47,
       "expected_1y_roi_from_avg_cost_pct": 22.75
     }
+  },
+  "medium_term_projections_summary": {
+    "core_weights_pct": {
+      "ADVANC": 18,
+      "BDMS": 16,
+      "CPN": 16,
+      "BBL": 13,
+      "KTB": 12,
+      "WHA": 10
+    },
+    "equity_weight_pct": 85,
+    "cash_reserve_weight_pct": 15,
+    "cash_return_assumption_pct": 0.0,
+    "probability_weights": {
+      "bull": 0.25,
+      "base": 0.5,
+      "bear": 0.25
+    },
+    "bull": {
+      "equity_sleeve_85pct_roi_from_spot_pct": 37.63,
+      "total_portfolio_100pct_roi_from_spot_pct": 31.98,
+      "equity_sleeve_85pct_roi_from_3tranche_cost_pct": 41.85,
+      "total_portfolio_100pct_roi_from_3tranche_cost_pct": 35.57,
+      "equity_sleeve_regular_div_yield_on_cost_pct": 5.57,
+      "total_portfolio_regular_div_yield_on_cost_pct": 4.74
+    },
+    "base": {
+      "equity_sleeve_85pct_roi_from_spot_pct": 23.34,
+      "total_portfolio_100pct_roi_from_spot_pct": 19.84,
+      "equity_sleeve_85pct_roi_from_3tranche_cost_pct": 27.12,
+      "total_portfolio_100pct_roi_from_3tranche_cost_pct": 23.05,
+      "equity_sleeve_regular_div_yield_on_cost_pct": 5.08,
+      "total_portfolio_regular_div_yield_on_cost_pct": 4.32
+    },
+    "bear": {
+      "equity_sleeve_85pct_roi_from_spot_pct": -10.21,
+      "total_portfolio_100pct_roi_from_spot_pct": -8.68,
+      "equity_sleeve_85pct_roi_from_3tranche_cost_pct": -7.52,
+      "total_portfolio_100pct_roi_from_3tranche_cost_pct": -6.39,
+      "equity_sleeve_regular_div_yield_on_cost_pct": 4.36,
+      "total_portfolio_regular_div_yield_on_cost_pct": 3.71
+    },
+    "probability_weighted_25_50_25": {
+      "equity_sleeve_85pct_roi_from_spot_pct": 18.52,
+      "total_portfolio_100pct_roi_from_spot_pct": 15.74,
+      "equity_sleeve_85pct_roi_from_3tranche_cost_pct": 22.14,
+      "total_portfolio_100pct_roi_from_3tranche_cost_pct": 18.82,
+      "equity_sleeve_regular_div_yield_on_cost_pct": 5.02,
+      "total_portfolio_regular_div_yield_on_cost_pct": 4.27
+    }
+  },
+  "medium_term_projections_assumptions": {
+    "scenario_framework": {
+      "bull": "สถานการณ์ดี (น้ำหนักความน่าจะเป็น 25%): เศรษฐกิจไทยฟื้นตัวดีกว่าคาด, BOI FDI/Data Center โอนจริงเต็มพิกัด, กนง. คงดอกเบี้ย 1.00% ไม่กด NIM แบงก์, ตลาด Re-rate ขึ้นรับ EPS ระดับบนของ Consensus (FY2027E High)",
+      "base": "สถานการณ์ปานกลาง (น้ำหนักความน่าจะเป็น 50%): เศรษฐกิจไทยโตตามกรอบ ธปท. ~2.1%–2.4% (K-Shaped), ผลประกอบการ FY2027E เป็นไปตามค่าเฉลี่ยนักวิเคราะห์ (Consensus Mean) และราคาเป้าหมายตรงกับ Consensus Mean พร้อมปันผลปกติ",
+      "bear": "สถานการณ์แย่ (น้ำหนักความน่าจะเป็น 25%): เศรษฐกิจชะลอจากหนี้ครัวเรือน ~85% GDP, กนง. ลดดอกเบี้ยต่ำกว่า 1.00% กด NIM แบงก์, US Tariffs/กฎคุมชิป AI กระทบนิคมฯ และตลาด De-rate Multiple ลงสู่ระดับใกล้ 52W Low / Stop Loss บนฐาน EPS ระดับล่างของ Consensus (FY2027E Low)"
+    },
+    "accounting_conventions": [
+      "ตัวเลขฐาน TTM (Q4/2568–Q3/2569) มาจากงบจริง Yahoo Finance quoteSummary & fundamentals-timeseries ณ 4 ธ.ค. 2569 ตรงกับ wacc_roi_indicators.json",
+      "สำหรับธนาคาร (BBL, KTB) รายได้รวมแสดงเป็น 'รายได้จากการดำเนินงาน (NII + Non-NII ก่อนหักผลขาดทุนด้านเครดิต)' เพื่อให้สอดคล้องกับฐานประมาณการของนักวิเคราะห์",
+      "สำหรับ GULF ฐาน TTM ใช้ผลรวมงบจริง 4 ไตรมาสหลังควบรวม INTUCH (Q4/2568–Q3/2569) เพื่อตัดกำไรทางบัญชีครั้งเดียวจากการควบรวมออก",
+      "เงินปันผลคาดการณ์ทุกสถานการณ์ใช้เฉพาะ 'ปันผลปกติ (Regular Dividend)' เท่านั้น ไม่รวมปันผลพิเศษของ ADVANC และ GULF",
+      "Expected ROI คำนวณทั้งเทียบราคาล่าสุด 4 ธ.ค. 2569 และเทียบต้นทุนเฉลี่ย 3 ไม้จริงใน pm_final_plan.json โดยเงินสดสำรอง 15% ของพอร์ตคิดผลตอบแทนอนุรักษนิยมที่ 0%"
+    ],
+    "data_sources": [
+      "C:\\Users\\Thanunchai\\OpenBot\\Shared\\thai_stock_plan\\pm_final_plan.json",
+      "C:\\Users\\Thanunchai\\OpenBot\\Shared\\thai_stock_plan\\analysis\\wacc_roi_indicators.json",
+      "C:\\Users\\Thanunchai\\OpenBot\\Shared\\thai_stock_plan\\data\\market_dataset.json",
+      "Yahoo Finance quoteSummary (earningsTrend FY2026E/FY2027E High-Mean-Low, defaultKeyStatistics) & fundamentals-timeseries API verified live on 2026-12-05"
+    ]
   }
 }

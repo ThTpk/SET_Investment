@@ -31,8 +31,9 @@
 3. **Interactive Charts (Chart.js):** กราฟเส้น Equity Curve 6 เดือน, โดนัทสัดส่วนพอร์ต, กราฟกลุ่มอุตสาหกรรม และกราฟเปรียบเทียบกรอบราคา (SL / ทุนเฉลี่ย / TP1 / TP2 / Consensus) พร้อมโหมด R:R
 4. **Interactive Stock Price Charts (`#stock-prices`):** กราฟราคาหุ้นขนาดใหญ่เลือกดูได้ครบทั้ง 10 หุ้น (Core 6 / Watchlist 2 / คัดออก 2) + โหมดเปรียบเทียบพอร์ตหลัก 6 ตัว vs SET (Base=100), สลับกรอบเวลา 1M / 3M / 6M, สวิตช์เปิด-ปิดเส้นแผนลงทุน (TP2/TP1/Avg/SL/Consensus) และเส้น EMA20/50/200 พร้อมกริดกราฟราคาขนาดย่อ 6 หุ้นหลักบนหน้าหลัก
 5. **WACC, ROI & Key Indicators (`#wacc-indicators`):** สรุปสมมติฐาน CAPM (Rf 1.90%, ERP 6.30%), ค่าเฉลี่ยถ่วงน้ำหนักพอร์ต (Non-Bank ROIC vs WACC และ Bank Model ROE vs Ke), กราฟแท่งเปรียบเทียบ Economic Spread และ Expected ROI (@ TP1 / @ TP2 / 1Y Plan) พร้อมตาราง 3 แท็บครบ 10 หุ้น (WACC/Ke & ROI, Fundamental Indicators, Technical Indicators)
-6. **Detail Drawer + กราฟ 6 เดือนรายตัว:** คลิกที่หุ้นใดก็ได้เพื่อดูกราฟราคาปิด 126 วัน พร้อมเส้นแนวแผนเทรด, การ์ด WACC/Ke & Expected ROI, Fundamental & Technical Indicators ครบชุด, Catalysts, Key Risks และเหตุผล PM
-7. **นโยบายเงินสดไดนามิก, กฎบริหารความเสี่ยง 5 ข้อ, แผนปฏิบัติการ 6 เดือน, ปฏิทิน XD, ภาพรวมมหภาค, อภิธานคำศัพท์ และแหล่งอ้างอิงจริง** พร้อมสลับธีม Light / Dark และรองรับทั้งเดสก์ท็อปและมือถือ
+6. **Financial Projection ปี 2570 (`#projections`):** กรอบสมมติฐาน 3 สถานการณ์ (Bull 25% / Base 50% / Bear 25%), การ์ดสรุป ROI พอร์ตหลักปี 2570, กราฟแท่ง Grouped Bar เปรียบเทียบ Expected ROI (Bull / Base / Bear) ทั้ง 8 หุ้นแนะนำ พร้อมรายละเอียดฐาน TTM & FY2026E → ประมาณการ FY2027E และตัวขับเคลื่อนรายหุ้น
+7. **Detail Drawer + กราฟ 6 เดือนรายตัว:** คลิกที่หุ้นใดก็ได้เพื่อดูกราฟราคาปิด 126 วัน พร้อมเส้นแนวแผนเทรด, การ์ด WACC/Ke & Expected ROI, ตาราง Financial Projection ปี 2570 (Bull/Base/Bear), Fundamental & Technical Indicators ครบชุด, Catalysts, Key Risks และเหตุผล PM
+8. **นโยบายเงินสดไดนามิก, กฎบริหารความเสี่ยง 5 ข้อ, แผนปฏิบัติการ 6 เดือน, ปฏิทิน XD, ภาพรวมมหภาค, อภิธานคำศัพท์ และแหล่งอ้างอิงจริง** พร้อมสลับธีม Light / Dark และรองรับทั้งเดสก์ท็อปและมือถือ
 
 ## โครงสร้างไฟล์
 

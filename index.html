@@ -24,11 +24,12 @@
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="เมนูหลัก">
-        <a href="#overview">ภาพรวม KPI</a>
-        <a href="#charts">กราฟวิเคราะห์</a>
+        <a href="#overview">KPI</a>
+        <a href="#charts">กราฟพอร์ต</a>
         <a href="#stock-prices">กราฟราคาหุ้น</a>
         <a href="#core-portfolio">พอร์ตหลัก 6 หุ้น</a>
         <a href="#wacc-indicators">WACC &amp; Indicators</a>
+        <a href="#projections">Projection ปี 2570</a>
         <a href="#watchlist">Watchlist &amp; คัดออก</a>
         <a href="#risk-roadmap">แผน 6 เดือน</a>
         <a href="#macro-sources">มหภาค &amp; อ้างอิง</a>
@@ -451,8 +452,77 @@
       </div>
     </section>
 
+    <!-- 4.8 FY2027E Financial Projection (Bull / Base / Bear) -->
+    <section class="section section-alt" id="projections">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">FY2027E Scenario Analysis · Bull 25% / Base 50% / Bear 25%</span>
+            <h2 class="section-title">Financial Projection ปี 2570 (ดี / ปานกลาง / แย่)</h2>
+          </div>
+          <p class="section-note">ประมาณการรายได้ กำไร EPS ปันผลปกติ ราคาเป้าหมาย และ Expected ROI ปี 2570 ของหุ้นแนะนำครบทั้ง 8 ตัว (Core 6 + Watchlist 2)</p>
+        </div>
+
+        <!-- (ก) 3-Scenario Framework Cards -->
+        <div class="scenario-framework-grid mb-20" id="scenarioFrameworkGrid">
+          <!-- Populated dynamically from medium_term_projections_assumptions.scenario_framework -->
+        </div>
+
+        <!-- Portfolio FY2027E ROI Summary KPI Cards -->
+        <div class="wacc-kpi-grid mb-24" id="projectionKpiGrid">
+          <!-- Populated dynamically from medium_term_projections_summary -->
+        </div>
+
+        <!-- (ข) Interactive Grouped Bar Chart: Expected ROI FY2027E (Bull / Base / Bear) -->
+        <div class="card chart-card mb-24">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">เปรียบเทียบ Expected ROI ปี 2570 (Bull / Base / Bear) ของหุ้นแนะนำ 8 ตัว</h3>
+              <p class="card-sub" id="projectionChartSub">แสดงผลตอบแทนคาดหวังรวมปันผลปกติปี 2570 เทียบกับต้นทุนเฉลี่ยแผน 3 ไม้ (ชี้ที่แท่งเพื่อดู Fair Value และปันผล)</p>
+            </div>
+            <div class="segmented-control proj-basis-control" role="tablist" aria-label="เลือกฐานคำนวณ Expected ROI ปี 2570">
+              <button type="button" class="seg-btn active" data-proj-basis="cost" role="tab" aria-selected="true">เทียบทุนเฉลี่ย 3 ไม้</button>
+              <button type="button" class="seg-btn" data-proj-basis="spot" role="tab" aria-selected="false">เทียบราคา 4 ธ.ค. 69</button>
+            </div>
+          </div>
+          <div class="chart-box chart-box-lg">
+            <canvas id="projectionRoiChart" aria-label="กราฟเปรียบเทียบ Expected ROI ปี 2570 แบบ Bull Base Bear"></canvas>
+          </div>
+        </div>
+
+        <!-- (ค) Detailed FY2027E Projections for All 8 Recommended Stocks -->
+        <div class="card proj-explorer-card mb-20">
+          <div class="proj-toolbar">
+            <div>
+              <h3 class="card-title">รายละเอียด Financial Projection ปี 2570 รายหุ้น (ครบ 8 หุ้นแนะนำ)</h3>
+              <p class="card-sub">เปรียบเทียบฐาน TTM &amp; FY2026E → ประมาณการ FY2027E พร้อมตัวขับเคลื่อนสถานการณ์ดี–กลาง–แย่</p>
+            </div>
+            <div class="segmented-control proj-scenario-filter" role="tablist" aria-label="กรองสถานการณ์ Projection">
+              <button type="button" class="seg-btn active" data-proj-scenario="all" role="tab" aria-selected="true">ทั้งหมด</button>
+              <button type="button" class="seg-btn" data-proj-scenario="bull" role="tab" aria-selected="false">ดี (Bull)</button>
+              <button type="button" class="seg-btn" data-proj-scenario="base" role="tab" aria-selected="false">ปานกลาง (Base)</button>
+              <button type="button" class="seg-btn" data-proj-scenario="bear" role="tab" aria-selected="false">แย่ (Bear)</button>
+            </div>
+          </div>
+
+          <div class="proj-stock-pills" id="projStockPills" role="group" aria-label="เลือกดูหุ้นในส่วน Projection">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="proj-cards-stack" id="projectionCardsStack">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Accounting Conventions Footnote -->
+        <div class="card proj-conventions-card" id="projConventionsCard">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
     <!-- 5. Watchlist & Excluded Stocks -->
-    <section class="section section-alt" id="watchlist">
+    <section class="section" id="watchlist">
       <div class="container">
         <div class="section-head">
           <div>
@@ -481,7 +551,7 @@
     </section>
 
     <!-- 6. Dynamic Cash Policy, Risk Rules & 6-Month Roadmap -->
-    <section class="section" id="risk-roadmap">
+    <section class="section section-alt" id="risk-roadmap">
       <div class="container">
         <div class="section-head">
           <div>
@@ -539,7 +609,7 @@
     </section>
 
     <!-- 7. Macro Backdrop, Glossary & Sources -->
-    <section class="section section-alt" id="macro-sources">
+    <section class="section" id="macro-sources">
       <div class="container">
         <div class="section-head">
           <div>
