@@ -11,26 +11,44 @@
     "team": [
       {
         "role": "Investment PM",
-        "responsibility": "ตัดสินใจโครงสร้างพอร์ตสุดท้ายและอนุมัติแผน"
+        "responsibility": "หัวหน้าทีมตัดสินใจโครงสร้างพอร์ตสุดท้ายและอนุมัติแผนทั้ง 3 กลยุทธ์"
       },
       {
         "role": "Thai Stock Data Researcher",
-        "responsibility": "รวบรวมข้อมูลมหภาค ราคา 126 วัน งบการเงิน ปันผล/XD และ Consensus"
+        "responsibility": "รวบรวมข้อมูลมหภาค ราคา 126 วัน งบการเงิน ปันผล/XD และ Consensus (ระยะกลาง)"
       },
       {
         "role": "Fundamental & Valuation Analyst",
-        "responsibility": "ให้คะแนนพื้นฐาน 4 มิติ เปรียบเทียบคู่แข่ง และประเมิน Total Return"
+        "responsibility": "วิเคราะห์พื้นฐาน 4 มิติ WACC/ROIC และ Projection ปี 2570 3 สถานการณ์ (ระยะกลาง)"
       },
       {
         "role": "Technical & Risk Analyst",
-        "responsibility": "วางแผน Buy-on-Dip 3 ไม้ แนวรับ-แนวต้าน Stop Loss/Take Profit และคุม Max Drawdown"
+        "responsibility": "วางแผน Buy-on-Dip 3 ไม้ แนวรับ-แนวต้าน Stop Loss/TP และคุม Max Drawdown"
+      },
+      {
+        "role": "Long-Term Value Screener",
+        "responsibility": "คัดกรองหุ้นพื้นฐานแกร่งระยะยาว 3–5 ปี+ งบย้อนหลัง ROE/ROIC และ FCF"
+      },
+      {
+        "role": "Intrinsic Valuation & Moat Analyst",
+        "responsibility": "ประเมิน Economic Moat, มูลค่าแท้จริง DCF/DDM, Margin of Safety และ Projection 2570–2573"
+      },
+      {
+        "role": "Hidden Gem Scout",
+        "responsibility": "สแกนหุ้นไทยนอกสายตานอก SET50 (SET/sSET/mai) ที่ราคาต่ำกว่าพื้นฐาน"
+      },
+      {
+        "role": "Hidden Gem Deep-Dive & Trap Checker",
+        "responsibility": "ตรวจจับกับดักหุ้นถูก 6 ด้าน กรองสภาพคล่อง และ Projection 2570–2571"
       },
       {
         "role": "Investment Web Publisher",
-        "responsibility": "พัฒนาและเผยแพร่หน้าเว็บแผนการลงทุนบน GitHub Pages"
+        "responsibility": "พัฒนาและเผยแพร่แพลตฟอร์มสรุปแผนการลงทุนบน GitHub Pages"
       }
     ],
-    "disclaimer_th": "ข้อมูลและแผนการลงทุนฉบับนี้จัดทำขึ้นเพื่อการศึกษาและประกอบการตัดสินใจเท่านั้น ไม่ใช่คำแนะนำการลงทุนส่วนบุคคลตาม พ.ร.บ. หลักทรัพย์ฯ ผลตอบแทนในอดีตมิได้ยืนยันผลตอบแทนในอนาคต ผู้ลงทุนควรพิจารณาระดับความเสี่ยงและศึกษาข้อมูลก่อนตัดสินใจลงทุน"
+    "disclaimer_th": "ข้อมูลและแผนการลงทุนฉบับนี้จัดทำขึ้นเพื่อการศึกษาและประกอบการตัดสินใจเท่านั้น ไม่ใช่คำแนะนำการลงทุนส่วนบุคคลตาม พ.ร.บ. หลักทรัพย์ฯ ผลตอบแทนในอดีตมิได้ยืนยันผลตอบแทนในอนาคต ผู้ลงทุนควรพิจารณาระดับความเสี่ยงและศึกษาข้อมูลก่อนตัดสินใจลงทุน",
+    "last_verified_at": "2026-12-07T18:35:00+07:00",
+    "market_status_note": "ตรวจทานล่าสุด 7 ธ.ค. 2569: ตลาดหลักทรัพย์ฯ ปิดทำการวันจันทร์ที่ 7 ธ.ค. 2569 (วันหยุดชดเชยวันพ่อแห่งชาติ) เปิดซื้อขายปกติอังคารที่ 8 ธ.ค. 2569 ราคาปิดล่าสุดจึงยังคงเป็นข้อมูล 4 ธ.ค. 2569; ตลท. ใช้มาตรการ Uptick Rule ชั่วคราว 30 พ.ย.–30 ธ.ค. 2569 และติดตามผลประชุม Fed วันที่ 8–9 ธ.ค. 2569"
   },
   "macro_backdrop": {
     "as_of": "2026-12-04",

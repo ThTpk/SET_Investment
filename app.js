@@ -193,7 +193,10 @@
     const { metadata, set_index } = STATE.data;
     document.getElementById('planTitle').textContent = metadata.plan_title;
     document.getElementById('planSubtitle').textContent = metadata.subtitle;
-    document.getElementById('heroDateBadge').textContent = `ข้อมูล ณ ${fmtThaiDate(metadata.as_of_date)}`;
+    const verifiedSuffix = metadata.last_verified_at
+      ? ` · ตรวจล่าสุด ${fmtThaiDate(metadata.last_verified_at.slice(0, 10))} (ตลาดปิดวันหยุด)`
+      : '';
+    document.getElementById('heroDateBadge').textContent = `ข้อมูลปิดตลาด ${fmtThaiDate(metadata.as_of_date)}${verifiedSuffix}`;
     document.getElementById('heroHorizonBadge').textContent = `กรอบลงทุน ${metadata.horizon_months} เดือน (${metadata.horizon_window_th})`;
     document.getElementById('heroStrategyBadge').textContent = `หุ้นหลัก ${STATE.data.portfolio_summary.equity_weight_pct}% + เงินสด ${STATE.data.portfolio_summary.cash_weight_pct}%`;
 

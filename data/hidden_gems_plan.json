@@ -2,7 +2,9 @@
   "metadata": {
     "generated_at": "2026-12-05T10:15:00+07:00",
     "data_as_of_date": "2026-12-04",
-    "prepared_by": "Hidden Gem Deep-Dive & Trap Checker"
+    "prepared_by": "Hidden Gem Deep-Dive & Trap Checker",
+    "last_verified_at": "2026-12-07T18:35:00+07:00",
+    "market_status_note": "ตรวจทานล่าสุด 7 ธ.ค. 2569: ตลาดหลักทรัพย์ฯ ปิดทำการวันจันทร์ที่ 7 ธ.ค. 2569 (วันหยุดชดเชยวันพ่อแห่งชาติ) เปิดซื้อขายปกติอังคารที่ 8 ธ.ค. 2569 ราคาปิดล่าสุดจึงยังคงเป็นข้อมูล 4 ธ.ค. 2569; ตลท. ใช้มาตรการ Uptick Rule ชั่วคราว 30 พ.ย.–30 ธ.ค. 2569 และติดตามผลประชุม Fed วันที่ 8–9 ธ.ค. 2569"
   },
   "market_context": {
     "set_index_close_2026_12_04": 1467.22,
