@@ -1,10 +1,10 @@
 {
   "metadata": {
     "generated_at": "2026-12-05T10:15:00+07:00",
-    "data_as_of_date": "2026-12-04",
+    "data_as_of_date": "2026-12-18",
     "prepared_by": "Hidden Gem Deep-Dive & Trap Checker",
-    "last_verified_at": "2026-12-07T18:35:00+07:00",
-    "market_status_note": "ตรวจทานล่าสุด 7 ธ.ค. 2569: ตลาดหลักทรัพย์ฯ ปิดทำการวันจันทร์ที่ 7 ธ.ค. 2569 (วันหยุดชดเชยวันพ่อแห่งชาติ) เปิดซื้อขายปกติอังคารที่ 8 ธ.ค. 2569 ราคาปิดล่าสุดจึงยังคงเป็นข้อมูล 4 ธ.ค. 2569; ตลท. ใช้มาตรการ Uptick Rule ชั่วคราว 30 พ.ย.–30 ธ.ค. 2569 และติดตามผลประชุม Fed วันที่ 8–9 ธ.ค. 2569"
+    "last_verified_at": "2026-12-18T14:45:00+07:00",
+    "market_status_note": "อัปเดตล่าสุด 18 ธ.ค. 2569 (ระหว่างวัน/14:40 น.): ดัชนี SET ปรับตัวลงมาอยู่ที่ 1,439.41 จุด (หลุดแนวรับ 1,450 จุด) จึงเข้าเกณฑ์นโยบายเงินสดเชิงรุก (เพิ่มเงินสดสำรองเป็น 20%–25% และชะลอไม้ 2–3 หุ้น Beta สูง); ตลท. ขยายเวลามาตรการ Uptick Rule ต่อไปอีก 6 เดือนถึง 30 มิ.ย. 2570 และติดตามประชุม กนง. รอบ 23 ธ.ค. 2569"
   },
   "market_context": {
     "set_index_close_2026_12_04": 1467.22,
@@ -19,7 +19,8 @@
       "thailand_moodys_rating": "Baa1",
       "source": "Prof. Aswath Damodaran (NYU Stern), Country Default Spreads & Risk Premiums Dataset (Jan 2026)"
     },
-    "statutory_corporate_tax_rate_thailand_pct": 20.0
+    "statutory_corporate_tax_rate_thailand_pct": 20.0,
+    "set_index_close_2026_12_18": 1439.41
   },
   "executive_summary": {
     "total_audited": 10,
@@ -228,13 +229,13 @@
       "audit_score_10": 9.0,
       "recommended_weight_pct": 20.0,
       "entry_strategy": "ทยอยสะสมแนวรับ 8.40–8.75 บาท (ใกล้ EMA20/50 ที่ 8.58/8.50) ด้วย Limit Order",
-      "latest_price": 8.74,
-      "price_date": "2026-12-04",
+      "latest_price": 8.78,
+      "price_date": "2026-12-18",
       "returns_pct": {
-        "1m": 7.9,
-        "3m": 2.82,
-        "6m": 5.94,
-        "1y": 5.94,
+        "1m": 1.86,
+        "3m": 4.52,
+        "6m": 8.4,
+        "1y": 6.42,
         "ytd_set": 2.82,
         "ref_dates": {
           "1m": "2026-11-04",
@@ -246,7 +247,7 @@
       "week52": {
         "high": 9.5,
         "low": 7.75,
-        "distance_from_high_pct": -8.0,
+        "distance_from_high_pct": -7.58,
         "distance_from_low_pct": 12.77
       },
       "liquidity": {
@@ -262,34 +263,6 @@
         "free_float_as_of": "2026-03-16"
       },
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 8.25
-        },
-        {
-          "date": "2026-06-05",
-          "close": 8.25
-        },
-        {
-          "date": "2026-06-08",
-          "close": 8.2
-        },
-        {
-          "date": "2026-06-09",
-          "close": 8.0
-        },
-        {
-          "date": "2026-06-10",
-          "close": 8.05
-        },
-        {
-          "date": "2026-06-11",
-          "close": 8.1
-        },
-        {
-          "date": "2026-06-12",
-          "close": 8.1
-        },
         {
           "date": "2026-06-15",
           "close": 8.1
@@ -765,18 +738,46 @@
         {
           "date": "2026-12-04",
           "close": 8.74
+        },
+        {
+          "date": "2026-12-08",
+          "close": 8.74
+        },
+        {
+          "date": "2026-12-09",
+          "close": 8.74
+        },
+        {
+          "date": "2026-12-11",
+          "close": 8.8
+        },
+        {
+          "date": "2026-12-14",
+          "close": 8.98
+        },
+        {
+          "date": "2026-12-15",
+          "close": 8.9
+        },
+        {
+          "date": "2026-12-17",
+          "close": 8.78
+        },
+        {
+          "date": "2026-12-18",
+          "close": 8.78
         }
       ],
       "technicals": {
         "bars_used": 484,
         "history_start_date": "2024-12-04",
-        "ema20": 8.58,
-        "ema50": 8.5,
-        "ema200": 8.44,
+        "ema20": 8.7,
+        "ema50": 8.58,
+        "ema200": 8.47,
         "above_ema20": true,
         "above_ema50": true,
         "above_ema200": true,
-        "rsi14": 62.53,
+        "rsi14": 57.79,
         "macd": {
           "fast": 12,
           "slow": 26,
@@ -806,7 +807,9 @@
           "max_drawdown_1y_pct": -15.34,
           "max_drawdown_1y_peak_date": "2026-03-12",
           "max_drawdown_1y_trough_date": "2026-06-09"
-        }
+        },
+        "volatility_6m_ann_pct": 24.92,
+        "max_drawdown_6m_pct": -13.98
       },
       "fundamentals": {
         "latest_financial_period": "9M_2026 (2026-09-30)",
@@ -936,8 +939,8 @@
         "consensus_source": "Settrade IAA Consensus (live scrape 2026-12-04) & Yahoo Finance QuoteSummary"
       },
       "snapshot_metrics": {
-        "latest_price_thb": 8.74,
-        "price_date": "2026-12-04",
+        "latest_price_thb": 8.78,
+        "price_date": "2026-12-18",
         "market_cap_b_thb": 5.48,
         "pe_trailing_set": 11.57,
         "pbv_set": 1.35,
@@ -1143,13 +1146,13 @@
       "audit_score_10": 8.6,
       "recommended_weight_pct": 20.0,
       "entry_strategy": "ทยอยสะสมกรอบ 4.15–4.32 บาท (ใกล้ EMA20 ที่ 4.22, ผันผวนต่ำ Vol 6M 15.1%)",
-      "latest_price": 4.3,
-      "price_date": "2026-12-04",
+      "latest_price": 4.38,
+      "price_date": "2026-12-18",
       "returns_pct": {
-        "1m": 2.38,
-        "3m": 1.9,
-        "6m": 3.37,
-        "1y": 17.49,
+        "1m": 2.82,
+        "3m": 3.3,
+        "6m": 6.31,
+        "1y": 18.38,
         "ytd_set": 19.55,
         "ref_dates": {
           "1m": "2026-11-04",
@@ -1161,7 +1164,7 @@
       "week52": {
         "high": 4.52,
         "low": 3.54,
-        "distance_from_high_pct": -4.87,
+        "distance_from_high_pct": -3.1,
         "distance_from_low_pct": 21.47
       },
       "liquidity": {
@@ -1177,34 +1180,6 @@
         "free_float_as_of": "2026-03-20"
       },
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 4.16
-        },
-        {
-          "date": "2026-06-05",
-          "close": 4.16
-        },
-        {
-          "date": "2026-06-08",
-          "close": 4.1
-        },
-        {
-          "date": "2026-06-09",
-          "close": 4.16
-        },
-        {
-          "date": "2026-06-10",
-          "close": 4.08
-        },
-        {
-          "date": "2026-06-11",
-          "close": 4.08
-        },
-        {
-          "date": "2026-06-12",
-          "close": 4.08
-        },
         {
           "date": "2026-06-15",
           "close": 4.12
@@ -1680,18 +1655,46 @@
         {
           "date": "2026-12-04",
           "close": 4.3
+        },
+        {
+          "date": "2026-12-08",
+          "close": 4.36
+        },
+        {
+          "date": "2026-12-09",
+          "close": 4.46
+        },
+        {
+          "date": "2026-12-11",
+          "close": 4.42
+        },
+        {
+          "date": "2026-12-14",
+          "close": 4.42
+        },
+        {
+          "date": "2026-12-15",
+          "close": 4.36
+        },
+        {
+          "date": "2026-12-17",
+          "close": 4.34
+        },
+        {
+          "date": "2026-12-18",
+          "close": 4.38
         }
       ],
       "technicals": {
         "bars_used": 484,
         "history_start_date": "2024-12-04",
-        "ema20": 4.22,
-        "ema50": 4.2,
-        "ema200": 4.12,
+        "ema20": 4.3,
+        "ema50": 4.25,
+        "ema200": 4.14,
         "above_ema20": true,
         "above_ema50": true,
         "above_ema200": true,
-        "rsi14": 63.72,
+        "rsi14": 61.51,
         "macd": {
           "fast": 12,
           "slow": 26,
@@ -1721,7 +1724,9 @@
           "max_drawdown_1y_pct": -8.92,
           "max_drawdown_1y_peak_date": "2026-04-02",
           "max_drawdown_1y_trough_date": "2026-05-12"
-        }
+        },
+        "volatility_6m_ann_pct": 15.24,
+        "max_drawdown_6m_pct": -8.52
       },
       "fundamentals": {
         "latest_financial_period": "9M_2026 (2026-09-30)",
@@ -1846,8 +1851,8 @@
         "consensus_source": "Settrade IAA Consensus (live scrape 2026-12-04) & Yahoo Finance QuoteSummary"
       },
       "snapshot_metrics": {
-        "latest_price_thb": 4.3,
-        "price_date": "2026-12-04",
+        "latest_price_thb": 4.38,
+        "price_date": "2026-12-18",
         "market_cap_b_thb": 4.25,
         "pe_trailing_set": 5.91,
         "pbv_set": 1.07,
@@ -2053,13 +2058,13 @@
       "audit_score_10": 7.7,
       "recommended_weight_pct": 18.0,
       "entry_strategy": "รอจังหวะย่อตัว (Pullback) แนวรับ 13.70–14.20 บาท เนื่องจากราคาปัจจุบัน 14.70 ใกล้ 52W High (-1.3%) และ RSI(14) สูงที่ 72.3 (Overbought)",
-      "latest_price": 14.7,
-      "price_date": "2026-12-04",
+      "latest_price": 15.1,
+      "price_date": "2026-12-18",
       "returns_pct": {
-        "1m": 8.09,
-        "3m": 7.3,
-        "6m": 17.6,
-        "1y": 5.76,
+        "1m": 9.42,
+        "3m": 9.42,
+        "6m": 20.8,
+        "1y": 10.22,
         "ytd_set": 8.09,
         "ref_dates": {
           "1m": "2026-11-04",
@@ -2069,9 +2074,9 @@
         }
       },
       "week52": {
-        "high": 14.9,
+        "high": 15.35,
         "low": 12.1,
-        "distance_from_high_pct": -1.34,
+        "distance_from_high_pct": -1.63,
         "distance_from_low_pct": 21.49
       },
       "liquidity": {
@@ -2087,34 +2092,6 @@
         "free_float_as_of": "2026-03-12"
       },
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 12.5
-        },
-        {
-          "date": "2026-06-05",
-          "close": 12.7
-        },
-        {
-          "date": "2026-06-08",
-          "close": 12.5
-        },
-        {
-          "date": "2026-06-09",
-          "close": 12.3
-        },
-        {
-          "date": "2026-06-10",
-          "close": 12.5
-        },
-        {
-          "date": "2026-06-11",
-          "close": 12.5
-        },
-        {
-          "date": "2026-06-12",
-          "close": 12.5
-        },
         {
           "date": "2026-06-15",
           "close": 12.5
@@ -2590,18 +2567,46 @@
         {
           "date": "2026-12-04",
           "close": 14.7
+        },
+        {
+          "date": "2026-12-08",
+          "close": 14.95
+        },
+        {
+          "date": "2026-12-09",
+          "close": 14.95
+        },
+        {
+          "date": "2026-12-11",
+          "close": 15.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 15.3
+        },
+        {
+          "date": "2026-12-15",
+          "close": 15.2
+        },
+        {
+          "date": "2026-12-17",
+          "close": 15.2
+        },
+        {
+          "date": "2026-12-18",
+          "close": 15.1
         }
       ],
       "technicals": {
         "bars_used": 484,
         "history_start_date": "2024-12-04",
-        "ema20": 13.98,
-        "ema50": 13.79,
-        "ema200": 13.58,
+        "ema20": 14.55,
+        "ema50": 14.11,
+        "ema200": 13.69,
         "above_ema20": true,
         "above_ema50": true,
         "above_ema200": true,
-        "rsi14": 72.26,
+        "rsi14": 71.51,
         "macd": {
           "fast": 12,
           "slow": 26,
@@ -2631,7 +2636,9 @@
           "max_drawdown_1y_pct": -16.89,
           "max_drawdown_1y_peak_date": "2026-02-19",
           "max_drawdown_1y_trough_date": "2026-05-19"
-        }
+        },
+        "volatility_6m_ann_pct": 17.86,
+        "max_drawdown_6m_pct": -8.28
       },
       "fundamentals": {
         "latest_financial_period": "9M_2026 (2026-09-30)",
@@ -2762,8 +2769,8 @@
         "consensus_source": "Settrade IAA Consensus (live scrape 2026-12-04) & Yahoo Finance QuoteSummary"
       },
       "snapshot_metrics": {
-        "latest_price_thb": 14.7,
-        "price_date": "2026-12-04",
+        "latest_price_thb": 15.1,
+        "price_date": "2026-12-18",
         "market_cap_b_thb": 7.42,
         "pe_trailing_set": 8.3,
         "pbv_set": 1.12,
@@ -2969,13 +2976,13 @@
       "audit_score_10": 7.6,
       "recommended_weight_pct": 16.0,
       "entry_strategy": "รอจังหวะพักตัวแนวรับ 4.35–4.60 บาท (ใกล้ EMA20/50 ที่ 4.41/4.37) เนื่องจากราคาเพิ่งดีดแรง +14.8% ใน 1 เดือนจน RSI(14) อยู่ที่ 75.5",
-      "latest_price": 4.82,
-      "price_date": "2026-12-04",
+      "latest_price": 5.2,
+      "price_date": "2026-12-18",
       "returns_pct": {
-        "1m": 14.76,
-        "3m": 15.31,
-        "6m": -3.6,
-        "1y": -9.91,
+        "1m": 25.0,
+        "3m": 22.07,
+        "6m": 7.44,
+        "1y": 1.96,
         "ytd_set": -4.55,
         "ref_dates": {
           "1m": "2026-11-04",
@@ -2987,7 +2994,7 @@
       "week52": {
         "high": 5.7,
         "low": 3.84,
-        "distance_from_high_pct": -15.44,
+        "distance_from_high_pct": -8.77,
         "distance_from_low_pct": 25.52
       },
       "liquidity": {
@@ -3003,34 +3010,6 @@
         "free_float_as_of": "2026-03-13"
       },
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 5.0
-        },
-        {
-          "date": "2026-06-05",
-          "close": 4.94
-        },
-        {
-          "date": "2026-06-08",
-          "close": 4.82
-        },
-        {
-          "date": "2026-06-09",
-          "close": 4.76
-        },
-        {
-          "date": "2026-06-10",
-          "close": 4.76
-        },
-        {
-          "date": "2026-06-11",
-          "close": 4.8
-        },
-        {
-          "date": "2026-06-12",
-          "close": 4.84
-        },
         {
           "date": "2026-06-15",
           "close": 4.84
@@ -3506,18 +3485,46 @@
         {
           "date": "2026-12-04",
           "close": 4.82
+        },
+        {
+          "date": "2026-12-08",
+          "close": 4.84
+        },
+        {
+          "date": "2026-12-09",
+          "close": 4.82
+        },
+        {
+          "date": "2026-12-11",
+          "close": 4.86
+        },
+        {
+          "date": "2026-12-14",
+          "close": 4.9
+        },
+        {
+          "date": "2026-12-15",
+          "close": 5.22
+        },
+        {
+          "date": "2026-12-17",
+          "close": 5.2
+        },
+        {
+          "date": "2026-12-18",
+          "close": 5.2
         }
       ],
       "technicals": {
         "bars_used": 484,
         "history_start_date": "2024-12-04",
-        "ema20": 4.41,
-        "ema50": 4.37,
-        "ema200": 4.69,
+        "ema20": 4.73,
+        "ema50": 4.53,
+        "ema200": 4.71,
         "above_ema20": true,
         "above_ema50": true,
         "above_ema200": true,
-        "rsi14": 75.51,
+        "rsi14": 82.07,
         "macd": {
           "fast": 12,
           "slow": 26,
@@ -3547,7 +3554,9 @@
           "max_drawdown_1y_pct": -30.45,
           "max_drawdown_1y_peak_date": "2026-02-19",
           "max_drawdown_1y_trough_date": "2026-03-27"
-        }
+        },
+        "volatility_6m_ann_pct": 28.5,
+        "max_drawdown_6m_pct": -16.67
       },
       "fundamentals": {
         "latest_financial_period": "9M_2026 (2026-09-30)",
@@ -3675,8 +3684,8 @@
         "consensus_source": "Settrade IAA Consensus (live scrape 2026-12-04) & Yahoo Finance QuoteSummary"
       },
       "snapshot_metrics": {
-        "latest_price_thb": 4.82,
-        "price_date": "2026-12-04",
+        "latest_price_thb": 5.2,
+        "price_date": "2026-12-18",
         "market_cap_b_thb": 4.18,
         "pe_trailing_set": 12.3,
         "pbv_set": 1.19,
@@ -3882,13 +3891,13 @@
       "audit_score_10": 7.8,
       "recommended_weight_pct": 14.0,
       "entry_strategy": "ทยอยสะสมกรอบ 11.60–12.30 บาท (ใกล้ EMA20/50 ที่ 11.97/12.29, RSI สมดุล 54.1) จำกัดน้ำหนักไม่เกิน 14–15% เพราะ Beta 1.55 และ Vol 6M 42.5%",
-      "latest_price": 12.2,
-      "price_date": "2026-12-04",
+      "latest_price": 11.9,
+      "price_date": "2026-12-18",
       "returns_pct": {
-        "1m": 5.17,
-        "3m": -9.63,
-        "6m": -12.86,
-        "1y": 8.93,
+        "1m": -2.46,
+        "3m": -7.03,
+        "6m": -11.19,
+        "1y": 7.21,
         "ytd_set": 9.63,
         "ref_dates": {
           "1m": "2026-11-04",
@@ -3900,7 +3909,7 @@
       "week52": {
         "high": 16.8,
         "low": 9.9,
-        "distance_from_high_pct": -27.38,
+        "distance_from_high_pct": -29.17,
         "distance_from_low_pct": 23.23
       },
       "liquidity": {
@@ -3916,34 +3925,6 @@
         "free_float_as_of": "2026-03-16"
       },
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 14.0
-        },
-        {
-          "date": "2026-06-05",
-          "close": 14.0
-        },
-        {
-          "date": "2026-06-08",
-          "close": 13.2
-        },
-        {
-          "date": "2026-06-09",
-          "close": 12.9
-        },
-        {
-          "date": "2026-06-10",
-          "close": 12.1
-        },
-        {
-          "date": "2026-06-11",
-          "close": 12.8
-        },
-        {
-          "date": "2026-06-12",
-          "close": 13.5
-        },
         {
           "date": "2026-06-15",
           "close": 13.4
@@ -4419,18 +4400,46 @@
         {
           "date": "2026-12-04",
           "close": 12.2
+        },
+        {
+          "date": "2026-12-08",
+          "close": 12.05
+        },
+        {
+          "date": "2026-12-09",
+          "close": 12.35
+        },
+        {
+          "date": "2026-12-11",
+          "close": 11.95
+        },
+        {
+          "date": "2026-12-14",
+          "close": 11.95
+        },
+        {
+          "date": "2026-12-15",
+          "close": 12.05
+        },
+        {
+          "date": "2026-12-17",
+          "close": 11.9
+        },
+        {
+          "date": "2026-12-18",
+          "close": 11.9
         }
       ],
       "technicals": {
         "bars_used": 484,
         "history_start_date": "2024-12-04",
-        "ema20": 11.97,
-        "ema50": 12.29,
-        "ema200": 12.63,
+        "ema20": 11.99,
+        "ema50": 12.22,
+        "ema200": 12.61,
         "above_ema20": true,
         "above_ema50": false,
         "above_ema200": false,
-        "rsi14": 54.07,
+        "rsi14": 47.01,
         "macd": {
           "fast": 12,
           "slow": 26,
@@ -4460,7 +4469,9 @@
           "max_drawdown_1y_pct": -32.53,
           "max_drawdown_1y_peak_date": "2026-07-21",
           "max_drawdown_1y_trough_date": "2026-11-03"
-        }
+        },
+        "volatility_6m_ann_pct": 39.49,
+        "max_drawdown_6m_pct": -32.53
       },
       "fundamentals": {
         "latest_financial_period": "9M_2026 (2026-09-30)",
@@ -4590,8 +4601,8 @@
         "consensus_source": "Settrade IAA Consensus (live scrape 2026-12-04) & Yahoo Finance QuoteSummary"
       },
       "snapshot_metrics": {
-        "latest_price_thb": 12.2,
-        "price_date": "2026-12-04",
+        "latest_price_thb": 11.9,
+        "price_date": "2026-12-18",
         "market_cap_b_thb": 8.47,
         "pe_trailing_set": 12.69,
         "pbv_set": 1.99,
@@ -4797,13 +4808,13 @@
       "audit_score_10": 8.2,
       "recommended_weight_pct": 12.0,
       "entry_strategy": "ทยอยสะสมอย่างใจเย็นด้วย Limit Order กรอบ 10.20–10.70 บาท จำกัดน้ำหนัก 12% เพราะสภาพคล่องบาง (2.11 ลบ./วัน)",
-      "latest_price": 10.7,
-      "price_date": "2026-12-04",
+      "latest_price": 10.45,
+      "price_date": "2026-12-18",
       "returns_pct": {
-        "1m": 3.88,
-        "3m": 3.88,
-        "6m": -3.6,
-        "1y": 3.88,
+        "1m": 0.0,
+        "3m": 1.46,
+        "6m": -3.24,
+        "1y": 3.47,
         "ytd_set": 1.94,
         "ref_dates": {
           "1m": "2026-11-04",
@@ -4815,7 +4826,7 @@
       "week52": {
         "high": 13.6,
         "low": 9.95,
-        "distance_from_high_pct": -21.32,
+        "distance_from_high_pct": -23.16,
         "distance_from_low_pct": 7.54
       },
       "liquidity": {
@@ -4831,34 +4842,6 @@
         "free_float_as_of": "2026-03-20"
       },
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 11.1
-        },
-        {
-          "date": "2026-06-05",
-          "close": 11.0
-        },
-        {
-          "date": "2026-06-08",
-          "close": 10.9
-        },
-        {
-          "date": "2026-06-09",
-          "close": 10.9
-        },
-        {
-          "date": "2026-06-10",
-          "close": 10.6
-        },
-        {
-          "date": "2026-06-11",
-          "close": 10.8
-        },
-        {
-          "date": "2026-06-12",
-          "close": 10.8
-        },
         {
           "date": "2026-06-15",
           "close": 10.8
@@ -5334,18 +5317,46 @@
         {
           "date": "2026-12-04",
           "close": 10.7
+        },
+        {
+          "date": "2026-12-08",
+          "close": 10.7
+        },
+        {
+          "date": "2026-12-09",
+          "close": 10.6
+        },
+        {
+          "date": "2026-12-11",
+          "close": 10.55
+        },
+        {
+          "date": "2026-12-14",
+          "close": 10.55
+        },
+        {
+          "date": "2026-12-15",
+          "close": 10.5
+        },
+        {
+          "date": "2026-12-17",
+          "close": 10.5
+        },
+        {
+          "date": "2026-12-18",
+          "close": 10.45
         }
       ],
       "technicals": {
         "bars_used": 484,
         "history_start_date": "2024-12-04",
-        "ema20": 10.36,
-        "ema50": 10.38,
-        "ema200": 10.9,
+        "ema20": 10.45,
+        "ema50": 10.42,
+        "ema200": 10.87,
         "above_ema20": true,
         "above_ema50": true,
         "above_ema200": false,
-        "rsi14": 67.04,
+        "rsi14": 51.5,
         "macd": {
           "fast": 12,
           "slow": 26,
@@ -5375,7 +5386,9 @@
           "max_drawdown_1y_pct": -24.63,
           "max_drawdown_1y_peak_date": "2026-02-26",
           "max_drawdown_1y_trough_date": "2026-09-03"
-        }
+        },
+        "volatility_6m_ann_pct": 20.14,
+        "max_drawdown_6m_pct": -14.41
       },
       "fundamentals": {
         "latest_financial_period": "9M_2026 (2026-09-30)",
@@ -5493,8 +5506,8 @@
         "consensus_source": "Settrade IAA Consensus (live scrape 2026-12-04) & Yahoo Finance QuoteSummary"
       },
       "snapshot_metrics": {
-        "latest_price_thb": 10.7,
-        "price_date": "2026-12-04",
+        "latest_price_thb": 10.45,
+        "price_date": "2026-12-18",
         "market_cap_b_thb": 4.28,
         "pe_trailing_set": 8.11,
         "pbv_set": 1.88,
@@ -5700,13 +5713,13 @@
       "audit_score_10": 7.1,
       "recommended_weight_pct": 0.0,
       "entry_strategy": "เฝ้าติดตาม (ยังไม่เข้าพอร์ตหลักจนกว่างบ Q4/2569–Q1/2570 ยืนยันว่ารายได้และ GPM กลับมาทรงตัว/โต YoY และราคาหยุดทำจุดต่ำสุดใหม่)",
-      "latest_price": 9.92,
-      "price_date": "2026-12-04",
+      "latest_price": 9.98,
+      "price_date": "2026-12-18",
       "returns_pct": {
-        "1m": -4.62,
-        "3m": -10.63,
-        "6m": -16.64,
-        "1y": -39.14,
+        "1m": 1.22,
+        "3m": -7.59,
+        "6m": -13.97,
+        "1y": -37.62,
         "ytd_set": -39.64,
         "ref_dates": {
           "1m": "2026-11-04",
@@ -5718,7 +5731,7 @@
       "week52": {
         "high": 17.0,
         "low": 9.54,
-        "distance_from_high_pct": -41.65,
+        "distance_from_high_pct": -41.29,
         "distance_from_low_pct": 3.98
       },
       "liquidity": {
@@ -5734,34 +5747,6 @@
         "free_float_as_of": "2026-03-10"
       },
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 11.9
-        },
-        {
-          "date": "2026-06-05",
-          "close": 11.6
-        },
-        {
-          "date": "2026-06-08",
-          "close": 11.6
-        },
-        {
-          "date": "2026-06-09",
-          "close": 11.6
-        },
-        {
-          "date": "2026-06-10",
-          "close": 11.5
-        },
-        {
-          "date": "2026-06-11",
-          "close": 11.5
-        },
-        {
-          "date": "2026-06-12",
-          "close": 11.6
-        },
         {
           "date": "2026-06-15",
           "close": 11.6
@@ -6237,18 +6222,46 @@
         {
           "date": "2026-12-04",
           "close": 9.92
+        },
+        {
+          "date": "2026-12-08",
+          "close": 9.96
+        },
+        {
+          "date": "2026-12-09",
+          "close": 10.05
+        },
+        {
+          "date": "2026-12-11",
+          "close": 9.94
+        },
+        {
+          "date": "2026-12-14",
+          "close": 9.98
+        },
+        {
+          "date": "2026-12-15",
+          "close": 9.98
+        },
+        {
+          "date": "2026-12-17",
+          "close": 9.96
+        },
+        {
+          "date": "2026-12-18",
+          "close": 9.98
         }
       ],
       "technicals": {
         "bars_used": 484,
         "history_start_date": "2024-12-04",
-        "ema20": 9.91,
-        "ema50": 10.27,
-        "ema200": 12.18,
+        "ema20": 9.95,
+        "ema50": 10.2,
+        "ema200": 12.02,
         "above_ema20": true,
         "above_ema50": false,
         "above_ema200": false,
-        "rsi14": 46.57,
+        "rsi14": 49.71,
         "macd": {
           "fast": 12,
           "slow": 26,
@@ -6278,7 +6291,9 @@
           "max_drawdown_1y_pct": -43.88,
           "max_drawdown_1y_peak_date": "2025-12-26",
           "max_drawdown_1y_trough_date": "2026-11-23"
-        }
+        },
+        "volatility_6m_ann_pct": 20.77,
+        "max_drawdown_6m_pct": -27.18
       },
       "fundamentals": {
         "latest_financial_period": "9M_2026 (2026-09-30)",
@@ -6396,8 +6411,8 @@
         "consensus_source": "Settrade IAA Consensus (live scrape 2026-12-04) & Yahoo Finance QuoteSummary"
       },
       "snapshot_metrics": {
-        "latest_price_thb": 9.92,
-        "price_date": "2026-12-04",
+        "latest_price_thb": 9.98,
+        "price_date": "2026-12-18",
         "market_cap_b_thb": 2.98,
         "pe_trailing_set": 8.31,
         "pbv_set": 2.08,
@@ -6603,13 +6618,13 @@
       "audit_score_10": 7.0,
       "recommended_weight_pct": 0.0,
       "entry_strategy": "เฝ้าติดตาม (รอประเมินเข้าซื้อหากราคาย่อลงต่ำกว่า 3.60–3.80 บาท หรือ CFO ฟื้นตัวชัดเจนและไม่ถูกกระทบหนักจากภาษีนำเข้าสหรัฐฯ)",
-      "latest_price": 4.2,
-      "price_date": "2026-12-04",
+      "latest_price": 4.18,
+      "price_date": "2026-12-18",
       "returns_pct": {
-        "1m": -0.47,
-        "3m": 1.94,
-        "6m": 19.32,
-        "1y": -4.55,
+        "1m": -2.79,
+        "3m": 2.45,
+        "6m": 17.42,
+        "1y": -5.43,
         "ytd_set": 1.46,
         "ref_dates": {
           "1m": "2026-11-04",
@@ -6621,7 +6636,7 @@
       "week52": {
         "high": 4.68,
         "low": 3.32,
-        "distance_from_high_pct": -10.26,
+        "distance_from_high_pct": -10.68,
         "distance_from_low_pct": 26.51
       },
       "liquidity": {
@@ -6637,34 +6652,6 @@
         "free_float_as_of": "2026-03-05"
       },
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 3.52
-        },
-        {
-          "date": "2026-06-05",
-          "close": 3.54
-        },
-        {
-          "date": "2026-06-08",
-          "close": 3.52
-        },
-        {
-          "date": "2026-06-09",
-          "close": 3.5
-        },
-        {
-          "date": "2026-06-10",
-          "close": 3.48
-        },
-        {
-          "date": "2026-06-11",
-          "close": 3.48
-        },
-        {
-          "date": "2026-06-12",
-          "close": 3.46
-        },
         {
           "date": "2026-06-15",
           "close": 3.56
@@ -7140,18 +7127,46 @@
         {
           "date": "2026-12-04",
           "close": 4.2
+        },
+        {
+          "date": "2026-12-08",
+          "close": 4.16
+        },
+        {
+          "date": "2026-12-09",
+          "close": 4.18
+        },
+        {
+          "date": "2026-12-11",
+          "close": 4.26
+        },
+        {
+          "date": "2026-12-14",
+          "close": 4.28
+        },
+        {
+          "date": "2026-12-15",
+          "close": 4.26
+        },
+        {
+          "date": "2026-12-17",
+          "close": 4.2
+        },
+        {
+          "date": "2026-12-18",
+          "close": 4.18
         }
       ],
       "technicals": {
         "bars_used": 484,
         "history_start_date": "2024-12-04",
-        "ema20": 4.19,
-        "ema50": 4.18,
+        "ema20": 4.2,
+        "ema50": 4.19,
         "ema200": 4.11,
         "above_ema20": true,
         "above_ema50": true,
         "above_ema200": true,
-        "rsi14": 51.16,
+        "rsi14": 47.44,
         "macd": {
           "fast": 12,
           "slow": 26,
@@ -7181,7 +7196,9 @@
           "max_drawdown_1y_pct": -27.71,
           "max_drawdown_1y_peak_date": "2026-02-17",
           "max_drawdown_1y_trough_date": "2026-03-19"
-        }
+        },
+        "volatility_6m_ann_pct": 18.76,
+        "max_drawdown_6m_pct": -5.12
       },
       "fundamentals": {
         "latest_financial_period": "9M_2026 (2026-09-30)",
@@ -7311,8 +7328,8 @@
         "consensus_source": "Settrade IAA Consensus (live scrape 2026-12-04) & Yahoo Finance QuoteSummary"
       },
       "snapshot_metrics": {
-        "latest_price_thb": 4.2,
-        "price_date": "2026-12-04",
+        "latest_price_thb": 4.18,
+        "price_date": "2026-12-18",
         "market_cap_b_thb": 8.93,
         "pe_trailing_set": 13.75,
         "pbv_set": 1.85,
@@ -7519,12 +7536,12 @@
       "recommended_weight_pct": 0.0,
       "entry_strategy": "คัดออกจากการลงทุนในพอร์ตหลักจนกว่า กทท. จะเปิดประมูลและ NYT ชนะต่อสัญญาสัมปทานท่าเรือ A5 ระยะยาวอย่างเป็นทางการพร้อมทราบเงื่อนไขส่วนแบ่งรายได้",
       "latest_price": 4.04,
-      "price_date": "2026-12-04",
+      "price_date": "2026-12-18",
       "returns_pct": {
-        "1m": 4.66,
-        "3m": 3.59,
+        "1m": 3.59,
+        "3m": 4.12,
         "6m": 7.45,
-        "1y": 36.49,
+        "1y": 39.31,
         "ytd_set": 30.92,
         "ref_dates": {
           "1m": "2026-11-04",
@@ -7535,7 +7552,7 @@
       },
       "week52": {
         "high": 4.58,
-        "low": 2.9,
+        "low": 2.92,
         "distance_from_high_pct": -11.79,
         "distance_from_low_pct": 39.31
       },
@@ -7552,34 +7569,6 @@
         "free_float_as_of": "2026-03-06"
       },
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 3.76
-        },
-        {
-          "date": "2026-06-05",
-          "close": 3.74
-        },
-        {
-          "date": "2026-06-08",
-          "close": 3.72
-        },
-        {
-          "date": "2026-06-09",
-          "close": 3.74
-        },
-        {
-          "date": "2026-06-10",
-          "close": 3.68
-        },
-        {
-          "date": "2026-06-11",
-          "close": 3.68
-        },
-        {
-          "date": "2026-06-12",
-          "close": 3.7
-        },
         {
           "date": "2026-06-15",
           "close": 3.76
@@ -8055,18 +8044,46 @@
         {
           "date": "2026-12-04",
           "close": 4.04
+        },
+        {
+          "date": "2026-12-08",
+          "close": 4.06
+        },
+        {
+          "date": "2026-12-09",
+          "close": 4.08
+        },
+        {
+          "date": "2026-12-11",
+          "close": 4.06
+        },
+        {
+          "date": "2026-12-14",
+          "close": 4.04
+        },
+        {
+          "date": "2026-12-15",
+          "close": 4.02
+        },
+        {
+          "date": "2026-12-17",
+          "close": 4.02
+        },
+        {
+          "date": "2026-12-18",
+          "close": 4.04
         }
       ],
       "technicals": {
         "bars_used": 484,
         "history_start_date": "2024-12-04",
-        "ema20": 3.92,
-        "ema50": 3.91,
-        "ema200": 3.8,
+        "ema20": 3.98,
+        "ema50": 3.94,
+        "ema200": 3.81,
         "above_ema20": true,
         "above_ema50": true,
         "above_ema200": true,
-        "rsi14": 73.32,
+        "rsi14": 64.86,
         "macd": {
           "fast": 12,
           "slow": 26,
@@ -8096,7 +8113,9 @@
           "max_drawdown_1y_pct": -20.7,
           "max_drawdown_1y_peak_date": "2026-04-08",
           "max_drawdown_1y_trough_date": "2026-05-28"
-        }
+        },
+        "volatility_6m_ann_pct": 15.2,
+        "max_drawdown_6m_pct": -9.57
       },
       "fundamentals": {
         "latest_financial_period": "9M_2026 (2026-09-30)",
@@ -8228,7 +8247,7 @@
       },
       "snapshot_metrics": {
         "latest_price_thb": 4.04,
-        "price_date": "2026-12-04",
+        "price_date": "2026-12-18",
         "market_cap_b_thb": 5.01,
         "pe_trailing_set": 7.26,
         "pbv_set": 1.45,
@@ -8309,13 +8328,13 @@
       "audit_score_10": 4.2,
       "recommended_weight_pct": 0.0,
       "entry_strategy": "คัดออกจากการลงทุนในพอร์ตหลักจนกว่าธุรกิจหลัก OEM จะหยุดขาดทุน สภาพคล่องซื้อขายดีขึ้น ลดหนี้ธนาคารสุทธิต่ำกว่า 0.5x Equity และกลับมาจ่ายปันผลได้จริง",
-      "latest_price": 7.86,
-      "price_date": "2026-12-04",
+      "latest_price": 7.84,
+      "price_date": "2026-12-18",
       "returns_pct": {
-        "1m": 17.31,
-        "3m": 9.17,
-        "6m": 16.44,
-        "1y": 31.0,
+        "1m": 5.38,
+        "3m": 7.4,
+        "6m": 16.15,
+        "1y": 30.67,
         "ytd_set": 30.76,
         "ref_dates": {
           "1m": "2026-11-04",
@@ -8327,7 +8346,7 @@
       "week52": {
         "high": 8.85,
         "low": 5.5,
-        "distance_from_high_pct": -11.19,
+        "distance_from_high_pct": -11.41,
         "distance_from_low_pct": 42.91
       },
       "liquidity": {
@@ -8343,34 +8362,6 @@
         "free_float_as_of": "2026-03-05"
       },
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 6.75
-        },
-        {
-          "date": "2026-06-05",
-          "close": 6.75
-        },
-        {
-          "date": "2026-06-08",
-          "close": 6.65
-        },
-        {
-          "date": "2026-06-09",
-          "close": 6.7
-        },
-        {
-          "date": "2026-06-10",
-          "close": 6.7
-        },
-        {
-          "date": "2026-06-11",
-          "close": 6.5
-        },
-        {
-          "date": "2026-06-12",
-          "close": 6.6
-        },
         {
           "date": "2026-06-15",
           "close": 6.75
@@ -8846,18 +8837,46 @@
         {
           "date": "2026-12-04",
           "close": 7.86
+        },
+        {
+          "date": "2026-12-08",
+          "close": 7.86
+        },
+        {
+          "date": "2026-12-09",
+          "close": 7.84
+        },
+        {
+          "date": "2026-12-11",
+          "close": 7.8
+        },
+        {
+          "date": "2026-12-14",
+          "close": 7.86
+        },
+        {
+          "date": "2026-12-15",
+          "close": 7.84
+        },
+        {
+          "date": "2026-12-17",
+          "close": 7.84
+        },
+        {
+          "date": "2026-12-18",
+          "close": 7.84
         }
       ],
       "technicals": {
         "bars_used": 484,
         "history_start_date": "2024-12-04",
-        "ema20": 7.57,
-        "ema50": 7.33,
-        "ema200": 6.94,
+        "ema20": 7.71,
+        "ema50": 7.46,
+        "ema200": 7.0,
         "above_ema20": true,
         "above_ema50": true,
         "above_ema200": true,
-        "rsi14": 78.49,
+        "rsi14": 71.55,
         "macd": {
           "fast": 12,
           "slow": 26,
@@ -8887,7 +8906,9 @@
           "max_drawdown_1y_pct": -25.14,
           "max_drawdown_1y_peak_date": "2026-08-07",
           "max_drawdown_1y_trough_date": "2026-10-07"
-        }
+        },
+        "volatility_6m_ann_pct": 33.8,
+        "max_drawdown_6m_pct": -25.14
       },
       "fundamentals": {
         "latest_financial_period": "9M_2026 (2026-09-30)",
@@ -9006,8 +9027,8 @@
         "consensus_source": "Settrade IAA Consensus (live scrape 2026-12-04) & Yahoo Finance QuoteSummary"
       },
       "snapshot_metrics": {
-        "latest_price_thb": 7.86,
-        "price_date": "2026-12-04",
+        "latest_price_thb": 7.84,
+        "price_date": "2026-12-18",
         "market_cap_b_thb": 2.85,
         "pe_trailing_set": 6.43,
         "pbv_set": 0.49,

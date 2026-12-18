@@ -2,7 +2,7 @@
   "metadata": {
     "generated_at": "2026-12-05T10:15:00+07:00",
     "analyst_role": "Intrinsic Valuation & Moat Analyst",
-    "data_as_of_date": "2026-12-04",
+    "data_as_of_date": "2026-12-18",
     "current_thai_year": 2569,
     "next_year_spotlight": "FY2027E (ปี 2570)",
     "investment_horizon": "3–5+ years (FY2027E–FY2031E / ปี 2570–2574)",
@@ -17,8 +17,8 @@
       "returns_1y_pct": 15.19,
       "returns_6m_pct": -8.0
     },
-    "last_verified_at": "2026-12-07T18:35:00+07:00",
-    "market_status_note": "ตรวจทานล่าสุด 7 ธ.ค. 2569: ตลาดหลักทรัพย์ฯ ปิดทำการวันจันทร์ที่ 7 ธ.ค. 2569 (วันหยุดชดเชยวันพ่อแห่งชาติ) เปิดซื้อขายปกติอังคารที่ 8 ธ.ค. 2569 ราคาปิดล่าสุดจึงยังคงเป็นข้อมูล 4 ธ.ค. 2569; ตลท. ใช้มาตรการ Uptick Rule ชั่วคราว 30 พ.ย.–30 ธ.ค. 2569 และติดตามผลประชุม Fed วันที่ 8–9 ธ.ค. 2569"
+    "last_verified_at": "2026-12-18T14:45:00+07:00",
+    "market_status_note": "อัปเดตล่าสุด 18 ธ.ค. 2569 (ระหว่างวัน/14:40 น.): ดัชนี SET ปรับตัวลงมาอยู่ที่ 1,439.41 จุด (หลุดแนวรับ 1,450 จุด) จึงเข้าเกณฑ์นโยบายเงินสดเชิงรุก (เพิ่มเงินสดสำรองเป็น 20%–25% และชะลอไม้ 2–3 หุ้น Beta สูง); ตลท. ขยายเวลามาตรการ Uptick Rule ต่อไปอีก 6 เดือนถึง 30 มิ.ย. 2570 และติดตามประชุม กนง. รอบ 23 ธ.ค. 2569"
   },
   "wacc_assumptions": {
     "risk_free_rate_pct": 1.9,
@@ -41,13 +41,13 @@
   },
   "set_index_reference": {
     "symbol": "^SET.BK",
-    "latest_price": 1467.22,
-    "price_date": "2026-12-04",
+    "latest_price": 1439.41,
+    "price_date": "2026-12-18",
     "pe_trailing": 13.73,
     "pbv": 1.35,
     "dividend_yield_pct": 4.32,
     "returns_1y_pct": 15.19,
-    "returns_6m_pct": -8.0
+    "returns_6m_pct": -9.57
   },
   "recommended_portfolio": {
     "structure": "Top 6 Core Long-Term Compounders & Value Anchors (90%) + Cash Reserve / Dry Powder (10%) = 100%",
@@ -60,9 +60,9 @@
         "sector_th": "สื่อสารและโครงสร้างพื้นฐานดิจิทัล",
         "weight_pct": 20.0,
         "moat_rating": "Wide",
-        "current_price_thb": 331.0,
+        "current_price_thb": 329.0,
         "base_fair_value_thb": 388.96,
-        "margin_of_safety_pct": 14.9,
+        "margin_of_safety_pct": 15.42,
         "buy_zone_thb": [
           310.0,
           340.0
@@ -83,9 +83,9 @@
         "sector_th": "พาณิชย์และค้าปลีกจำเป็น",
         "weight_pct": 18.0,
         "moat_rating": "Wide",
-        "current_price_thb": 51.0,
+        "current_price_thb": 50.75,
         "base_fair_value_thb": 64.4,
-        "margin_of_safety_pct": 20.81,
+        "margin_of_safety_pct": 21.2,
         "buy_zone_thb": [
           47.0,
           54.0
@@ -106,9 +106,9 @@
         "sector_th": "การแพทย์และสุขภาพ",
         "weight_pct": 15.0,
         "moat_rating": "Wide",
-        "current_price_thb": 20.75,
+        "current_price_thb": 20.35,
         "base_fair_value_thb": 24.5,
-        "margin_of_safety_pct": 15.31,
+        "margin_of_safety_pct": 16.94,
         "buy_zone_thb": [
           18.5,
           21.0
@@ -129,9 +129,9 @@
         "sector_th": "พัฒนาอสังหาริมทรัพย์และศูนย์การค้า (Mixed-Use)",
         "weight_pct": 15.0,
         "moat_rating": "Wide",
-        "current_price_thb": 64.25,
+        "current_price_thb": 64.0,
         "base_fair_value_thb": 73.9,
-        "margin_of_safety_pct": 13.06,
+        "margin_of_safety_pct": 13.4,
         "buy_zone_thb": [
           57.0,
           64.5
@@ -152,9 +152,9 @@
         "sector_th": "พลังงานและสาธารณูปโภค (สำรวจและผลิตปิโตรเลียม)",
         "weight_pct": 12.0,
         "moat_rating": "Narrow-to-Wide",
-        "current_price_thb": 142.5,
+        "current_price_thb": 140.0,
         "base_fair_value_thb": 173.59,
-        "margin_of_safety_pct": 17.91,
+        "margin_of_safety_pct": 19.35,
         "buy_zone_thb": [
           128.0,
           145.0
@@ -175,9 +175,9 @@
         "sector_th": "ธนาคารพาณิชย์",
         "weight_pct": 10.0,
         "moat_rating": "Narrow-to-Wide",
-        "current_price_thb": 180.5,
+        "current_price_thb": 178.5,
         "base_fair_value_thb": 207.6,
-        "margin_of_safety_pct": 13.05,
+        "margin_of_safety_pct": 14.02,
         "buy_zone_thb": [
           165.0,
           182.0
@@ -213,7 +213,7 @@
       "weighted_beta_blume": 0.68,
       "weighted_regular_div_yield_equity_pct": 4.49,
       "weighted_regular_div_yield_total_port_pct": 4.19,
-      "weighted_margin_of_safety_pct": 16.04,
+      "weighted_margin_of_safety_pct": 16.86,
       "weighted_upside_to_base_fv_pct": 19.24,
       "weighted_forward_pe": 13.92,
       "scenario_expected_returns": {
@@ -332,50 +332,22 @@
       "tier": "core",
       "portfolio_weight_pct": 20.0,
       "portfolio_role": "Core Digital Infra Cash Cow & High-Yield Anchor (20%)",
-      "latest_price_thb": 331.0,
-      "price_date": "2026-12-04",
+      "latest_price_thb": 329.0,
+      "price_date": "2026-12-18",
       "week52_high_thb": 410.0,
-      "week52_low_thb": 304.0,
-      "distance_from_52w_high_pct": -19.27,
+      "week52_low_thb": 309.0,
+      "distance_from_52w_high_pct": -19.76,
       "returns_pct": {
-        "1m": -2.07,
-        "3m": -4.34,
-        "6m": -8.06,
-        "1y": 8.17,
+        "1m": -4.64,
+        "3m": -7.06,
+        "6m": -8.61,
+        "1y": 5.11,
         "3y": 49.77,
         "5y": 56.13
       },
       "beta_set_official": 0.55,
       "beta_blume_adjusted": 0.7,
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 360.0
-        },
-        {
-          "date": "2026-06-05",
-          "close": 361.0
-        },
-        {
-          "date": "2026-06-08",
-          "close": 358.0
-        },
-        {
-          "date": "2026-06-09",
-          "close": 359.0
-        },
-        {
-          "date": "2026-06-10",
-          "close": 354.0
-        },
-        {
-          "date": "2026-06-11",
-          "close": 359.0
-        },
-        {
-          "date": "2026-06-12",
-          "close": 366.0
-        },
         {
           "date": "2026-06-15",
           "close": 360.0
@@ -851,17 +823,45 @@
         {
           "date": "2026-12-04",
           "close": 331.0
+        },
+        {
+          "date": "2026-12-08",
+          "close": 333.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 330.0
+        },
+        {
+          "date": "2026-12-11",
+          "close": 328.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 335.0
+        },
+        {
+          "date": "2026-12-15",
+          "close": 335.0
+        },
+        {
+          "date": "2026-12-17",
+          "close": 331.0
+        },
+        {
+          "date": "2026-12-18",
+          "close": 329.0
         }
       ],
       "technical_indicators": {
-        "ema20": 334.84,
-        "ema50": 339.37,
-        "ema200": 345.06,
+        "ema20": 333.16,
+        "ema50": 337.46,
+        "ema200": 344.42,
         "above_ema20": false,
         "above_ema50": false,
         "above_ema200": false,
         "price_vs_ema200_pct": -4.08,
-        "rsi14": 42.71,
+        "rsi14": 42.67,
         "macd_12_26_9": {
           "macd": -2.0879,
           "signal": -1.9029,
@@ -877,7 +877,7 @@
         },
         "atr14_thb": 5.429,
         "atr14_pct_of_price": 1.64,
-        "volatility_6m_annualized_pct": 17.54,
+        "volatility_6m_annualized_pct": 17.34,
         "volatility_1y_annualized_pct": 21.37,
         "max_drawdown_6m_pct": -15.36,
         "max_drawdown_6m_peak_date": "2026-07-21",
@@ -1057,8 +1057,8 @@
         "base_fair_value_thb": 388.96,
         "bull_fair_value_thb": 443.01,
         "bear_fair_value_thb": 274.48,
-        "margin_of_safety_pct": 14.9,
-        "upside_to_base_fv_pct": 17.51,
+        "margin_of_safety_pct": 15.42,
+        "upside_to_base_fv_pct": 18.22,
         "target_mos_pct": 15.0,
         "buy_zone_thb": [
           310.0,
@@ -1467,50 +1467,22 @@
       "tier": "core",
       "portfolio_weight_pct": 18.0,
       "portfolio_role": "Dominant Consumer Infrastructure Compounder (18%)",
-      "latest_price_thb": 51.0,
-      "price_date": "2026-12-04",
+      "latest_price_thb": 50.75,
+      "price_date": "2026-12-18",
       "week52_high_thb": 54.5,
       "week52_low_thb": 40.5,
-      "distance_from_52w_high_pct": -6.42,
+      "distance_from_52w_high_pct": -6.88,
       "returns_pct": {
-        "1m": 15.91,
-        "3m": 10.27,
-        "6m": 10.87,
-        "1y": 18.6,
+        "1m": 1.91,
+        "3m": 12.15,
+        "6m": 10.93,
+        "1y": 15.34,
         "3y": -4.23,
         "5y": -12.82
       },
       "beta_set_official": 0.73,
       "beta_blume_adjusted": 0.82,
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 46.0
-        },
-        {
-          "date": "2026-06-05",
-          "close": 45.75
-        },
-        {
-          "date": "2026-06-08",
-          "close": 45.25
-        },
-        {
-          "date": "2026-06-09",
-          "close": 45.5
-        },
-        {
-          "date": "2026-06-10",
-          "close": 45.25
-        },
-        {
-          "date": "2026-06-11",
-          "close": 44.75
-        },
-        {
-          "date": "2026-06-12",
-          "close": 45.5
-        },
         {
           "date": "2026-06-15",
           "close": 45.75
@@ -1986,17 +1958,45 @@
         {
           "date": "2026-12-04",
           "close": 51.0
+        },
+        {
+          "date": "2026-12-08",
+          "close": 51.25
+        },
+        {
+          "date": "2026-12-09",
+          "close": 50.75
+        },
+        {
+          "date": "2026-12-11",
+          "close": 51.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 51.25
+        },
+        {
+          "date": "2026-12-15",
+          "close": 51.0
+        },
+        {
+          "date": "2026-12-17",
+          "close": 50.75
+        },
+        {
+          "date": "2026-12-18",
+          "close": 50.75
         }
       ],
       "technical_indicators": {
-        "ema20": 49.38,
-        "ema50": 47.5,
-        "ema200": 46.55,
+        "ema20": 50.17,
+        "ema50": 48.34,
+        "ema200": 46.81,
         "above_ema20": true,
         "above_ema50": true,
         "above_ema200": true,
         "price_vs_ema200_pct": 9.56,
-        "rsi14": 68.37,
+        "rsi14": 61.38,
         "macd_12_26_9": {
           "macd": 1.3611,
           "signal": 1.4489,
@@ -2012,7 +2012,7 @@
         },
         "atr14_thb": 1.077,
         "atr14_pct_of_price": 2.11,
-        "volatility_6m_annualized_pct": 19.78,
+        "volatility_6m_annualized_pct": 19.56,
         "volatility_1y_annualized_pct": 25.36,
         "max_drawdown_6m_pct": -14.21,
         "max_drawdown_6m_peak_date": "2026-08-05",
@@ -2183,8 +2183,8 @@
         "base_fair_value_thb": 64.4,
         "bull_fair_value_thb": 74.36,
         "bear_fair_value_thb": 44.89,
-        "margin_of_safety_pct": 20.81,
-        "upside_to_base_fv_pct": 26.27,
+        "margin_of_safety_pct": 21.2,
+        "upside_to_base_fv_pct": 26.9,
         "target_mos_pct": 20.0,
         "buy_zone_thb": [
           47.0,
@@ -2591,50 +2591,22 @@
       "tier": "core",
       "portfolio_weight_pct": 15.0,
       "portfolio_role": "Defensive Healthcare Network Anchor (15%)",
-      "latest_price_thb": 20.75,
-      "price_date": "2026-12-04",
+      "latest_price_thb": 20.35,
+      "price_date": "2026-12-18",
       "week52_high_thb": 22.4,
       "week52_low_thb": 17.4,
-      "distance_from_52w_high_pct": -7.37,
+      "distance_from_52w_high_pct": -9.15,
       "returns_pct": {
-        "1m": 4.8,
-        "3m": 1.72,
-        "6m": 14.01,
-        "1y": 10.37,
+        "1m": -0.49,
+        "3m": 2.26,
+        "6m": 11.81,
+        "1y": 7.11,
         "3y": -20.95,
         "5y": -8.59
       },
       "beta_set_official": 0.51,
       "beta_blume_adjusted": 0.67,
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 18.2
-        },
-        {
-          "date": "2026-06-05",
-          "close": 18.4
-        },
-        {
-          "date": "2026-06-08",
-          "close": 18.2
-        },
-        {
-          "date": "2026-06-09",
-          "close": 18.1
-        },
-        {
-          "date": "2026-06-10",
-          "close": 18.0
-        },
-        {
-          "date": "2026-06-11",
-          "close": 17.9
-        },
-        {
-          "date": "2026-06-12",
-          "close": 18.0
-        },
         {
           "date": "2026-06-15",
           "close": 18.2
@@ -3110,17 +3082,45 @@
         {
           "date": "2026-12-04",
           "close": 20.75
+        },
+        {
+          "date": "2026-12-08",
+          "close": 21.2
+        },
+        {
+          "date": "2026-12-09",
+          "close": 20.85
+        },
+        {
+          "date": "2026-12-11",
+          "close": 20.9
+        },
+        {
+          "date": "2026-12-14",
+          "close": 20.8
+        },
+        {
+          "date": "2026-12-15",
+          "close": 20.7
+        },
+        {
+          "date": "2026-12-17",
+          "close": 20.55
+        },
+        {
+          "date": "2026-12-18",
+          "close": 20.35
         }
       ],
       "technical_indicators": {
-        "ema20": 20.48,
-        "ema50": 20.11,
-        "ema200": 19.77,
-        "above_ema20": true,
+        "ema20": 20.6,
+        "ema50": 20.26,
+        "ema200": 19.81,
+        "above_ema20": false,
         "above_ema50": true,
         "above_ema200": true,
         "price_vs_ema200_pct": 4.94,
-        "rsi14": 57.98,
+        "rsi14": 46.69,
         "macd_12_26_9": {
           "macd": 0.2456,
           "signal": 0.2615,
@@ -3136,7 +3136,7 @@
         },
         "atr14_thb": 0.359,
         "atr14_pct_of_price": 1.73,
-        "volatility_6m_annualized_pct": 19.51,
+        "volatility_6m_annualized_pct": 19.77,
         "volatility_1y_annualized_pct": 21.94,
         "max_drawdown_6m_pct": -8.25,
         "max_drawdown_6m_peak_date": "2026-09-03",
@@ -3315,8 +3315,8 @@
         "base_fair_value_thb": 24.5,
         "bull_fair_value_thb": 27.78,
         "bear_fair_value_thb": 17.3,
-        "margin_of_safety_pct": 15.31,
-        "upside_to_base_fv_pct": 18.07,
+        "margin_of_safety_pct": 16.94,
+        "upside_to_base_fv_pct": 20.39,
         "target_mos_pct": 15.0,
         "buy_zone_thb": [
           18.5,
@@ -3724,50 +3724,22 @@
       "tier": "core",
       "portfolio_weight_pct": 15.0,
       "portfolio_role": "Prime Real-Asset Mixed-Use Compounder & Inflation Hedge (15%)",
-      "latest_price_thb": 64.25,
-      "price_date": "2026-12-04",
+      "latest_price_thb": 64.0,
+      "price_date": "2026-12-18",
       "week52_high_thb": 70.5,
-      "week52_low_thb": 52.25,
-      "distance_from_52w_high_pct": -8.87,
+      "week52_low_thb": 53.75,
+      "distance_from_52w_high_pct": -9.22,
       "returns_pct": {
-        "1m": -1.15,
-        "3m": -0.77,
-        "6m": -0.39,
-        "1y": 21.23,
+        "1m": -3.4,
+        "3m": 0.0,
+        "6m": -2.29,
+        "1y": 18.52,
         "3y": -4.81,
         "5y": 20.66
       },
       "beta_set_official": 0.73,
       "beta_blume_adjusted": 0.82,
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 64.5
-        },
-        {
-          "date": "2026-06-05",
-          "close": 64.75
-        },
-        {
-          "date": "2026-06-08",
-          "close": 64.25
-        },
-        {
-          "date": "2026-06-09",
-          "close": 64.5
-        },
-        {
-          "date": "2026-06-10",
-          "close": 64.0
-        },
-        {
-          "date": "2026-06-11",
-          "close": 63.5
-        },
-        {
-          "date": "2026-06-12",
-          "close": 65.5
-        },
         {
           "date": "2026-06-15",
           "close": 65.5
@@ -4243,17 +4215,45 @@
         {
           "date": "2026-12-04",
           "close": 64.25
+        },
+        {
+          "date": "2026-12-08",
+          "close": 65.5
+        },
+        {
+          "date": "2026-12-09",
+          "close": 65.25
+        },
+        {
+          "date": "2026-12-11",
+          "close": 64.75
+        },
+        {
+          "date": "2026-12-14",
+          "close": 65.25
+        },
+        {
+          "date": "2026-12-15",
+          "close": 64.75
+        },
+        {
+          "date": "2026-12-17",
+          "close": 64.0
+        },
+        {
+          "date": "2026-12-18",
+          "close": 64.0
         }
       ],
       "technical_indicators": {
-        "ema20": 64.76,
-        "ema50": 64.63,
-        "ema200": 63.37,
+        "ema20": 64.72,
+        "ema50": 64.66,
+        "ema200": 63.41,
         "above_ema20": false,
         "above_ema50": false,
         "above_ema200": true,
         "price_vs_ema200_pct": 1.39,
-        "rsi14": 47.03,
+        "rsi14": 45.14,
         "macd_12_26_9": {
           "macd": -0.0001,
           "signal": 0.0998,
@@ -4269,7 +4269,7 @@
         },
         "atr14_thb": 1.213,
         "atr14_pct_of_price": 1.89,
-        "volatility_6m_annualized_pct": 20.52,
+        "volatility_6m_annualized_pct": 20.27,
         "volatility_1y_annualized_pct": 24.21,
         "max_drawdown_6m_pct": -11.19,
         "max_drawdown_6m_peak_date": "2026-08-05",
@@ -4440,8 +4440,8 @@
         "base_fair_value_thb": 73.9,
         "bull_fair_value_thb": 86.94,
         "bear_fair_value_thb": 46.26,
-        "margin_of_safety_pct": 13.06,
-        "upside_to_base_fv_pct": 15.02,
+        "margin_of_safety_pct": 13.4,
+        "upside_to_base_fv_pct": 15.47,
         "target_mos_pct": 15.0,
         "buy_zone_thb": [
           57.0,
@@ -4849,50 +4849,22 @@
       "tier": "core",
       "portfolio_weight_pct": 12.0,
       "portfolio_role": "Gas-Transition Cash Cow, 6.4% Yield & Inflation/Geopolitical Hedge (12%)",
-      "latest_price_thb": 142.5,
-      "price_date": "2026-12-04",
+      "latest_price_thb": 140.0,
+      "price_date": "2026-12-18",
       "week52_high_thb": 167.0,
-      "week52_low_thb": 105.0,
-      "distance_from_52w_high_pct": -14.67,
+      "week52_low_thb": 107.5,
+      "distance_from_52w_high_pct": -16.17,
       "returns_pct": {
-        "1m": -5.0,
-        "3m": -4.36,
-        "6m": -1.04,
-        "1y": 34.43,
+        "1m": -3.45,
+        "3m": -9.68,
+        "6m": 3.32,
+        "1y": 29.63,
         "3y": -2.06,
         "5y": 21.28
       },
       "beta_set_official": 0.01,
       "beta_blume_adjusted": 0.34,
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 144.0
-        },
-        {
-          "date": "2026-06-05",
-          "close": 144.5
-        },
-        {
-          "date": "2026-06-08",
-          "close": 147.0
-        },
-        {
-          "date": "2026-06-09",
-          "close": 144.5
-        },
-        {
-          "date": "2026-06-10",
-          "close": 143.0
-        },
-        {
-          "date": "2026-06-11",
-          "close": 144.5
-        },
-        {
-          "date": "2026-06-12",
-          "close": 142.5
-        },
         {
           "date": "2026-06-15",
           "close": 135.5
@@ -5368,17 +5340,45 @@
         {
           "date": "2026-12-04",
           "close": 142.5
+        },
+        {
+          "date": "2026-12-08",
+          "close": 143.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 144.0
+        },
+        {
+          "date": "2026-12-11",
+          "close": 141.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 140.5
+        },
+        {
+          "date": "2026-12-15",
+          "close": 139.5
+        },
+        {
+          "date": "2026-12-17",
+          "close": 139.0
+        },
+        {
+          "date": "2026-12-18",
+          "close": 140.0
         }
       ],
       "technical_indicators": {
-        "ema20": 144.7,
-        "ema50": 147.11,
-        "ema200": 142.72,
+        "ema20": 142.69,
+        "ema50": 145.59,
+        "ema200": 142.42,
         "above_ema20": false,
         "above_ema50": false,
         "above_ema200": false,
         "price_vs_ema200_pct": -0.15,
-        "rsi14": 43.62,
+        "rsi14": 40.84,
         "macd_12_26_9": {
           "macd": -1.6726,
           "signal": -2.1018,
@@ -5394,9 +5394,9 @@
         },
         "atr14_thb": 3.058,
         "atr14_pct_of_price": 2.15,
-        "volatility_6m_annualized_pct": 24.62,
+        "volatility_6m_annualized_pct": 23.42,
         "volatility_1y_annualized_pct": 26.76,
-        "max_drawdown_6m_pct": -15.92,
+        "max_drawdown_6m_pct": -16.52,
         "max_drawdown_6m_peak_date": "2026-10-27",
         "max_drawdown_6m_trough_date": "2026-11-24",
         "max_drawdown_1y_pct": -19.81,
@@ -5573,8 +5573,8 @@
         "base_fair_value_thb": 173.59,
         "bull_fair_value_thb": 206.26,
         "bear_fair_value_thb": 107.3,
-        "margin_of_safety_pct": 17.91,
-        "upside_to_base_fv_pct": 21.82,
+        "margin_of_safety_pct": 19.35,
+        "upside_to_base_fv_pct": 23.99,
         "target_mos_pct": 20.0,
         "buy_zone_thb": [
           128.0,
@@ -5982,50 +5982,22 @@
       "tier": "core",
       "portfolio_weight_pct": 10.0,
       "portfolio_role": "Fortress Balance-Sheet Deep Value, 5.5% Yield & Low-Beta Anchor (10%)",
-      "latest_price_thb": 180.5,
-      "price_date": "2026-12-04",
+      "latest_price_thb": 178.5,
+      "price_date": "2026-12-18",
       "week52_high_thb": 204.0,
       "week52_low_thb": 155.5,
-      "distance_from_52w_high_pct": -11.52,
+      "distance_from_52w_high_pct": -12.5,
       "returns_pct": {
-        "1m": -1.37,
-        "3m": -6.72,
-        "6m": 3.44,
-        "1y": 8.73,
+        "1m": -3.51,
+        "3m": -7.03,
+        "6m": 3.48,
+        "1y": 11.91,
         "3y": 20.33,
         "5y": 57.64
       },
       "beta_set_official": 0.42,
       "beta_blume_adjusted": 0.61,
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 174.5
-        },
-        {
-          "date": "2026-06-05",
-          "close": 174.5
-        },
-        {
-          "date": "2026-06-08",
-          "close": 170.0
-        },
-        {
-          "date": "2026-06-09",
-          "close": 170.0
-        },
-        {
-          "date": "2026-06-10",
-          "close": 169.0
-        },
-        {
-          "date": "2026-06-11",
-          "close": 168.5
-        },
-        {
-          "date": "2026-06-12",
-          "close": 172.5
-        },
         {
           "date": "2026-06-15",
           "close": 172.5
@@ -6501,17 +6473,45 @@
         {
           "date": "2026-12-04",
           "close": 180.5
+        },
+        {
+          "date": "2026-12-08",
+          "close": 182.0
+        },
+        {
+          "date": "2026-12-09",
+          "close": 180.0
+        },
+        {
+          "date": "2026-12-11",
+          "close": 179.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 180.5
+        },
+        {
+          "date": "2026-12-15",
+          "close": 178.5
+        },
+        {
+          "date": "2026-12-17",
+          "close": 177.5
+        },
+        {
+          "date": "2026-12-18",
+          "close": 178.5
         }
       ],
       "technical_indicators": {
-        "ema20": 181.52,
-        "ema50": 183.54,
-        "ema200": 179.04,
+        "ema20": 180.36,
+        "ema50": 182.51,
+        "ema200": 179.09,
         "above_ema20": false,
         "above_ema50": false,
-        "above_ema200": true,
+        "above_ema200": false,
         "price_vs_ema200_pct": 0.81,
-        "rsi14": 45.95,
+        "rsi14": 43.54,
         "macd_12_26_9": {
           "macd": -0.9265,
           "signal": -1.119,
@@ -6527,7 +6527,7 @@
         },
         "atr14_thb": 2.767,
         "atr14_pct_of_price": 1.53,
-        "volatility_6m_annualized_pct": 20.87,
+        "volatility_6m_annualized_pct": 20.48,
         "volatility_1y_annualized_pct": 20.78,
         "max_drawdown_6m_pct": -12.56,
         "max_drawdown_6m_peak_date": "2026-07-16",
@@ -6709,8 +6709,8 @@
         "base_fair_value_thb": 207.6,
         "bull_fair_value_thb": 241.86,
         "bear_fair_value_thb": 155.21,
-        "margin_of_safety_pct": 13.05,
-        "upside_to_base_fv_pct": 15.01,
+        "margin_of_safety_pct": 14.02,
+        "upside_to_base_fv_pct": 16.3,
         "target_mos_pct": 15.0,
         "buy_zone_thb": [
           165.0,
@@ -7114,50 +7114,22 @@
       "tier": "watchlist",
       "portfolio_weight_pct": 0.0,
       "portfolio_role": "Watchlist Tier 1 — Ultra-High ROIC Healthcare & Phuket S-Curve (รอซื้อ Buy Zone หรือแบ่งสัดส่วนจาก BDMS)",
-      "latest_price_thb": 184.0,
-      "price_date": "2026-12-04",
+      "latest_price_thb": 186.0,
+      "price_date": "2026-12-18",
       "week52_high_thb": 214.0,
       "week52_low_thb": 136.0,
-      "distance_from_52w_high_pct": -14.02,
+      "distance_from_52w_high_pct": -13.08,
       "returns_pct": {
-        "1m": -7.3,
-        "3m": -4.42,
-        "6m": 3.95,
-        "1y": 17.57,
+        "1m": -5.82,
+        "3m": -4.62,
+        "6m": 0.54,
+        "1y": 9.09,
         "3y": -16.36,
         "5y": 30.04
       },
       "beta_set_official": 0.89,
       "beta_blume_adjusted": 0.93,
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 177.0
-        },
-        {
-          "date": "2026-06-05",
-          "close": 184.5
-        },
-        {
-          "date": "2026-06-08",
-          "close": 179.0
-        },
-        {
-          "date": "2026-06-09",
-          "close": 178.0
-        },
-        {
-          "date": "2026-06-10",
-          "close": 176.0
-        },
-        {
-          "date": "2026-06-11",
-          "close": 175.5
-        },
-        {
-          "date": "2026-06-12",
-          "close": 178.0
-        },
         {
           "date": "2026-06-15",
           "close": 185.0
@@ -7633,17 +7605,45 @@
         {
           "date": "2026-12-04",
           "close": 184.0
+        },
+        {
+          "date": "2026-12-08",
+          "close": 186.5
+        },
+        {
+          "date": "2026-12-09",
+          "close": 185.5
+        },
+        {
+          "date": "2026-12-11",
+          "close": 186.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 186.5
+        },
+        {
+          "date": "2026-12-15",
+          "close": 185.0
+        },
+        {
+          "date": "2026-12-17",
+          "close": 186.5
+        },
+        {
+          "date": "2026-12-18",
+          "close": 186.0
         }
       ],
       "technical_indicators": {
-        "ema20": 187.76,
-        "ema50": 190.67,
-        "ema200": 186.3,
+        "ema20": 186.87,
+        "ema50": 189.53,
+        "ema200": 185.87,
         "above_ema20": false,
         "above_ema50": false,
-        "above_ema200": false,
+        "above_ema200": true,
         "price_vs_ema200_pct": -1.24,
-        "rsi14": 42.52,
+        "rsi14": 46.59,
         "macd_12_26_9": {
           "macd": -2.6878,
           "signal": -2.6613,
@@ -7659,7 +7659,7 @@
         },
         "atr14_thb": 4.603,
         "atr14_pct_of_price": 2.5,
-        "volatility_6m_annualized_pct": 25.39,
+        "volatility_6m_annualized_pct": 23.65,
         "volatility_1y_annualized_pct": 33.64,
         "max_drawdown_6m_pct": -13.17,
         "max_drawdown_6m_peak_date": "2026-08-26",
@@ -7838,15 +7838,15 @@
         "base_fair_value_thb": 208.39,
         "bull_fair_value_thb": 237.96,
         "bear_fair_value_thb": 144.67,
-        "margin_of_safety_pct": 11.7,
-        "upside_to_base_fv_pct": 13.26,
+        "margin_of_safety_pct": 10.74,
+        "upside_to_base_fv_pct": 12.04,
         "target_mos_pct": 18.0,
         "buy_zone_thb": [
           162.0,
           176.0
         ],
         "strong_buy_below_thb": 162.0,
-        "action_status_now": "รอทยอยสะสมเมื่อย่อตัวเข้าโซนซื้อ (สูงกว่ากรอบบน Buy Zone +4.5%)",
+        "action_status_now": "รอราคาพักตัวเข้า Buy Zone",
         "base_model_components": {
           "intrinsic_per_share": 201.53,
           "pv_explicit_b": 29.2,
@@ -8247,50 +8247,22 @@
       "tier": "watchlist",
       "portfolio_weight_pct": 0.0,
       "portfolio_role": "Watchlist Tier 1 — High-ROE Consumer Finance Alternative (ตัวเลือกเสริม/ทดแทนกลุ่มการเงินในยุคดอกเบี้ยต่ำ)",
-      "latest_price_thb": 34.9,
-      "price_date": "2026-12-04",
+      "latest_price_thb": 35.1,
+      "price_date": "2026-12-18",
       "week52_high_thb": 41.25,
       "week52_low_thb": 24.4,
-      "distance_from_52w_high_pct": -15.39,
+      "distance_from_52w_high_pct": -14.91,
       "returns_pct": {
-        "1m": -0.99,
-        "3m": -6.93,
-        "6m": 16.33,
-        "1y": 24.64,
+        "1m": -2.5,
+        "3m": -3.17,
+        "6m": 16.03,
+        "1y": 26.49,
         "3y": -26.14,
         "5y": -35.67
       },
       "beta_set_official": 0.91,
       "beta_blume_adjusted": 0.94,
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 30.0
-        },
-        {
-          "date": "2026-06-05",
-          "close": 30.5
-        },
-        {
-          "date": "2026-06-08",
-          "close": 30.0
-        },
-        {
-          "date": "2026-06-09",
-          "close": 30.0
-        },
-        {
-          "date": "2026-06-10",
-          "close": 29.75
-        },
-        {
-          "date": "2026-06-11",
-          "close": 30.0
-        },
-        {
-          "date": "2026-06-12",
-          "close": 30.25
-        },
         {
           "date": "2026-06-15",
           "close": 30.25
@@ -8766,17 +8738,45 @@
         {
           "date": "2026-12-04",
           "close": 34.9
+        },
+        {
+          "date": "2026-12-08",
+          "close": 35.2
+        },
+        {
+          "date": "2026-12-09",
+          "close": 35.5
+        },
+        {
+          "date": "2026-12-11",
+          "close": 35.2
+        },
+        {
+          "date": "2026-12-14",
+          "close": 35.6
+        },
+        {
+          "date": "2026-12-15",
+          "close": 35.8
+        },
+        {
+          "date": "2026-12-17",
+          "close": 35.2
+        },
+        {
+          "date": "2026-12-18",
+          "close": 35.1
         }
       ],
       "technical_indicators": {
-        "ema20": 35.22,
-        "ema50": 35.44,
-        "ema200": 34.36,
+        "ema20": 35.29,
+        "ema50": 35.42,
+        "ema200": 34.45,
         "above_ema20": false,
         "above_ema50": false,
         "above_ema200": true,
         "price_vs_ema200_pct": 1.58,
-        "rsi14": 46.31,
+        "rsi14": 47.74,
         "macd_12_26_9": {
           "macd": -0.1206,
           "signal": -0.0771,
@@ -8792,7 +8792,7 @@
         },
         "atr14_thb": 0.815,
         "atr14_pct_of_price": 2.34,
-        "volatility_6m_annualized_pct": 24.0,
+        "volatility_6m_annualized_pct": 23.96,
         "volatility_1y_annualized_pct": 28.25,
         "max_drawdown_6m_pct": -17.28,
         "max_drawdown_6m_peak_date": "2026-07-20",
@@ -8966,15 +8966,15 @@
         "base_fair_value_thb": 43.49,
         "bull_fair_value_thb": 49.42,
         "bear_fair_value_thb": 28.51,
-        "margin_of_safety_pct": 19.75,
-        "upside_to_base_fv_pct": 24.61,
+        "margin_of_safety_pct": 19.29,
+        "upside_to_base_fv_pct": 23.9,
         "target_mos_pct": 20.0,
         "buy_zone_thb": [
           31.0,
           34.5
         ],
         "strong_buy_below_thb": 31.0,
-        "action_status_now": "รอทยอยสะสมเมื่อย่อตัวเข้าโซนซื้อ (สูงกว่ากรอบบน Buy Zone +1.2%)",
+        "action_status_now": "รอราคาพักตัวเข้า Buy Zone",
         "base_model_components": {
           "intrinsic_per_share": 44.32,
           "excess_return_value": 50.43,
@@ -9371,50 +9371,22 @@
       "tier": "watchlist",
       "portfolio_weight_pct": 0.0,
       "portfolio_role": "Watchlist Tier 2 — Satellite FDI / Data Center Growth (ความผันผวนสูง Beta 1.08 จำกัดสัดส่วน)",
-      "latest_price_thb": 4.4,
-      "price_date": "2026-12-04",
+      "latest_price_thb": 4.38,
+      "price_date": "2026-12-18",
       "week52_high_thb": 5.6,
       "week52_low_thb": 3.12,
-      "distance_from_52w_high_pct": -21.43,
+      "distance_from_52w_high_pct": -21.79,
       "returns_pct": {
-        "1m": -10.2,
-        "3m": -7.95,
-        "6m": -12.0,
-        "1y": 36.65,
+        "1m": -11.69,
+        "3m": -6.01,
+        "6m": -12.05,
+        "1y": 34.36,
         "3y": -13.73,
         "5y": 30.95
       },
       "beta_set_official": 1.08,
       "beta_blume_adjusted": 1.05,
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 5.0
-        },
-        {
-          "date": "2026-06-05",
-          "close": 5.05
-        },
-        {
-          "date": "2026-06-08",
-          "close": 4.94
-        },
-        {
-          "date": "2026-06-09",
-          "close": 4.98
-        },
-        {
-          "date": "2026-06-10",
-          "close": 5.0
-        },
-        {
-          "date": "2026-06-11",
-          "close": 4.96
-        },
-        {
-          "date": "2026-06-12",
-          "close": 4.98
-        },
         {
           "date": "2026-06-15",
           "close": 4.98
@@ -9890,17 +9862,45 @@
         {
           "date": "2026-12-04",
           "close": 4.4
+        },
+        {
+          "date": "2026-12-08",
+          "close": 4.4
+        },
+        {
+          "date": "2026-12-09",
+          "close": 4.38
+        },
+        {
+          "date": "2026-12-11",
+          "close": 4.36
+        },
+        {
+          "date": "2026-12-14",
+          "close": 4.42
+        },
+        {
+          "date": "2026-12-15",
+          "close": 4.42
+        },
+        {
+          "date": "2026-12-17",
+          "close": 4.36
+        },
+        {
+          "date": "2026-12-18",
+          "close": 4.38
         }
       ],
       "technical_indicators": {
-        "ema20": 4.56,
-        "ema50": 4.71,
-        "ema200": 4.6,
+        "ema20": 4.48,
+        "ema50": 4.63,
+        "ema200": 4.59,
         "above_ema20": false,
         "above_ema50": false,
         "above_ema200": false,
         "price_vs_ema200_pct": -4.44,
-        "rsi14": 40.79,
+        "rsi14": 41.43,
         "macd_12_26_9": {
           "macd": -0.1446,
           "signal": -0.1194,
@@ -9916,7 +9916,7 @@
         },
         "atr14_thb": 0.152,
         "atr14_pct_of_price": 3.45,
-        "volatility_6m_annualized_pct": 30.81,
+        "volatility_6m_annualized_pct": 30.71,
         "volatility_1y_annualized_pct": 33.4,
         "max_drawdown_6m_pct": -24.04,
         "max_drawdown_6m_peak_date": "2026-07-10",
@@ -10095,15 +10095,15 @@
         "base_fair_value_thb": 5.16,
         "bull_fair_value_thb": 6.04,
         "bear_fair_value_thb": 3.16,
-        "margin_of_safety_pct": 14.73,
-        "upside_to_base_fv_pct": 17.27,
+        "margin_of_safety_pct": 15.12,
+        "upside_to_base_fv_pct": 17.81,
         "target_mos_pct": 20.0,
         "buy_zone_thb": [
           3.7,
           4.15
         ],
         "strong_buy_below_thb": 3.7,
-        "action_status_now": "รอทยอยสะสมเมื่อย่อตัวเข้าโซนซื้อ (สูงกว่ากรอบบน Buy Zone +6.0%)",
+        "action_status_now": "รอราคาพักตัวเข้า Buy Zone",
         "base_model_components": {
           "intrinsic_per_share": 5.24,
           "pv_explicit_b": 17.86,
@@ -10502,50 +10502,22 @@
       "tier": "watchlist",
       "portfolio_weight_pct": 0.0,
       "portfolio_role": "Watchlist Tier 2 — Pullback-Only Quality Turnaround (พื้นฐานดีเยี่ยมแต่ราคาเต็มมูลค่า RSI 76.6)",
-      "latest_price_thb": 21.1,
-      "price_date": "2026-12-04",
-      "week52_high_thb": 21.15,
+      "latest_price_thb": 20.65,
+      "price_date": "2026-12-18",
+      "week52_high_thb": 21.7,
       "week52_low_thb": 13.7,
-      "distance_from_52w_high_pct": -0.24,
+      "distance_from_52w_high_pct": -4.84,
       "returns_pct": {
-        "1m": 14.05,
-        "3m": 27.88,
-        "6m": 37.91,
-        "1y": 33.54,
+        "1m": 9.26,
+        "3m": 29.06,
+        "6m": 34.09,
+        "1y": 29.06,
         "3y": -6.22,
         "5y": -34.57
       },
       "beta_set_official": 0.69,
       "beta_blume_adjusted": 0.79,
       "daily_close_6m": [
-        {
-          "date": "2026-06-04",
-          "close": 15.3
-        },
-        {
-          "date": "2026-06-05",
-          "close": 15.5
-        },
-        {
-          "date": "2026-06-08",
-          "close": 15.2
-        },
-        {
-          "date": "2026-06-09",
-          "close": 15.3
-        },
-        {
-          "date": "2026-06-10",
-          "close": 15.3
-        },
-        {
-          "date": "2026-06-11",
-          "close": 15.1
-        },
-        {
-          "date": "2026-06-12",
-          "close": 15.3
-        },
         {
           "date": "2026-06-15",
           "close": 15.4
@@ -11021,17 +10993,45 @@
         {
           "date": "2026-12-04",
           "close": 21.1
+        },
+        {
+          "date": "2026-12-08",
+          "close": 21.6
+        },
+        {
+          "date": "2026-12-09",
+          "close": 21.45
+        },
+        {
+          "date": "2026-12-11",
+          "close": 21.65
+        },
+        {
+          "date": "2026-12-14",
+          "close": 21.35
+        },
+        {
+          "date": "2026-12-15",
+          "close": 21.25
+        },
+        {
+          "date": "2026-12-17",
+          "close": 20.9
+        },
+        {
+          "date": "2026-12-18",
+          "close": 20.65
         }
       ],
       "technical_indicators": {
-        "ema20": 19.45,
-        "ema50": 18.49,
-        "ema200": 17.18,
+        "ema20": 20.33,
+        "ema50": 19.16,
+        "ema200": 17.45,
         "above_ema20": true,
         "above_ema50": true,
         "above_ema200": true,
         "price_vs_ema200_pct": 22.8,
-        "rsi14": 76.62,
+        "rsi14": 59.26,
         "macd_12_26_9": {
           "macd": 0.6396,
           "signal": 0.5197,
@@ -11047,7 +11047,7 @@
         },
         "atr14_thb": 0.533,
         "atr14_pct_of_price": 2.53,
-        "volatility_6m_annualized_pct": 25.43,
+        "volatility_6m_annualized_pct": 25.63,
         "volatility_1y_annualized_pct": 28.24,
         "max_drawdown_6m_pct": -12.71,
         "max_drawdown_6m_peak_date": "2026-08-17",
@@ -11226,15 +11226,15 @@
         "base_fair_value_thb": 22.31,
         "bull_fair_value_thb": 25.76,
         "bear_fair_value_thb": 15.0,
-        "margin_of_safety_pct": 5.42,
-        "upside_to_base_fv_pct": 5.73,
+        "margin_of_safety_pct": 7.44,
+        "upside_to_base_fv_pct": 8.04,
         "target_mos_pct": 18.0,
         "buy_zone_thb": [
           17.5,
           19.0
         ],
         "strong_buy_below_thb": 17.5,
-        "action_status_now": "รอทยอยสะสมเมื่อย่อตัวเข้าโซนซื้อ (สูงกว่ากรอบบน Buy Zone +11.1%)",
+        "action_status_now": "รอราคาพักตัวเข้า Buy Zone",
         "base_model_components": {
           "intrinsic_per_share": 23.0,
           "pv_explicit_b": 13.78,
