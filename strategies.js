@@ -101,6 +101,14 @@
   function fmtShortDate(s) {
     return U() ? U().fmtShortDate(s) : String(s ?? '');
   }
+  function addMonthsThai(isoStr, addMonths) {
+    if (!isoStr) return '—';
+    const parts = String(isoStr).split('-').map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return isoStr;
+    const d = new Date(Date.UTC(parts[0], parts[1] - 1 + addMonths, parts[2]));
+    const iso = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+    return fmtThaiDate(iso);
+  }
   function colors() {
     return U() ? U().getChartColors() : { text: '#334155', muted: '#64748b', grid: 'rgba(15,23,42,0.08)', tooltipBg: '#0f172a', tooltipBorder: '#1e293b', surface: '#ffffff' };
   }
@@ -301,6 +309,69 @@
     `;
 
     updateLtBudgetUI();
+
+    const ltNoteEl = document.getElementById('ltPortfolioNote');
+    if (ltNoteEl) {
+      const asOf = d.metadata?.data_as_of_date || '2026-12-18';
+      const coreStr = (rp.core_holdings || []).map((h) => `${h.symbol} ${h.weight_pct}%`).join(', ');
+      const watchStr = (d.watchlist || []).map((w) => w.symbol).join(', ');
+      const startThai = fmtThaiDate(asOf);
+      const m3Thai = addMonthsThai(asOf, 3);
+      const m6Thai = addMonthsThai(asOf, 6);
+      ltNoteEl.innerHTML = `
+        <div class="port-note-head">
+          <div class="port-note-title-wrap">
+            <span class="port-note-kicker">Recommended Portfolio Note · พอร์ตระยะยาว 3–5 ปี+</span>
+            <h3 class="port-note-title">📌 หมายเหตุพอร์ตแนะนำ (Quality Value &amp; Moat) &amp; รอบทบทวน 3 / 6 เดือน</h3>
+          </div>
+          <div class="port-note-milestones num">
+            <span class="milestone-pill">เริ่มแผน: ${esc(startThai)}</span>
+            <span class="milestone-pill milestone-pill-3m">เช็กผล 3 เดือน: ${esc(m3Thai)}</span>
+            <span class="milestone-pill milestone-pill-6m">Rebalance 6 เดือน: ${esc(m6Thai)}</span>
+          </div>
+        </div>
+        <div class="port-note-grid">
+          <div class="port-note-col port-note-col-1">
+            <div class="port-note-col-head">
+              <span class="port-note-num">1</span>
+              <h4 class="port-note-col-title">แนวทางจัดพอร์ตแนะนำ (Why &amp; How)</h4>
+            </div>
+            <p class="port-note-body">
+              จัดสรร<strong>หุ้นหลักคุณภาพสูง &amp; คูเมืองแกร่ง ${m.equity_weight_pct}%</strong> (${esc(coreStr)}) คู่กับ<strong>เงินสด Dry Powder ${m.cash_reserve_pct}%</strong> เพื่อรับผลตอบแทนทบต้นระยะยาว โดยมี <strong>Margin of Safety เฉลี่ย ${m.weighted_margin_of_safety_pct.toFixed(2)}%</strong> และ <strong>ROIC−WACC Spread +${m.weighted_roic_minus_wacc_non_bank_pct.toFixed(2)}%</strong>
+            </p>
+            <p class="port-note-body">
+              ทยอยสะสมเมื่อราคาเข้า <strong>Buy Zone</strong> รับปันผลปกติเฉลี่ย <span class="num">${m.weighted_regular_div_yield_equity_pct.toFixed(2)}%</span> (รวมเงินสด <span class="num">${m.weighted_regular_div_yield_total_port_pct.toFixed(2)}%</span>) และเก็บเงินสด ${m.cash_reserve_pct}% ไว้ซื้อเพิ่มช่วงตลาดปรับฐาน
+            </p>
+          </div>
+
+          <div class="port-note-col port-note-col-2">
+            <div class="port-note-col-head">
+              <span class="port-note-num">2</span>
+              <h4 class="port-note-col-title">เช็กพอยต์ครบ 3 เดือน &amp; 6 เดือน (Return vs Plan)</h4>
+            </div>
+            <ul class="port-note-list">
+              <li>ตรวจ <strong>Total Return จริง (ราคา + ปันผล)</strong> เทียบแผน 1Y Base <strong class="num">${fmtPct(sc.base.total_portfolio_1y_fy2027e_roi_pct, true)}</strong> (Bull <span class="num">${fmtPct(sc.bull.total_portfolio_1y_fy2027e_roi_pct, true)}</span> / Bear <span class="num">${fmtPct(sc.bear.total_portfolio_1y_fy2027e_roi_pct, true)}</span>) และเส้นทางสู่ 3Y CAGR <strong class="num">${fmtPct(sc.base.total_portfolio_3y_cagr_pct, true)}</strong></li>
+              <li>เทียบดัชนี <strong>SET Index</strong>, ตรวจงบ/ROIC รายไตรมาสว่าไม่เข้าเงื่อนไข Thesis Breakers และเช็ก Max Drawdown</li>
+            </ul>
+            <div class="port-note-callout">
+              <strong>รอบ 3 เดือน (${esc(m3Thai)}):</strong> ใช้ตรวจติดตามผลและคุณภาพธุรกิจเป็นหลัก <strong>ยังไม่ปรับพอร์ตใหญ่</strong> หากคูเมืองธุรกิจและพื้นฐานไม่เปลี่ยน
+            </div>
+          </div>
+
+          <div class="port-note-col port-note-col-3">
+            <div class="port-note-col-head">
+              <span class="port-note-num">3</span>
+              <h4 class="port-note-col-title">กติกาปรับพอร์ตทุก 6 เดือน (Semi-Annual Rebalancing)</h4>
+            </div>
+            <ul class="port-note-list">
+              <li>เมื่อครบ 6 เดือน (<strong>${esc(m6Thai)}</strong>) และ<strong>ทุกๆ 6 เดือนถัดไป</strong> ทำการ <strong>Rebalance พอร์ต</strong> ดึงน้ำหนักหุ้น/เงินสดกลับสู่กรอบ ${m.equity_weight_pct}/${m.cash_reserve_pct}</li>
+              <li>ทยอยขายทำกำไรตัวที่ราคาวิ่งเกิน Base Fair Value หรือพื้นฐาน/คูเมืองอ่อนลง</li>
+              <li>สับเปลี่ยนหุ้นจาก <strong>Watchlist (${esc(watchStr)})</strong> ที่ราคาย่อเข้า Buy Zone เข้ามาเสริมพอร์ต</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
 
     document.getElementById('ltWaccMetaNote').textContent =
       `Rf ${d.wacc_assumptions.risk_free_rate_pct.toFixed(2)}% · ERP ${d.wacc_assumptions.equity_risk_premium_pct.toFixed(2)}% · Discount Rate เฉลี่ย ${m.weighted_valuation_discount_rate_pct.toFixed(2)}%`;
@@ -1195,6 +1266,71 @@
     `;
 
     updateHgBudgetUI();
+
+    const hgNoteEl = document.getElementById('hgPortfolioNote');
+    if (hgNoteEl) {
+      const asOf = d.metadata?.data_as_of_date || '2026-12-18';
+      const allocStr = (pr.allocations || []).map((a) => `${a.symbol} ${a.weight_pct}%`).join(', ');
+      const watchStr = (pr.watchlist_symbols || []).join(', ');
+      const startThai = fmtThaiDate(asOf);
+      const m3Thai = addMonthsThai(asOf, 3);
+      const m6Thai = addMonthsThai(asOf, 6);
+      const r1 = pr.portfolio_expected_roi_fy2027e_1y;
+      const r2 = pr.portfolio_expected_roi_fy2028e_2y_cumulative;
+      hgNoteEl.innerHTML = `
+        <div class="port-note-head">
+          <div class="port-note-title-wrap">
+            <span class="port-note-kicker">Recommended Portfolio Note · พอร์ตหุ้นนอกสายตา (Hidden Gems)</span>
+            <h3 class="port-note-title">📌 หมายเหตุพอร์ตแนะนำ (Hidden Gems นอก SET50) &amp; รอบทบทวน 3 / 6 เดือน</h3>
+          </div>
+          <div class="port-note-milestones num">
+            <span class="milestone-pill">เริ่มแผน: ${esc(startThai)}</span>
+            <span class="milestone-pill milestone-pill-3m">เช็กผล 3 เดือน: ${esc(m3Thai)}</span>
+            <span class="milestone-pill milestone-pill-6m">Rebalance 6 เดือน: ${esc(m6Thai)}</span>
+          </div>
+        </div>
+        <div class="port-note-grid">
+          <div class="port-note-col port-note-col-1">
+            <div class="port-note-col-head">
+              <span class="port-note-num">1</span>
+              <h4 class="port-note-col-title">แนวทางจัดพอร์ตแนะนำ (Why &amp; How)</h4>
+            </div>
+            <p class="port-note-body">
+              คัด <strong>6 หุ้นนอก SET50 ผ่านการตรวจกับดัก 6 ด้าน</strong> (${esc(allocStr)} = 100% ของส่วนย่อย Hidden Gems) โดยแนะนำจัดสรรเป็น<strong>ส่วนเสริม 15%–25% ของพอร์ตรวม</strong> คุมน้ำหนักรายตัวไม่เกิน ${pr.max_single_stock_weight_pct}% และคุมขนาดพอร์ตตามสภาพคล่อง 5 วันทำการ <strong>~${liq.max_clean_portfolio_size_5d_thb_m.toFixed(1)} ลบ.</strong>
+            </p>
+            <p class="port-note-body">
+              ใช้ <strong>Limit Order เสมอ</strong> เพื่อไม่ดันราคา Bid–Offer และกันเงินสดสำรองระดับพอร์ต <strong>20%–25%</strong> เมื่อ SET ต่ำกว่า 1,450 จุด พร้อมรับปันผลฐานคาดการณ์ <strong>~${pr.weighted_fy2027e_div_yield_base_pct.toFixed(2)}%</strong>
+            </p>
+          </div>
+
+          <div class="port-note-col port-note-col-2">
+            <div class="port-note-col-head">
+              <span class="port-note-num">2</span>
+              <h4 class="port-note-col-title">เช็กพอยต์ครบ 3 เดือน &amp; 6 เดือน (Return vs Plan)</h4>
+            </div>
+            <ul class="port-note-list">
+              <li>ตรวจ <strong>Total Return จริง (ราคา + ปันผล)</strong> เทียบแผนปี 2570 Base <strong class="num">${fmtPct(r1.base_pct, true)}</strong> (Bull <span class="num">${fmtPct(r1.bull_pct, true)}</span> / Bear <span class="num">${fmtPct(r1.bear_pct, true)}</span>) และเป้าหมายสะสม 2 ปี <strong class="num">${fmtPct(r2.base_pct, true)}</strong></li>
+              <li>เทียบดัชนี <strong>SET Index</strong>, ตรวจกระแสเงินสด (CFO/NI), สัญญาณ Red Flags รายตัว และ Max Drawdown</li>
+            </ul>
+            <div class="port-note-callout">
+              <strong>รอบ 3 เดือน (${esc(m3Thai)}):</strong> ใช้ตรวจติดตามผลและคุณภาพงบเป็นหลัก <strong>ยังไม่ปรับพอร์ตใหญ่</strong> หากพื้นฐานไม่เปลี่ยนและไม่พบสัญญาณกับดักหรือหลุดจุดตัดขาดทุน
+            </div>
+          </div>
+
+          <div class="port-note-col port-note-col-3">
+            <div class="port-note-col-head">
+              <span class="port-note-num">3</span>
+              <h4 class="port-note-col-title">กติกาปรับพอร์ตทุก 6 เดือน (Semi-Annual Rebalancing)</h4>
+            </div>
+            <ul class="port-note-list">
+              <li>เมื่อครบ 6 เดือน (<strong>${esc(m6Thai)}</strong>) และ<strong>ทุกๆ 6 เดือนถัดไป</strong> ทำการ <strong>Rebalance พอร์ต</strong> ดึงน้ำหนักหุ้นแต่ละตัวไม่ให้เกินเพดาน ${pr.max_single_stock_weight_pct}% และคุมสัดส่วนเงินสดตามเป้าหมาย</li>
+              <li>ขายทำกำไรหุ้นที่ Re-rate เกินมูลค่าเหมาะสมหรือคุณภาพกำไร/สภาพคล่องเปลี่ยนไป</li>
+              <li>พิจารณาหมุนหุ้นจาก <strong>Watchlist (${esc(watchStr)})</strong> เข้ามาแทนตัวที่ถูกลดน้ำหนักหรือถูกคัดออก</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
 
     const kpis = [
       {
